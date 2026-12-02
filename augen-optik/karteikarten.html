@@ -67,10 +67,10 @@ button:focus-visible{outline:3px solid var(--ray);outline-offset:2px}
     <button id="tabScript" role="tab" aria-selected="false" type="button">Ganzer Text</button>
   </div>
   <div class="who" id="who" aria-label="Person">
-    <button type="button" data-who="A" class="A" aria-pressed="true"><span class="dot"></span>A · Folie 1–3</button>
-    <button type="button" data-who="B" class="B" aria-pressed="false"><span class="dot"></span>B · Folie 4 + 8</button>
-    <button type="button" data-who="C" class="C" aria-pressed="false"><span class="dot"></span>C · Folie 5</button>
-    <button type="button" data-who="D" class="D" aria-pressed="false"><span class="dot"></span>D · Folie 6–7</button>
+    <button type="button" data-who="A" class="A" aria-pressed="true"><span class="dot"></span>A · Folie 1–2</button>
+    <button type="button" data-who="B" class="B" aria-pressed="false"><span class="dot"></span>B · Folie 3–4</button>
+    <button type="button" data-who="C" class="C" aria-pressed="false"><span class="dot"></span>C · Folie 5–6</button>
+    <button type="button" data-who="D" class="D" aria-pressed="false"><span class="dot"></span>D · Folie 7–8</button>
   </div>
   <section id="learn" style="display:flex;flex-direction:column;gap:12px" aria-live="polite">
     <div class="prog"><span id="progTxt"></span><span id="slideTxt"></span></div>
@@ -99,17 +99,18 @@ const S = [
     ['Linse + Muskel', 'Hinter der Pupille hängt die Linse an feinen Fäden, den Zonulafasern. Um die Linse liegt ein Ringmuskel: der Ziliarmuskel.'],
     ['Glaskörper', 'Innen ist ein durchsichtiges Gel – der Glaskörper.'],
     ['Netzhaut', 'Hinten liegt die Netzhaut, die Retina – der Bildsensor. Im gelben Fleck sehen wir am schärfsten. Am blinden Fleck geht der Sehnerv raus.'],
-    ['[Licht losschicken] Weg des Lichts', 'Das Licht geht so: Hornhaut, Kammerwasser, Pupille, Linse, Glaskörper, Netzhaut. Eselsbrücke: Hunde Können Prima Laufen, Gurken Nicht.']] },
-  { p: 'A', f: 3, t: 'Wer macht was + Scharfstellen', s: [
-    ['Hornhaut', 'Jedes Teil hat einen Job. Die Hornhaut schützt und knickt das Licht am stärksten – etwa zwei Drittel der Arbeit.'],
+    ['[Licht losschicken] Weg des Lichts', 'Das Licht geht so: Hornhaut, Kammerwasser, Pupille, Linse, Glaskörper, Netzhaut. Eselsbrücke: Hunde Können Prima Laufen, Gurken Nicht.'],
+    ['Übergabe', 'Wie das Auge scharf stellt, erklärt euch jetzt [Name B].']] },
+  { p: 'B', f: 3, t: 'Wer macht was + Scharfstellen', s: [
+    ['Hornhaut', 'Danke! Jedes Teil hat einen Job. Die Hornhaut schützt und knickt das Licht am stärksten – etwa zwei Drittel der Arbeit.'],
     ['[Licht an] Iris', 'Die Iris regelt die Lichtmenge wie eine Kamerablende. Bei Helligkeit wird die Pupille klein, im Dunkeln groß.'],
     ['Linse', 'Die Linse macht die Feineinstellung.'],
     ['Akkommodation', 'Eine Kamera verschiebt ihre Linse. Das Auge verformt sie – das heißt Akkommodation.'],
     ['[Ferne]', 'Schauen wir in die Ferne, ist der Ziliarmuskel entspannt. Die Fasern sind straff und ziehen die Linse flach. Flache Linse heißt: schwache Brechung.'],
     ['[Nähe]', 'Schauen wir auf etwas Nahes, spannt sich der Ziliarmuskel an. Die Fasern werden locker, die Linse wird rund. Runde Linse heißt: starke Brechung.'],
-    ['Merksatz + Übergabe', 'Merksatz: Ferne heißt Faulenzen. – Was hinten auf der Netzhaut passiert, erklärt euch jetzt [Name B].']] },
+    ['Merksatz', 'Merksatz: Ferne heißt Faulenzen. – Und was passiert hinten auf der Netzhaut?']] },
   { p: 'B', f: 4, t: 'Vom Licht zum Sehen', s: [
-    ['Wo ist das Bild?', 'Danke! Das Bild entsteht auf der Netzhaut – am schärfsten im gelben Fleck.'],
+    ['Wo ist das Bild?', 'Das Bild entsteht auf der Netzhaut – am schärfsten im gelben Fleck.'],
     ['Auf dem Kopf', 'Und jetzt das Verrückte: Es steht auf dem Kopf! Licht läuft geradeaus. Der Strahl von der Baumspitze landet unten, der vom Stamm landet oben.'],
     ['Lochkamera', 'Die Strahlen kreuzen sich wie ein X – wie bei einer Lochkamera. Physiker sagen: ein reelles, umgekehrtes, verkleinertes Bild.'],
     ['[Klick] Stäbchen + Zapfen', 'In der Netzhaut sitzen Sinneszellen: etwa 120 Millionen Stäbchen für hell und dunkel und etwa 6 Millionen Zapfen für Farben – Rot, Grün und Blau.'],
@@ -123,21 +124,22 @@ const S = [
     ['[Klick] Kurzsichtig', 'Kurzsichtige sehen nah gut, aber die Ferne unscharf – zum Beispiel die Tafel. Seht ihr? Das Auge ist zu lang. Die Strahlen treffen sich vor der Netzhaut.'],
     ['[Klick] Weitsichtig', 'Weitsichtige sehen die Ferne gut, aber die Nähe unscharf – zum Beispiel das Handy. Das Auge ist zu kurz. Die Strahlen würden sich hinter der Netzhaut treffen.'],
     ['[Klick] Unschärfekreis', 'In beiden Fällen kommt statt eines Punktes ein Fleck an – der Unschärfekreis.'],
-    ['Zahl + Übergabe', 'Schon 1 Millimeter zu lang heißt etwa 3 Dioptrien kurzsichtig. Was Dioptrien sind, erklärt [Name D].']] },
-  { p: 'D', f: 6, t: 'Brechung, Linsen, Dioptrien', s: [
-    ['Brechung', 'Danke! Eine Brille funktioniert durch Brechung: Licht knickt ab, wenn es von Luft in Glas geht – wie der Laser auf dem Foto.'],
+    ['Zahl', 'Schon 1 Millimeter zu lang heißt etwa 3 Dioptrien kurzsichtig. Und wie repariert man das? Dafür brauchen wir Brechung.']] },
+  { p: 'C', f: 6, t: 'Brechung, Linsen, Dioptrien', s: [
+    ['Brechung', 'Eine Brille funktioniert durch Brechung: Licht knickt ab, wenn es von Luft in Glas geht – wie der Laser auf dem Foto.'],
     ['Warum?', 'In Glas ist Licht langsamer: etwa 200.000 statt 300.000 Kilometer pro Sekunde.'],
     ['Auto-Vergleich', 'Wie ein Auto, das schräg auf eine Wiese fährt: Das Rad im Gras wird zuerst langsamer – und das Auto dreht sich.'],
     ['[Regler auf +]', 'Die Sammellinse ist in der Mitte dick – konvex. Die Strahlen treffen sich im Brennpunkt. Der Abstand dahin heißt Brennweite.'],
     ['[Regler auf −]', 'Die Zerstreuungslinse ist am Rand dick – konkav. Sie lässt die Strahlen auseinanderlaufen.'],
-    ['Dioptrie', 'Die Einheit heißt Dioptrie: 1 geteilt durch die Brennweite in Metern. Plus heißt Sammellinse, Minus heißt Zerstreuungslinse. Das ganze Auge hat etwa 60 Dioptrien.']] },
+    ['Dioptrie', 'Die Einheit heißt Dioptrie: 1 geteilt durch die Brennweite in Metern. Plus heißt Sammellinse, Minus heißt Zerstreuungslinse. Das ganze Auge hat etwa 60 Dioptrien.'],
+    ['Übergabe', 'Wie die Brille das Bild wieder scharf macht, zeigt euch [Name D].']] },
   { p: 'D', f: 7, t: 'Die Brille macht es scharf', s: [
-    ['Einstieg', 'Jetzt bringen wir alles zusammen. Rot heißt: unscharf.'],
+    ['Einstieg', 'Danke! Jetzt bringen wir alles zusammen. Rot heißt: unscharf.'],
     ['[Brille aufsetzen] Kurzsichtig', 'Das kurzsichtige Auge bricht zu stark. Das Minusglas spreizt die Strahlen ein bisschen – sie treffen sich später, genau auf der Netzhaut.'],
     ['Weitsichtig', 'Das weitsichtige Auge bricht zu schwach. Das Plusglas bündelt die Strahlen vorher – sie treffen sich früher, genau auf der Netzhaut.'],
     ['Merksatz', 'Merksatz: Kurz – Konkav – Minus. Weit – Wölbung – Plus.'],
     ['Test', 'Tipp: Haltet eine Brille über einen Text. Wird die Schrift größer, ist es ein Plusglas. Wird sie kleiner, ein Minusglas.']] },
-  { p: 'B', f: 8, t: 'Zusammenfassung', s: [
+  { p: 'D', f: 8, t: 'Zusammenfassung', s: [
     ['Alles in einem Satz', 'Fassen wir zusammen: Hornhaut und Linse bündeln das Licht, auf der Netzhaut entsteht ein umgedrehtes Bild, Stäbchen und Zapfen machen Signale – und das Gehirn macht daraus Sehen.'],
     ['Sehfehler', 'Kurzsichtig: Treffpunkt vor der Netzhaut, Minusglas. Weitsichtig: Treffpunkt hinter der Netzhaut, Plusglas.'],
     ['Ende', 'Danke fürs Zuhören! Habt ihr Fragen?']] }
