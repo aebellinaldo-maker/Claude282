@@ -251,7 +251,7 @@
     ['Sehnerv', ex => [0, -.16, -1.6 - .4 * ex], 64, 112], ['Lederhaut (Sklera)', () => [0, -.98, -.25], -24, 118]
   ];
   const lblEls = labelsRoot ? LBL.map(([text], k) => {
-    const d = document.createElement('div'); d.className = 'l3d'; d.textContent = text; d.style.transitionDelay = (k * 70) + 'ms'; labelsRoot.appendChild(d);
+    const d = document.createElement('div'); d.className = 'l3d'; d.textContent = text; const tip = (window.labelTip || {})[text]; if (tip) { d.classList.add('tip'); d.dataset.tip = tip; d.tabIndex = 0; } d.style.transitionDelay = (k * 70) + 'ms'; labelsRoot.appendChild(d);
     const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.style.transitionDelay = (k * 70) + 'ms'; lineSvg.appendChild(ln); return { d, ln };
   }) : [];
   const tmpP = new T.Vector3();

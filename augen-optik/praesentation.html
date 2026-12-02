@@ -78,6 +78,7 @@ td:first-child{color:var(--muted);font-size:16px}
 @keyframes out{to{opacity:0;transform:translateY(-22px) scale(.985);filter:blur(14px)}}
 .tip{border-bottom:2px dotted var(--glass);cursor:help;position:relative}
 .tip:hover::after,.tip:focus::after,.tip.open::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:6px;width:max-content;max-width:300px;background:#06121cf2;border:1px solid var(--glass);padding:7px 11px;border-radius:10px;font:600 15px/1.35 var(--body);color:var(--ink);z-index:30;white-space:normal;text-shadow:none;box-shadow:0 10px 30px #000a}
+#labels .l3d.tip{position:absolute;pointer-events:auto;border-bottom:1px solid #4fb3d980;cursor:help}
 .gloss{margin-top:12px;padding:10px 14px;border-left:3px solid var(--glass);background:#8fdcf514;border-radius:0 10px 10px 0;font-size:16px}
 .gloss p{margin:2px 0}.gloss b{color:var(--glass)}
 /* 3D labels (positioned by cinema.js) */
@@ -424,6 +425,12 @@ const GL = [
         const sp = document.createElement('span'); sp.className = 'tip'; sp.tabIndex = 0; sp.dataset.tip = e; sp.textContent = t;
         mid.replaceWith(sp); nodes.push(rest); onSlide.add(t); break;
       }
+    }
+    if (slide.dataset.name === 'Aufbau des Auges') {
+      window.labelTip = {};
+      [['Iris', 'Iris'], ['Zonulafasern', 'Zonulafasern'], ['Ziliarmuskel', 'Ziliarmuskel'], ['Lederhaut (Sklera)', 'Lederhaut'], ['Glaskörper', 'Glaskörper'],
+       ['Netzhaut (Retina)', 'Retina'], ['Gelber Fleck', 'gelben Fleck'], ['Blinder Fleck', 'blinden Fleck'], ['Sehnerv', 'Sehnerv'], ['Hornhaut (Cornea)', 'Cornea']]
+        .forEach(([lbl, key]) => { if (onSlide.has(key)) return; const g = GL.find(([t]) => t === key); if (g) { onSlide.add(key); window.labelTip[lbl] = g[1]; } });
     }
     const note = slide.querySelector('.notes'); if (!note) return;
     const txt = note.textContent, list = GL.filter(([t]) => !inNotes.has(t) && find(txt, t) >= 0);
