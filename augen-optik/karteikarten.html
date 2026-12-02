@@ -2,290 +2,190 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: one card per slide. Screen: 3D flip card (front = what to say, back = terms + questions). Print: front|back side by side, cut out and fold in the middle. */
+/* Layout: one column. "Üben" = one card per sentence in speaking order (front: Stichwort, back: exactly what to say).
+   "Ganzer Text" = the same sentences as a script to read through. Person chips filter both. */
 :root{
   --bg:#eef2f5; --card:#ffffff; --ink:#15212c; --muted:#5a6873; --line:#d3dce3;
-  --iris:#1d6c8c; --ray:#a86f00; --ray-soft:#fff3d6; --a:#1d6c8c; --b:#7a4bb3; --c:#b5532a; --d:#23804a;
+  --iris:#1d6c8c; --ray:#a86f00; --ray-soft:#fff3d6;
+  --a:#1d6c8c; --b:#7a4bb3; --c:#b5532a; --d:#23804a;
   --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif; --body:'Atkinson Hyperlegible Next',ui-sans-serif,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b131b;--card:#121e29;--ink:#e7eef4;--muted:#93a5b4;--line:#253a4c;--iris:#62b8da;--ray:#ffc94a;--ray-soft:#2c2412;--a:#62b8da;--b:#b391e6;--c:#f08a5d;--d:#4fcf86;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0b131b;--card:#121e29;--ink:#e7eef4;--muted:#93a5b4;--line:#253a4c;--iris:#62b8da;--ray:#ffc94a;--ray-soft:#2c2412;--a:#62b8da;--b:#b391e6;--c:#f08a5d;--d:#4fcf86;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 80px;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,44px)}
-.lead{color:var(--muted);max-width:70ch}
-.how{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
-.how b{color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:20px}
-.flip{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;display:block;width:100%}
-.flip:focus-visible{outline:3px solid var(--ray);outline-offset:4px;border-radius:14px}
-.inner{display:grid;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
-.flip.turned .inner{transform:rotateY(180deg)}
-.side{grid-area:1/1;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 40px -24px #0006;min-width:0;border-top:6px solid var(--who)}
-.back{transform:rotateY(180deg)}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.no{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--who)}
-.time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-h2{font-size:21px}
-ol,ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px}
-li{font-size:15.5px}
-.say{background:var(--ray-soft);border-left:4px solid var(--ray);padding:7px 12px;border-radius:0 8px 8px 0;font-size:15px}
-.say b{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;color:var(--muted)}
-.click{font-weight:700;color:var(--iris)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
-dt{font-weight:700}dd{margin:0}
-.q{font-size:15px}.q b{display:block}
-.hint{font-size:12px;color:var(--muted);margin-top:auto}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px)}
+p{margin:0}
+.lead{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tabs button{font:700 16px var(--body);border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--iris);color:var(--card)}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{font:700 15px var(--body);border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.who button[aria-pressed="true"]{border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+button:focus-visible{outline:3px solid var(--ray);outline-offset:2px}
 .A{--who:var(--a)}.B{--who:var(--b)}.C{--who:var(--c)}.D{--who:var(--d)}
-@media (max-width:520px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}
-@media print{
-  body{background:#fff;color:#000}.wrap{max-width:none;padding:0}.how,.lead,header{display:none}
-  .grid{display:block}.flip{break-inside:avoid;margin-bottom:6mm}
-  .inner{grid-template-columns:1fr 1fr;transform:none!important;gap:0}
-  .side,.back{grid-area:auto;transform:none;backface-visibility:visible;box-shadow:none;border-radius:0;border:1px dashed #999;border-top:4px solid var(--who)}
-  .back{border-left:1px dotted #555}.hint{display:none}
-}
+.A .dot,.B .dot,.C .dot,.D .dot{background:var(--who)}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--who,var(--iris));border-radius:inherit;transition:width .3s}
+.flip{perspective:1400px;border:0;background:none;padding:0;width:100%;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.inner{display:grid;transition:transform .5s cubic-bezier(.3,1.25,.5,1);transform-style:preserve-3d}
+.flip.turned .inner{transform:rotateY(180deg)}
+.side{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--who);border-radius:16px;
+  min-height:290px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 44px -26px #0007;min-width:0}
+.back{transform:rotateY(180deg)}
+.tag{display:flex;justify-content:space-between;gap:10px;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--who)}
+.tag span:last-child{color:var(--muted)}
+.cue{font:700 clamp(28px,7vw,40px)/1.15 var(--display);margin:auto 0}
+.click{display:inline-block;font:700 14px var(--body);color:var(--iris);background:color-mix(in srgb,var(--iris) 12%,transparent);border-radius:999px;padding:2px 10px}
+.say{font-size:clamp(20px,4.4vw,24px);line-height:1.45;margin:auto 0}
+.hint{font-size:13px;color:var(--muted);text-align:center}
+.nav{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
+.nav button{font:700 17px var(--body);border-radius:14px;padding:14px 8px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.nav .main{background:var(--iris);border-color:var(--iris);color:var(--card)}
+.nav button:disabled{opacity:.35;cursor:default}
+.slide{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--who);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.slide h2{font-size:22px}
+.line{display:grid;grid-template-columns:minmax(0,9.5em) 1fr;gap:4px 14px;align-items:baseline}
+.line b{font-family:var(--display);color:var(--who)}
+.line p{font-size:18px}
+@media (max-width:520px){.line{grid-template-columns:1fr}}
+@media print{.tabs,.who,#learn{display:none!important}#script{display:flex!important}body{background:#fff}.slide{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){.inner,.bar i{transition:none}}
 </style>
 
 <main class="wrap">
-<header style="display:flex;flex-direction:column;gap:10px">
-  <h1>Karteikarten: Das Auge und die Brille</h1>
-  <p class="lead">Eine Karte pro Folie. <b>Vorne</b> steht, was ihr in welcher Reihenfolge sagt (mit Klick-Hinweisen). <b>Hinten</b> stehen die Fachbegriffe in einfachen Worten und Fragen, die kommen können. Nicht Wort für Wort lernen – nur die Reihenfolge der Punkte. Den Rest erzählt ihr frei.</p>
-  <div class="how"><span><b>Klick / Tippen:</b> Karte umdrehen</span><span><b>Drucken:</b> lokale Datei öffnen, Strg+P → Querformat. Vorder- und Rückseite stehen nebeneinander: ausschneiden, in der Mitte falten.</span><span><b>Farben:</b> <span style="color:var(--a)">A</span> · <span style="color:var(--b)">B</span> · <span style="color:var(--c)">C</span> · <span style="color:var(--d)">D</span></span></div>
-</header>
-
-<div class="grid">
-
-<!-- 1 -->
-<button class="flip A" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 1 · Person A</span><span class="time">≈ 40 s</span></div>
-    <h2>Titel: Das Auge und die Brille</h2>
-    <div class="say"><b>Erster Satz (auswendig)</b>„Hallo! Unser Thema ist ein Organ, das ihr gerade alle benutzt: euer Auge – und die Brille.“</div>
-    <ol>
-      <li>Frage ans Publikum: „Hand hoch, wer trägt eine Brille oder Kontaktlinsen?“ – kurz kommentieren.</li>
-      <li>Fakt: Fast 2 von 3 Erwachsenen in Deutschland tragen eine Brille.</li>
-      <li>Auf das 3D-Auge zeigen: „Das Auge schaut immer dahin, wo etwas passiert – genau wie eures.“</li>
-      <li>Plan nennen: „Wir folgen einem Lichtstrahl: durchs Auge, ins Gehirn, dann Sehfehler, dann die Brille.“</li>
-    </ol>
-    <span class="hint">Umdrehen ↻</span>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Karteikarten: Auge &amp; Brille</h1>
+    <p class="lead">Satz für Satz in der richtigen Reihenfolge. Vorne steht das Stichwort – sag laut, was dir einfällt. Hinten steht genau der Satz, den ihr im Vortrag sagt.</p>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Modus">
+    <button id="tabLearn" role="tab" aria-selected="true" type="button">Üben</button>
+    <button id="tabScript" role="tab" aria-selected="false" type="button">Ganzer Text</button>
   </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 1 · Rückseite</span></div>
-    <dl><dt>Iris</dt><dd>der farbige Ring im Auge</dd><dt>Pupille</dt><dd>das schwarze Loch in der Mitte</dd></dl>
-    <div class="q"><b>Wenn keiner die Hand hebt:</b>„Dann seid ihr die Ausnahme – bei Erwachsenen sind es fast zwei Drittel.“</div>
-    <div class="q"><b>Tipp:</b> Langsam sprechen, ins Publikum schauen, lächeln. Der erste Satz muss sitzen.</div>
+  <div class="who" id="who" aria-label="Person">
+    <button type="button" data-who="A" class="A" aria-pressed="true"><span class="dot"></span>A · Folie 1–3</button>
+    <button type="button" data-who="B" class="B" aria-pressed="false"><span class="dot"></span>B · Folie 4 + 8</button>
+    <button type="button" data-who="C" class="C" aria-pressed="false"><span class="dot"></span>C · Folie 5</button>
+    <button type="button" data-who="D" class="D" aria-pressed="false"><span class="dot"></span>D · Folie 6–7</button>
   </div>
-</div></button>
-
-<!-- 2 -->
-<button class="flip A" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 2 · Person A</span><span class="time">≈ 1 min</span></div>
-    <h2>Aufbau des Auges + Weg des Lichts</h2>
-    <ol>
-      <li>„Hier seht ihr das Auge aufgeschnitten, von der Seite. Links ist vorne, rechts hinten.“ Größe: so breit wie eine 2-Euro-Münze.</li>
-      <li>Von links nach rechts zeigen: <b>Hornhaut</b> (Fenster) → <b>Iris</b> (farbiger Ring) → <b>Pupille</b> (Loch) → <b>Linse</b> → <b>Ziliarmuskel</b> + <b>Zonulafasern</b> (halten und ziehen die Linse).</li>
-      <li>Innen: <b>Glaskörper</b> – „wie durchsichtiger Wackelpudding“.</li>
-      <li>Hinten: <b>Netzhaut</b> = Leinwand. <b>Gelber Fleck</b> = schärfste Stelle. <b>Blinder Fleck</b> = da geht der <b>Sehnerv</b> raus.</li>
-      <li><span class="click">[Klick: Licht losschicken]</span> „Das Licht fliegt: Hornhaut, Kammerwasser, Pupille, Linse, Glaskörper, Netzhaut.“</li>
-      <li>Eselsbrücke: „Hunde Können Prima Laufen, Gurken Nicht.“</li>
-    </ol>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 2 · Rückseite</span></div>
-    <dl>
-      <dt>Hornhaut (Cornea)</dt><dd>durchsichtiges Fenster vorne</dd>
-      <dt>Lederhaut (Sklera)</dt><dd>das Weiße im Auge</dd>
-      <dt>Kammerwasser</dt><dd>klare Flüssigkeit hinter der Hornhaut</dd>
-      <dt>Glaskörper</dt><dd>Gel, das das Auge rund hält</dd>
-      <dt>Netzhaut (Retina)</dt><dd>Schicht mit Sinneszellen, „Bildsensor“</dd>
-      <dt>Fovea</dt><dd>gelber Fleck, Stelle des schärfsten Sehens</dd>
-      <dt>Blinder Fleck</dt><dd>keine Sinneszellen, da geht der Sehnerv raus</dd>
-    </dl>
-    <div class="q"><b>Frage: Warum ist alles durchsichtig?</b>Sonst käme das Licht nicht bis zur Netzhaut.</div>
-  </div>
-</div></button>
-
-<!-- 3 -->
-<button class="flip A" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 3 · Person A</span><span class="time">≈ 1 min 15 s</span></div>
-    <h2>Wer macht was? Scharfstellen</h2>
-    <ol>
-      <li><b>Hornhaut:</b> schützt und knickt das Licht am stärksten – ca. ⅔ der Arbeit.</li>
-      <li><b>Iris:</b> Muskel, regelt die Lichtmenge wie die Blende einer Kamera. <span class="click">[Klick: Licht an]</span> „Hell → Pupille klein, dunkel → groß.“</li>
-      <li><b>Pupille:</b> nur das Loch (2–8 mm). <b>Linse:</b> Feineinstellung.</li>
-      <li>„Eine Kamera schiebt die Linse. Das Auge <b>verformt</b> sie – das heißt <b>Akkommodation</b>.“</li>
-      <li><span class="click">[Klick: Ferne]</span> Muskel entspannt → Fasern straff → Linse flach → schwach.</li>
-      <li><span class="click">[Klick: Nähe]</span> Muskel spannt an → Fasern locker → Linse rund → stark.</li>
-      <li>Merksatz: „Ferne = Faulenzen.“ Handy-Beispiel: Muskel arbeitet → Augen müde.</li>
-    </ol>
-    <div class="say"><b>Übergabe</b>„Was hinten auf der Netzhaut passiert, erklärt euch jetzt [Name B].“</div>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 3 · Rückseite</span></div>
-    <dl>
-      <dt>Akkommodation</dt><dd>Scharfstellen durch Verformen der Linse</dd>
-      <dt>Ziliarmuskel</dt><dd>Ringmuskel um die Linse</dd>
-      <dt>Zonulafasern</dt><dd>Fäden, an denen die Linse hängt</dd>
-      <dt>Brechkraft</dt><dd>wie stark etwas das Licht knickt</dd>
-      <dt>Blende</dt><dd>Öffnung, die die Lichtmenge regelt</dd>
-    </dl>
-    <div class="q"><b>Fangfrage: Muskel an – Fasern straff?</b>Nein! Muskel an → Ring wird enger → Fasern <b>locker</b> → Linse rund.</div>
-    <div class="q"><b>Warum ist die Pupille schwarz?</b>Licht geht rein und kommt kaum wieder raus.</div>
-  </div>
-</div></button>
-
-<!-- 4 -->
-<button class="flip B" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 4 · Person B</span><span class="time">≈ 2 min</span></div>
-    <h2>Vom Licht zum Sehen</h2>
-    <div class="say"><b>Start</b>„Danke! Das Bild entsteht auf der Netzhaut – und es steht auf dem Kopf!“</div>
-    <ol>
-      <li>Auf den Baum zeigen: gelbe Linie von der Spitze → durch die Linse → landet <b>unten</b>. Hellblaue Linie vom Stamm → landet <b>oben</b>.</li>
-      <li>„Die Strahlen kreuzen sich wie ein X. Wie bei einer Lochkamera.“ Bild: umgekehrt, seitenverkehrt, kleiner.</li>
-      <li><span class="click">[Klick – Zoom in die Netzhaut]</span> <b>Stäbchen</b> (lila Säulen, 120 Mio., hell/dunkel) und <b>Zapfen</b> (6 Mio., Farben rot/grün/blau). Das runde Foto = echte Netzhaut.</li>
-      <li>Licht ändert den <b>Sehfarbstoff</b> → Kettenreaktion → <b>elektrisches Signal</b>. „Wie eine Solarzelle.“</li>
-      <li><span class="click">[Klick]</span> Signal über den <b>Sehnerv</b> (leuchtende Kette) → <b>Sehnervenkreuzung</b> → <b>Sehrinde</b> im Hinterkopf.</li>
-      <li>Gehirn: deutet das Bild richtig, macht aus 2 Augen 3D, füllt den blinden Fleck, erkennt mit dem Gedächtnis.</li>
-    </ol>
-    <div class="say"><b>Übergabe</b>„Was passiert, wenn das Bild nicht scharf ist, erklärt [Name C].“</div>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 4 · Rückseite</span></div>
-    <dl>
-      <dt>Reelles Bild</dt><dd>echtes Bild, das auf einer Fläche landet</dd>
-      <dt>Fotorezeptoren</dt><dd>Sinneszellen für Licht (Stäbchen, Zapfen)</dd>
-      <dt>Sehfarbstoff</dt><dd>Stoff in den Zellen, der durch Licht seine Form ändert</dd>
-      <dt>Sehrinde</dt><dd>Teil des Gehirns im Hinterkopf, der Bilder verarbeitet</dd>
-    </dl>
-    <div class="q"><b>Warum sehen wir nicht auf dem Kopf?</b>Das Gehirn hat gelernt, das Bild richtig zu deuten. Versuch mit Umkehrbrille: Nach ein paar Tagen gewöhnt man sich daran.</div>
-    <div class="q"><b>Warum nachts keine Farben?</b>Nur die Stäbchen arbeiten, die sehen keine Farben.</div>
-  </div>
-</div></button>
-
-<!-- 5 -->
-<button class="flip C" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 5 · Person C</span><span class="time">≈ 1 min 45 s</span></div>
-    <h2>Kurz- und Weitsichtigkeit</h2>
-    <ol>
-      <li>„Licht von weit weg kommt parallel ins Auge – die gelben Linien.“</li>
-      <li><b>Normal:</b> Strahlen treffen sich genau auf der Netzhaut → grüner Punkt → scharf.</li>
-      <li><span class="click">[Klick]</span> <b>Kurzsichtig:</b> Ferne unscharf (Tafel). „Seht ihr? Das Auge ist länger.“ Treffpunkt <b>vor</b> der Netzhaut → danach wieder auseinander → roter Kreis auf der Netzhaut.</li>
-      <li><span class="click">[Klick]</span> <b>Weitsichtig:</b> Nähe unscharf (Handy). Auge kürzer. Treffpunkt wäre <b>hinter</b> der Netzhaut (gestrichelt).</li>
-      <li><span class="click">[Klick]</span> „Statt eines Punktes kommt ein Fleck an: der <b>Unschärfekreis</b>.“</li>
-      <li>Zahl: „1 mm zu lang = ca. 3 Dioptrien kurzsichtig.“ Vergleich: Beamer zu nah / zu weit von der Wand.</li>
-    </ol>
-    <div class="say"><b>Übergabe</b>„Was Dioptrien sind und wie die Brille hilft, erklärt [Name D].“</div>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 5 · Rückseite</span></div>
-    <dl>
-      <dt>Myopie</dt><dd>Kurzsichtigkeit</dd>
-      <dt>Hyperopie</dt><dd>Weitsichtigkeit</dd>
-      <dt>Unschärfekreis</dt><dd>verschwommener Fleck statt Punkt</dd>
-      <dt>Augapfel</dt><dd>das ganze kugelige Auge, ca. 24 mm</dd>
-    </dl>
-    <div class="q"><b>Woher kommt Kurzsichtigkeit?</b>Gene, viel Nahsehen (Handy, Lesen), wenig Tageslicht draußen.</div>
-    <div class="q"><b>Was ist Altersweitsichtigkeit?</b>Ab ca. 45 wird die Linse steif und kann nicht mehr rund werden → Lesebrille.</div>
-  </div>
-</div></button>
-
-<!-- 6 -->
-<button class="flip D" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 6 · Person D</span><span class="time">≈ 2 min</span></div>
-    <h2>Brechung, Linsen, Dioptrien</h2>
-    <ol>
-      <li>Links: „Der Strahl knickt im Glas ab – das heißt <b>Brechung</b>.“</li>
-      <li>Warum: In Glas ist Licht langsamer (200 000 statt 300 000 km/s). Auto fährt schräg auf eine Wiese → ein Rad wird zuerst langsamer → Auto dreht sich.</li>
-      <li>Regel: „Licht knickt immer zur dickeren Stelle des Glases.“</li>
-      <li><span class="click">[Regler auf +]</span> <b>Sammellinse</b>, Mitte dick, <b>konvex</b>. Strahlen treffen sich im <b>Brennpunkt</b> (heller Punkt). Abstand = <b>Brennweite</b>.</li>
-      <li><span class="click">[Regler auf −]</span> <b>Zerstreuungslinse</b>, Rand dick, <b>konkav</b>. Strahlen laufen auseinander.</li>
-      <li><span class="click">[Regler auf 0]</span> Fensterglas – nichts passiert.</li>
-      <li>Dioptrie = 1 / Brennweite in Metern. Plus = sammeln, Minus = zerstreuen. Je größer die Zahl, desto stärker. Auge ≈ 60 dpt.</li>
-    </ol>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 6 · Rückseite</span></div>
-    <dl>
-      <dt>Brechung</dt><dd>Licht knickt beim Wechsel Luft ↔ Glas ab</dd>
-      <dt>Lot</dt><dd>gedachte Linie senkrecht zur Oberfläche</dd>
-      <dt>konvex</dt><dd>nach außen gewölbt (Sammellinse)</dd>
-      <dt>konkav</dt><dd>nach innen gewölbt, wie eine Höhle (Zerstreuungslinse)</dd>
-      <dt>Brennpunkt</dt><dd>Punkt, wo sich die Strahlen treffen</dd>
-      <dt>Dioptrie</dt><dd>Einheit der Brechkraft, D = 1 / f</dd>
-    </dl>
-    <div class="q"><b>Rechenbeispiel:</b>f = 0,5 m → 1 / 0,5 = 2 dpt. −2,5 dpt → f = 40 cm, Zerstreuungslinse.</div>
-    <div class="q"><b>Alltag:</b> Strohhalm im Wasserglas sieht geknickt aus.</div>
-  </div>
-</div></button>
-
-<!-- 7 -->
-<button class="flip D" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 7 · Person D</span><span class="time">≈ 1 min 30 s</span></div>
-    <h2>Die Brille macht es wieder scharf</h2>
-    <ol>
-      <li>„Ohne Brille seht ihr die roten Treffpunkte: vor und hinter der Netzhaut.“</li>
-      <li><span class="click">[Klick: Brille aufsetzen]</span> Links fliegt ein <b>Minusglas</b> rein (Rand dick).</li>
-      <li>„Es spreizt die Strahlen ein bisschen → sie treffen sich <b>später</b> → genau auf der Netzhaut. Grün!“</li>
-      <li>Rechts: <b>Plusglas</b> (Mitte dick) bündelt vorher etwas → Treffpunkt <b>früher</b> → genau auf der Netzhaut.</li>
-      <li>„Brille + Auge zusammen haben genau die richtige Brechkraft.“</li>
-      <li>Merksatz: <b>Kurz – Konkav – Minus</b> · <b>Weit – Wölbung – Plus</b>.</li>
-      <li>Demo (optional): Brille über einen Text halten. Schrift größer = Plus, kleiner = Minus.</li>
-    </ol>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 7 · Rückseite</span></div>
-    <dl>
-      <dt>Minusglas</dt><dd>Zerstreuungslinse, für Kurzsichtige</dd>
-      <dt>Plusglas</dt><dd>Sammellinse, für Weitsichtige</dd>
-    </dl>
-    <div class="q"><b>Macht die Brille das Auge gesund?</b>Nein. Sie gibt den Strahlen nur den richtigen Schubs, bevor sie ins Auge gehen.</div>
-    <div class="q"><b>Und Kontaktlinsen?</b>Gleiches Prinzip, sitzen direkt auf der Hornhaut.</div>
-    <div class="q"><b>Rechnung:</b> Auge 63 dpt (zu stark) + Brille −3 dpt = 60 dpt → passt.</div>
-  </div>
-</div></button>
-
-<!-- 8 -->
-<button class="flip B" type="button"><div class="inner">
-  <div class="side front">
-    <div class="head"><span class="no">Folie 8 · Person B</span><span class="time">≈ 45 s</span></div>
-    <h2>Zusammenfassung + Fragen</h2>
-    <ol>
-      <li>Ein Satz für alles: „Hornhaut und Linse bündeln das Licht → umgedrehtes Bild auf der Netzhaut → Stäbchen und Zapfen machen Signale → das Gehirn macht daraus Sehen.“</li>
-      <li>Tabelle Zeile für Zeile: unscharf (Ferne / Nähe) → Treffpunkt (vor / hinter) → Ursache (zu lang / zu kurz) → Brille (Minus / Plus).</li>
-      <li>„Danke fürs Zuhören! Habt ihr Fragen?“</li>
-    </ol>
-    <div class="say"><b>Bonus-Satz zum KI-Bild</b>„Wir haben KI für Ideen genutzt. Ein KI-Bild hatte aber Fehler: Parallele Strahlen müssen sich in einem Punkt auf der Netzhaut treffen. Deshalb haben wir alles mit dem Physikbuch geprüft.“</div>
-    <span class="hint">Umdrehen ↻</span>
-  </div>
-  <div class="side back">
-    <div class="head"><span class="no">Folie 8 · Rückseite</span></div>
-    <div class="q"><b>Unter Wasser unscharf – warum?</b>Wasser und Hornhaut knicken das Licht fast gleich. Die Hornhaut verliert ihre Wirkung. Taucherbrille bringt Luft zurück.</div>
-    <div class="q"><b>Warum hilft Augen-Zusammenkneifen?</b>Kleinere Öffnung → kleinerer Unschärfefleck, wie bei einer Lochkamera.</div>
-    <div class="q"><b>Hornhautverkrümmung?</b>Hornhaut wie ein Rugbyball gewölbt → Punkte werden Striche. Zylinderglas hilft.</div>
-    <div class="q"><b>Frage, die ihr nicht wisst:</b>„Gute Frage, das haben wir nicht genau recherchiert – ich vermute …“</div>
-  </div>
-</div></button>
-
-</div>
+  <section id="learn" style="display:flex;flex-direction:column;gap:12px" aria-live="polite">
+    <div class="prog"><span id="progTxt"></span><span id="slideTxt"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="cardBox"></div>
+    <div class="nav"><button id="prevBtn" type="button">‹ Zurück</button><button id="mainBtn" class="main" type="button">Satz zeigen</button><button id="nextBtn" type="button">Weiter ›</button></div>
+    <p class="hint" id="keysHint">Tastatur: Leertaste = umdrehen · ← → = blättern</p>
+  </section>
+  <section id="script" style="display:none;flex-direction:column;gap:14px"></section>
 </main>
 
 <script>
-document.querySelectorAll('.flip').forEach(b => {
-  b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('click', () => { const t = b.classList.toggle('turned'); b.setAttribute('aria-pressed', String(t)); });
+(() => {
+/* [ ] = was ihr dabei klickt */
+const S = [
+  { p: 'A', f: 1, t: 'Titel', s: [
+    ['Begrüßung', 'Hallo! Unser Thema ist das Auge und die Brille.'],
+    ['Frage ans Publikum', 'Kurze Frage: Hand hoch – wer trägt eine Brille oder Kontaktlinsen?'],
+    ['Zahl', 'Fast zwei von drei Erwachsenen in Deutschland tragen eine Brille.'],
+    ['Plan', 'Wir folgen heute einem Lichtstrahl: erst durch das Auge, dann ins Gehirn. Danach schauen wir, was bei Kurz- und Weitsichtigkeit schiefgeht – und wie eine Brille das repariert.']] },
+  { p: 'A', f: 2, t: 'Aufbau des Auges', s: [
+    ['Das Bild', 'Hier seht ihr das Auge – aufgeschnitten, wie ein Produkt in Einzelteilen. Es ist so groß wie eine 2-Euro-Münze.'],
+    ['Hornhaut', 'Ganz vorne ist die Hornhaut, auf Latein Cornea – das durchsichtige Fenster.'],
+    ['Lederhaut', 'Das Weiße außen ist die Lederhaut.'],
+    ['Iris + Pupille', 'Dahinter liegt die Iris, der farbige Ring. In der Mitte ist das Loch: die Pupille.'],
+    ['Linse + Muskel', 'Hinter der Pupille hängt die Linse an feinen Fäden, den Zonulafasern. Um die Linse liegt ein Ringmuskel: der Ziliarmuskel.'],
+    ['Glaskörper', 'Innen ist ein durchsichtiges Gel – der Glaskörper.'],
+    ['Netzhaut', 'Hinten liegt die Netzhaut, die Retina – der Bildsensor. Im gelben Fleck sehen wir am schärfsten. Am blinden Fleck geht der Sehnerv raus.'],
+    ['[Licht losschicken] Weg des Lichts', 'Das Licht geht so: Hornhaut, Kammerwasser, Pupille, Linse, Glaskörper, Netzhaut. Eselsbrücke: Hunde Können Prima Laufen, Gurken Nicht.']] },
+  { p: 'A', f: 3, t: 'Wer macht was + Scharfstellen', s: [
+    ['Hornhaut', 'Jedes Teil hat einen Job. Die Hornhaut schützt und knickt das Licht am stärksten – etwa zwei Drittel der Arbeit.'],
+    ['[Licht an] Iris', 'Die Iris regelt die Lichtmenge wie eine Kamerablende. Bei Helligkeit wird die Pupille klein, im Dunkeln groß.'],
+    ['Linse', 'Die Linse macht die Feineinstellung.'],
+    ['Akkommodation', 'Eine Kamera verschiebt ihre Linse. Das Auge verformt sie – das heißt Akkommodation.'],
+    ['[Ferne]', 'Schauen wir in die Ferne, ist der Ziliarmuskel entspannt. Die Fasern sind straff und ziehen die Linse flach. Flache Linse heißt: schwache Brechung.'],
+    ['[Nähe]', 'Schauen wir auf etwas Nahes, spannt sich der Ziliarmuskel an. Die Fasern werden locker, die Linse wird rund. Runde Linse heißt: starke Brechung.'],
+    ['Merksatz + Übergabe', 'Merksatz: Ferne heißt Faulenzen. – Was hinten auf der Netzhaut passiert, erklärt euch jetzt [Name B].']] },
+  { p: 'B', f: 4, t: 'Vom Licht zum Sehen', s: [
+    ['Wo ist das Bild?', 'Danke! Das Bild entsteht auf der Netzhaut – am schärfsten im gelben Fleck.'],
+    ['Auf dem Kopf', 'Und jetzt das Verrückte: Es steht auf dem Kopf! Licht läuft geradeaus. Der Strahl von der Baumspitze landet unten, der vom Stamm landet oben.'],
+    ['Lochkamera', 'Die Strahlen kreuzen sich wie ein X – wie bei einer Lochkamera. Physiker sagen: ein reelles, umgekehrtes, verkleinertes Bild.'],
+    ['[Klick] Stäbchen + Zapfen', 'In der Netzhaut sitzen Sinneszellen: etwa 120 Millionen Stäbchen für hell und dunkel und etwa 6 Millionen Zapfen für Farben – Rot, Grün und Blau.'],
+    ['Licht → Strom', 'Licht ändert den Sehfarbstoff. Das startet eine Kettenreaktion – am Ende entsteht ein elektrisches Signal.'],
+    ['Nachts', 'Nachts arbeiten fast nur die Stäbchen – deshalb sehen wir im Dunkeln kaum Farben.'],
+    ['[Klick] Sehnerv', 'Über den Sehnerv laufen die Signale wie über eine Kette – über die Sehnervenkreuzung zur Sehrinde im Hinterkopf.'],
+    ['Gehirn + Übergabe', 'Das Gehirn deutet das Bild richtig herum, macht aus zwei Augen 3D und erkennt Dinge mit dem Gedächtnis. Was passiert, wenn das Bild unscharf ist, erklärt [Name C].']] },
+  { p: 'C', f: 5, t: 'Kurz- und Weitsichtigkeit', s: [
+    ['Einstieg', 'Bei vielen Menschen landet das Bild nicht scharf auf der Netzhaut.'],
+    ['Normal', 'Licht von weit weg kommt parallel ins Auge. Beim gesunden Auge treffen sich die Strahlen genau auf der Netzhaut – grüner Punkt, scharf.'],
+    ['[Klick] Kurzsichtig', 'Kurzsichtige sehen nah gut, aber die Ferne unscharf – zum Beispiel die Tafel. Seht ihr? Das Auge ist zu lang. Die Strahlen treffen sich vor der Netzhaut.'],
+    ['[Klick] Weitsichtig', 'Weitsichtige sehen die Ferne gut, aber die Nähe unscharf – zum Beispiel das Handy. Das Auge ist zu kurz. Die Strahlen würden sich hinter der Netzhaut treffen.'],
+    ['[Klick] Unschärfekreis', 'In beiden Fällen kommt statt eines Punktes ein Fleck an – der Unschärfekreis.'],
+    ['Zahl + Übergabe', 'Schon 1 Millimeter zu lang heißt etwa 3 Dioptrien kurzsichtig. Was Dioptrien sind, erklärt [Name D].']] },
+  { p: 'D', f: 6, t: 'Brechung, Linsen, Dioptrien', s: [
+    ['Brechung', 'Danke! Eine Brille funktioniert durch Brechung: Licht knickt ab, wenn es von Luft in Glas geht – wie der Laser auf dem Foto.'],
+    ['Warum?', 'In Glas ist Licht langsamer: etwa 200.000 statt 300.000 Kilometer pro Sekunde.'],
+    ['Auto-Vergleich', 'Wie ein Auto, das schräg auf eine Wiese fährt: Das Rad im Gras wird zuerst langsamer – und das Auto dreht sich.'],
+    ['[Regler auf +]', 'Die Sammellinse ist in der Mitte dick – konvex. Die Strahlen treffen sich im Brennpunkt. Der Abstand dahin heißt Brennweite.'],
+    ['[Regler auf −]', 'Die Zerstreuungslinse ist am Rand dick – konkav. Sie lässt die Strahlen auseinanderlaufen.'],
+    ['Dioptrie', 'Die Einheit heißt Dioptrie: 1 geteilt durch die Brennweite in Metern. Plus heißt Sammellinse, Minus heißt Zerstreuungslinse. Das ganze Auge hat etwa 60 Dioptrien.']] },
+  { p: 'D', f: 7, t: 'Die Brille macht es scharf', s: [
+    ['Einstieg', 'Jetzt bringen wir alles zusammen. Rot heißt: unscharf.'],
+    ['[Brille aufsetzen] Kurzsichtig', 'Das kurzsichtige Auge bricht zu stark. Das Minusglas spreizt die Strahlen ein bisschen – sie treffen sich später, genau auf der Netzhaut.'],
+    ['Weitsichtig', 'Das weitsichtige Auge bricht zu schwach. Das Plusglas bündelt die Strahlen vorher – sie treffen sich früher, genau auf der Netzhaut.'],
+    ['Merksatz', 'Merksatz: Kurz – Konkav – Minus. Weit – Wölbung – Plus.'],
+    ['Test', 'Tipp: Haltet eine Brille über einen Text. Wird die Schrift größer, ist es ein Plusglas. Wird sie kleiner, ein Minusglas.']] },
+  { p: 'B', f: 8, t: 'Zusammenfassung', s: [
+    ['Alles in einem Satz', 'Fassen wir zusammen: Hornhaut und Linse bündeln das Licht, auf der Netzhaut entsteht ein umgedrehtes Bild, Stäbchen und Zapfen machen Signale – und das Gehirn macht daraus Sehen.'],
+    ['Sehfehler', 'Kurzsichtig: Treffpunkt vor der Netzhaut, Minusglas. Weitsichtig: Treffpunkt hinter der Netzhaut, Plusglas.'],
+    ['Ende', 'Danke fürs Zuhören! Habt ihr Fragen?']] }
+];
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const clicks = s => esc(s).replace(/\[(.+?)\]/g, '<span class="click">$1</span>');
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let who = store.get('kk3-who', 'A'), mode = 'learn', i = 0, flipped = false;
+const deck = () => S.filter(x => x.p === who).flatMap(x => x.s.map(([cue, say]) => ({ f: x.f, t: x.t, cue, say })));
+
+function render() {
+  const d = deck(), c = d[i];
+  $('#progTxt').textContent = `Karte ${i + 1} von ${d.length}`;
+  $('#slideTxt').textContent = `Folie ${c.f} · ${c.t}`;
+  $('#bar').style.width = ((i + 1) / d.length * 100) + '%';
+  const tag = `<div class="tag"><span>Folie ${c.f}</span><span>Person ${who}</span></div>`;
+  $('#cardBox').innerHTML = `<button class="flip${flipped ? ' turned' : ''}" id="flipBtn" type="button" aria-label="Karte umdrehen"><div class="inner">
+    <div class="side front">${tag}<div class="cue">${clicks(c.cue)}</div><div class="hint">Was sagst du hier? Erst laut sagen – dann tippen.</div></div>
+    <div class="side back">${tag}<div class="say">${clicks(c.say)}</div></div></div></button>`;
+  $('#flipBtn').onclick = flip;
+  $('#mainBtn').textContent = flipped ? 'Nächster Satz' : 'Satz zeigen';
+  $('#prevBtn').disabled = i === 0; $('#nextBtn').disabled = i === d.length - 1;
+}
+function flip() { flipped = !flipped; $('#flipBtn').classList.toggle('turned', flipped); $('#mainBtn').textContent = flipped ? 'Nächster Satz' : 'Satz zeigen'; }
+function go(n) { const d = deck(); i = Math.max(0, Math.min(d.length - 1, n)); flipped = false; render(); }
+function renderScript() {
+  $('#script').innerHTML = S.filter(x => x.p === who).map(x => `<article class="slide ${x.p}"><div class="tag"><span>Folie ${x.f} · Person ${x.p}</span></div><h2>${esc(x.t)}</h2>
+    ${x.s.map(([cue, say]) => `<div class="line"><b>${clicks(cue)}</b><p>${clicks(say)}</p></div>`).join('')}</article>`).join('');
+}
+function setWho(w) {
+  who = w; store.set('kk3-who', w); i = 0; flipped = false;
+  document.querySelectorAll('#who button').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === w));
+  document.querySelector('#learn').className = w; render(); renderScript();
+}
+function setMode(m) {
+  mode = m; $('#tabLearn').setAttribute('aria-selected', m === 'learn'); $('#tabScript').setAttribute('aria-selected', m === 'script');
+  $('#learn').style.display = m === 'learn' ? 'flex' : 'none'; $('#script').style.display = m === 'script' ? 'flex' : 'none';
+}
+$('#mainBtn').onclick = () => (flipped ? go(i + 1) : flip());
+$('#prevBtn').onclick = () => go(i - 1); $('#nextBtn').onclick = () => go(i + 1);
+$('#tabLearn').onclick = () => setMode('learn'); $('#tabScript').onclick = () => setMode('script');
+document.querySelectorAll('#who button').forEach(b => { b.onclick = () => setWho(b.dataset.who); });
+addEventListener('keydown', e => {
+  if (mode !== 'learn' || e.target.tagName === 'BUTTON' && e.key === ' ') return;
+  if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1);
 });
+if (matchMedia('(hover: none)').matches) $('#keysHint').hidden = true;
+setWho(['A', 'B', 'C', 'D'].includes(who) ? who : 'A'); setMode('learn');
+})();
 </script>
