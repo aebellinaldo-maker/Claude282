@@ -76,6 +76,10 @@ td:first-child{color:var(--muted);font-size:16px}
 .f.show{opacity:1;transform:none;filter:none}
 .slide.leaving .in,.slide.leaving .f.show,.slide.leaving h1,.slide.leaving h2{animation:out .34s ease-in both!important}
 @keyframes out{to{opacity:0;transform:translateY(-22px) scale(.985);filter:blur(14px)}}
+.tip{border-bottom:2px dotted var(--glass);cursor:help;position:relative}
+.tip:hover::after,.tip:focus::after,.tip.open::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:6px;width:max-content;max-width:300px;background:#06121cf2;border:1px solid var(--glass);padding:7px 11px;border-radius:10px;font:600 15px/1.35 var(--body);color:var(--ink);z-index:30;white-space:normal;text-shadow:none;box-shadow:0 10px 30px #000a}
+.gloss{margin-top:12px;padding:10px 14px;border-left:3px solid var(--glass);background:#8fdcf514;border-radius:0 10px 10px 0;font-size:16px}
+.gloss p{margin:2px 0}.gloss b{color:var(--glass)}
 /* 3D labels (positioned by cinema.js) */
 #labels{position:absolute;inset:0;pointer-events:none;z-index:6}
 #labels svg{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:visible}
@@ -362,6 +366,72 @@ function split(h) {
 }
 $$('.slide h1, .slide h2').forEach(split);
 $$('.slide').forEach(s => $$('.in', s).forEach((e, k) => e.style.setProperty('--d', (260 + k * 95) + 'ms')));
+
+const GL = [
+  ['Hornhaut', 'das durchsichtige Fenster ganz vorne am Auge'],
+  ['Cornea', 'lateinisch für Hornhaut'],
+  ['Lederhaut', 'das Weiße im Auge – die feste Schutzhülle'],
+  ['Iris', 'der farbige Ring im Auge; ein Muskel, der regelt, wie viel Licht reinkommt'],
+  ['Pupille', 'das schwarze Loch in der Mitte der Iris'],
+  ['Zonulafasern', 'ganz feine Fäden, an denen die Linse hängt'],
+  ['Ziliarmuskel', 'ein Ringmuskel um die Linse; zieht er sich zusammen, wird die Linse rund'],
+  ['Linse', 'weiches, durchsichtiges „Glas“ im Auge, das scharf stellt'],
+  ['Glaskörper', 'durchsichtiges Gel, das das Auge von innen füllt und rund hält'],
+  ['Kammerwasser', 'klare Flüssigkeit direkt hinter der Hornhaut'],
+  ['Netzhaut', 'die Schicht hinten im Auge mit den Sinneszellen – die „Leinwand“'],
+  ['Retina', 'lateinisch für Netzhaut'],
+  ['gelben Fleck', 'die Stelle der Netzhaut, an der wir am schärfsten sehen'],
+  ['blinden Fleck', 'die Stelle, an der der Sehnerv rausgeht – dort gibt es keine Sinneszellen'],
+  ['Sehnerv', 'das „Kabel“, das die Signale vom Auge ins Gehirn bringt'],
+  ['Kamerablende', 'die verstellbare Öffnung einer Kamera, die die Lichtmenge regelt'],
+  ['Akkommodation', 'Scharfstellen, indem die Linse ihre Form ändert'],
+  ['Brechung', 'Licht knickt ab, wenn es schräg in einen anderen Stoff geht (z. B. von Luft in Glas)'],
+  ['Lochkamera', 'eine dunkle Box mit kleinem Loch – innen entsteht ein Bild, das auf dem Kopf steht'],
+  ['reelles', 'reell = ein echtes Bild, das man auf einer Fläche auffangen kann'],
+  ['Sinneszellen', 'Zellen, die etwas messen – hier: Licht'],
+  ['Stäbchen', 'Sinneszellen für hell und dunkel, arbeiten auch nachts'],
+  ['Zapfen', 'Sinneszellen für Farben (rot, grün, blau), brauchen viel Licht'],
+  ['Sehfarbstoff', 'ein Stoff in Stäbchen und Zapfen, der sich bei Licht verändert'],
+  ['Kettenreaktion', 'ein Vorgang löst den nächsten aus, wie bei Dominosteinen'],
+  ['Sehnervenkreuzung', 'Stelle im Kopf, an der sich die Sehnerven beider Augen kreuzen'],
+  ['Sehrinde', 'der Teil des Gehirns im Hinterkopf, der die Bilder verarbeitet'],
+  ['Unschärfekreis', 'ein verschwommener Fleck statt eines scharfen Punktes'],
+  ['Dioptrie', 'die Einheit für die Stärke einer Linse (Brechkraft)'],
+  ['Brennpunkt', 'der Punkt, in dem sich die Lichtstrahlen hinter einer Linse treffen'],
+  ['Brennweite', 'der Abstand von der Linse bis zum Brennpunkt'],
+  ['Sammellinse', 'Linse, die in der Mitte dick ist und Licht bündelt (Plusglas)'],
+  ['Zerstreuungslinse', 'Linse, die am Rand dick ist und Licht auseinanderlaufen lässt (Minusglas)'],
+  ['konvex', 'nach außen gewölbt, wie ein Bauch'],
+  ['konkav', 'nach innen gewölbt, wie eine Höhle'],
+  ['Minusglas', 'Brillenglas für Kurzsichtige – eine Zerstreuungslinse'],
+  ['Plusglas', 'Brillenglas für Weitsichtige – eine Sammellinse'],
+  ['parallel', 'nebeneinander in dieselbe Richtung, ohne sich zu treffen']
+];
+/* ---------- Fachbegriffe: jeder Begriff wird nur beim ersten Auftauchen erklärt ---------- */
+(function () {
+  const isL = c => /[A-Za-zÄÖÜäöüß]/.test(c || ' ');
+  const find = (txt, t) => { let i = -1; while ((i = txt.indexOf(t, i + 1)) >= 0) { const b = txt[i + t.length]; if (!isL(txt[i - 1]) && (!isL(b) || b === 'n' || b === 's')) return i; } return -1; };
+  const onSlide = new Set(), inNotes = new Set();
+  $$('.slide').forEach(slide => {
+    const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('h1, h2, .fb, svg, button, .notes, .count, .credits, .tip') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const [t, e] of GL) {
+      if (onSlide.has(t)) continue;
+      for (let k = 0; k < nodes.length; k++) {
+        const n = nodes[k]; if (!n.parentNode) continue;
+        const i = find(n.textContent, t); if (i < 0) continue;
+        const mid = n.splitText(i), rest = mid.splitText(t.length);
+        const sp = document.createElement('span'); sp.className = 'tip'; sp.tabIndex = 0; sp.dataset.tip = e; sp.textContent = t;
+        mid.replaceWith(sp); nodes.push(rest); onSlide.add(t); break;
+      }
+    }
+    const note = slide.querySelector('.notes'); if (!note) return;
+    const txt = note.textContent, list = GL.filter(([t]) => !inNotes.has(t) && find(txt, t) >= 0);
+    list.forEach(([t]) => inNotes.add(t));
+    if (list.length) note.insertAdjacentHTML('beforeend', '<div class="gloss"><div class="who">Begriffe einfach erklärt</div>' + list.map(([t, e]) => `<p><b>${t}</b> = ${e}</p>`).join('') + '</div>');
+  });
+  document.addEventListener('click', e => { const t = e.target.closest('.tip'); $$('.tip.open').forEach(x => { if (x !== t) x.classList.remove('open'); }); if (t) t.classList.toggle('open'); });
+})();
 
 /* ---------- 2D fallback: background streaks ---------- */
 const cv = $('#bgfx'), cx = cv.getContext('2d'); let parts = [];
