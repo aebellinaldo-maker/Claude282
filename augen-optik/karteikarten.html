@@ -42,6 +42,9 @@ button:focus-visible{outline:3px solid var(--ray);outline-offset:2px}
 .cue{font:700 clamp(28px,7vw,40px)/1.15 var(--display);margin:auto 0}
 .click{display:inline-block;font:700 14px var(--body);color:var(--iris);background:color-mix(in srgb,var(--iris) 12%,transparent);border-radius:999px;padding:2px 10px}
 .say{font-size:clamp(20px,4.4vw,24px);line-height:1.45;margin:auto 0}
+.terms{background:var(--ray-soft);border-left:4px solid var(--ray);border-radius:0 10px 10px 0;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.terms p{font-size:15px;line-height:1.4}.terms b{color:var(--ink);font-family:var(--body)}
+.line .terms{margin-top:6px}
 .hint{font-size:13px;color:var(--muted);text-align:center}
 .nav{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
 .nav button{font:700 17px var(--body);border-radius:14px;padding:14px 8px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
@@ -145,6 +148,51 @@ const S = [
     ['Ende', 'Danke fürs Zuhören! Habt ihr Fragen?']] }
 ];
 const $ = s => document.querySelector(s);
+
+/* Fachbegriffe: tauchen sie in einem Satz auf, steht die Erklärung auf der Kartenrückseite */
+const GL = [
+  ['Hornhaut', 'das durchsichtige Fenster ganz vorne am Auge'],
+  ['Cornea', 'lateinisch für Hornhaut'],
+  ['Lederhaut', 'das Weiße im Auge – die feste Schutzhülle'],
+  ['Iris', 'der farbige Ring im Auge; ein Muskel, der regelt, wie viel Licht reinkommt'],
+  ['Pupille', 'das schwarze Loch in der Mitte der Iris'],
+  ['Zonulafasern', 'ganz feine Fäden, an denen die Linse hängt'],
+  ['Ziliarmuskel', 'ein Ringmuskel um die Linse; zieht er sich zusammen, wird die Linse rund'],
+  ['Linse', 'weiches, durchsichtiges „Glas“ im Auge, das scharf stellt'],
+  ['Glaskörper', 'durchsichtiges Gel, das das Auge von innen füllt und rund hält'],
+  ['Kammerwasser', 'klare Flüssigkeit direkt hinter der Hornhaut'],
+  ['Netzhaut', 'die Schicht hinten im Auge mit den Sinneszellen – die „Leinwand“'],
+  ['Retina', 'lateinisch für Netzhaut'],
+  ['gelben Fleck', 'die Stelle der Netzhaut, an der wir am schärfsten sehen'],
+  ['blinden Fleck', 'die Stelle, an der der Sehnerv rausgeht – dort gibt es keine Sinneszellen'],
+  ['Sehnerv', 'das „Kabel“, das die Signale vom Auge ins Gehirn bringt'],
+  ['Kamerablende', 'die verstellbare Öffnung einer Kamera, die die Lichtmenge regelt'],
+  ['Akkommodation', 'Scharfstellen, indem die Linse ihre Form ändert'],
+  ['Brechung', 'Licht knickt ab, wenn es schräg in einen anderen Stoff geht (z. B. von Luft in Glas)'],
+  ['Lochkamera', 'eine dunkle Box mit kleinem Loch – innen entsteht ein Bild, das auf dem Kopf steht'],
+  ['reelles', 'reell = ein echtes Bild, das man auf einer Fläche auffangen kann'],
+  ['Sinneszellen', 'Zellen, die etwas messen – hier: Licht'],
+  ['Stäbchen', 'Sinneszellen für hell und dunkel, arbeiten auch nachts'],
+  ['Zapfen', 'Sinneszellen für Farben (rot, grün, blau), brauchen viel Licht'],
+  ['Sehfarbstoff', 'ein Stoff in Stäbchen und Zapfen, der sich bei Licht verändert'],
+  ['Kettenreaktion', 'ein Vorgang löst den nächsten aus, wie bei Dominosteinen'],
+  ['Sehnervenkreuzung', 'Stelle im Kopf, an der sich die Sehnerven beider Augen kreuzen'],
+  ['Sehrinde', 'der Teil des Gehirns im Hinterkopf, der die Bilder verarbeitet'],
+  ['Unschärfekreis', 'ein verschwommener Fleck statt eines scharfen Punktes'],
+  ['Dioptrie', 'die Einheit für die Stärke einer Linse (Brechkraft)'],
+  ['Brennpunkt', 'der Punkt, in dem sich die Lichtstrahlen hinter einer Linse treffen'],
+  ['Brennweite', 'der Abstand von der Linse bis zum Brennpunkt'],
+  ['Sammellinse', 'Linse, die in der Mitte dick ist und Licht bündelt (Plusglas)'],
+  ['Zerstreuungslinse', 'Linse, die am Rand dick ist und Licht auseinanderlaufen lässt (Minusglas)'],
+  ['konvex', 'nach außen gewölbt, wie ein Bauch'],
+  ['konkav', 'nach innen gewölbt, wie eine Höhle'],
+  ['Minusglas', 'Brillenglas für Kurzsichtige – eine Zerstreuungslinse'],
+  ['Plusglas', 'Brillenglas für Weitsichtige – eine Sammellinse'],
+  ['parallel', 'nebeneinander in dieselbe Richtung, ohne sich zu treffen']
+];
+const termsF = say => GL.filter(([t]) => say.includes(t));
+const termBox = say => { const t = termsF(say); return t.length ? `<div class="terms">${t.map(([w, e]) => `<p><b>${esc(w)}</b> = ${esc(e)}</p>`).join('')}</div>` : ''; };
+
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const clicks = s => esc(s).replace(/\[(.+?)\]/g, '<span class="click">$1</span>');
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -159,7 +207,7 @@ function render() {
   const tag = `<div class="tag"><span>Folie ${c.f}</span><span>Person ${who}</span></div>`;
   $('#cardBox').innerHTML = `<button class="flip${flipped ? ' turned' : ''}" id="flipBtn" type="button" aria-label="Karte umdrehen"><div class="inner">
     <div class="side front">${tag}<div class="cue">${clicks(c.cue)}</div><div class="hint">Was sagst du hier? Erst laut sagen – dann tippen.</div></div>
-    <div class="side back">${tag}<div class="say">${clicks(c.say)}</div></div></div></button>`;
+    <div class="side back">${tag}<div class="say">${clicks(c.say)}</div>${termBox(c.say)}</div></div></button>`;
   $('#flipBtn').onclick = flip;
   $('#mainBtn').textContent = flipped ? 'Nächster Satz' : 'Satz zeigen';
   $('#prevBtn').disabled = i === 0; $('#nextBtn').disabled = i === d.length - 1;
@@ -168,7 +216,7 @@ function flip() { flipped = !flipped; $('#flipBtn').classList.toggle('turned', f
 function go(n) { const d = deck(); i = Math.max(0, Math.min(d.length - 1, n)); flipped = false; render(); }
 function renderScript() {
   $('#script').innerHTML = S.filter(x => x.p === who).map(x => `<article class="slide ${x.p}"><div class="tag"><span>Folie ${x.f} · Person ${x.p}</span></div><h2>${esc(x.t)}</h2>
-    ${x.s.map(([cue, say]) => `<div class="line"><b>${clicks(cue)}</b><p>${clicks(say)}</p></div>`).join('')}</article>`).join('');
+    ${x.s.map(([cue, say]) => `<div class="line"><b>${clicks(cue)}</b><div><p>${clicks(say)}</p>${termBox(say)}</div></div>`).join('')}</article>`).join('');
 }
 function setWho(w) {
   who = w; store.set('kk3-who', w); i = 0; flipped = false;
