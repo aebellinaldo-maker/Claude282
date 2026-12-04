@@ -167,7 +167,38 @@ input[type=date],.inp,select,textarea{border:1.5px solid var(--line);border-radi
 textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px}
 .foot{color:var(--mut);font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:860px){.tg,.cols{grid-template-columns:minmax(0,1fr)}}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.day{flex:1 1 150px;display:grid;gap:2px;text-align:left;min-height:58px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.day b{font:700 18px 'Space Grotesk',sans-serif}
+.day small{font-size:13px;color:var(--mut)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.day[aria-pressed=true] small{color:var(--bg);opacity:.85}
+.pcols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:900px){#pside{position:sticky;top:76px}}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-end;margin:4px 0 16px}
+.dhead h2{font-size:clamp(26px,3.4vw,36px)}
+.blk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;margin-bottom:10px}
+.blk.done{background:var(--soft)}
+.blk.done h3{text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.tm{font:700 30px/1 'Space Grotesk',sans-serif;color:var(--blue);text-align:center}
+.tm small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.blk h3{font-size:20px;margin-bottom:4px}
+.blk ol,.box ul{margin:4px 0 10px;padding-left:20px}
+.blk li{margin:3px 0}
+.goal{margin:0 0 12px;font-size:15px;font-weight:600}
+.goal span{color:var(--blue)}
+.ck{display:inline-flex;gap:8px;align-items:center;font-weight:600;min-height:44px;cursor:pointer;padding:0 6px}
+.ck input{width:22px;height:22px;accent-color:var(--blue)}
+.ps{color:var(--mut);font-size:14px;margin:2px 0 12px;padding-left:82px}
+.prin{margin:0;padding-left:20px}
+.prin li{margin:6px 0}
+.ftb{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.ftb[hidden]{display:none}
+.ftb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ftb strong{font:700 24px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftb button{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+@media(max-width:600px){.blk{grid-template-columns:minmax(0,1fr);gap:8px}.tm{text-align:left}.tm small{display:inline;margin-left:6px}.ps{padding-left:0}}
+@media(max-width:860px){.tg,.cols,.pcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#trc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#trc .chip{flex:none}.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:330px}.th{grid-template-columns:auto minmax(0,1fr)}.th .pg{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -193,6 +224,7 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
  </div>
 </header>
 <div class="tabs"><nav aria-label="Bereiche"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" data-v="plan">3-Tage-Plan</button>
  <button class="tab" role="tab" data-v="checkliste">Checkliste</button>
  <button class="tab" role="tab" data-v="spickzettel">Spickzettel</button>
  <button class="tab" role="tab" data-v="training">Training</button>
@@ -201,7 +233,11 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
 </div></nav></div>
 <main class="band" style="padding-top:22px">
  <div class="wrap">
-  <section class="view" id="v-checkliste">
+  <section class="view" id="v-plan">
+   <div class="days" id="pdays"></div>
+   <div class="pcols"><div id="pbody"></div><aside class="panel side" id="pside"></aside></div>
+  </section>
+  <section class="view" id="v-checkliste" hidden>
    <div class="chips" id="tchips"></div>
    <p class="hint">Tipp auf ein Kann-Kärtchen: offen → unsicher → sitzt. Tafel-Aufgaben abhaken, Lösungen erst nach dem Rechnen aufklappen.</p>
    <div id="topics"></div>
@@ -263,6 +299,7 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
   </section>
  </div>
 </main>
+<div class="ftb" id="ftb" hidden><span id="ftt"></span><strong id="ftc"></strong><button class="b2" id="ftx">Stopp</button></div>
 <footer class="band foot" style="padding-top:0"><div class="wrap">Aufgaben und Seitenzahlen aus deinem Buch und von der Tafel. Alle Lösungen nachgerechnet. Notenschlüssel der Probearbeit: 92 / 81 / 67 / 50 / 30 %, dein Lehrer kann anders werten.</div></footer>
 <script>
 {
@@ -500,7 +537,7 @@ const steps=a=>'<div class="steps">'+a.map(l=>{const[m,an]=l.split(' @ ');return
 
 /* ---------- Zustand ---------- */
 const KEY='mathe-arbeit-terme-v1';
-let S={sk:{},tk:{},tr:{},date:'',ex:[]};
+let S={sk:{},tk:{},tr:{},pl:{},date:'',ex:[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const allTasks=t=>t.tk.concat(t.bx);
 function prog(t){const sk=t.sk.reduce((a,_,i)=>a+(S.sk[t.id+i]||0)/2,0)/t.sk.length,all=allTasks(t),tk=all.length?all.filter(x=>S.tk[x.id]).length/all.length:0,tr=Math.min(1,((S.tr[t.id]||{}).ok||0)/4);
@@ -529,9 +566,9 @@ function dash(){const ps=TOP.map(prog),avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps
  const board=TOP.flatMap(t=>t.tk),bonus=TOP.flatMap(t=>t.bx),bd=board.filter(x=>S.tk[x.id]).length,xd=bonus.filter(x=>S.tk[x.id]).length;
  let tn=0,to=0;Object.values(S.tr).forEach(v=>{tn+=v.n||0;to+=v.ok||0});
  const row=(l,v,p)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b><div class="meter"><i style="width:'+Math.round(p*100)+'%"></i></div></div>';
- $('#rows').innerHTML=row('Kann-Punkte, die sitzen'+(ku?' ('+ku+' unsicher)':''),ks+' / '+kt,ks/kt)+row('Tafel-Aufgaben erledigt',bd+' / '+board.length,bd/board.length)+row('Extras für die 1',xd+' / '+bonus.length,xd/bonus.length)+row('Training richtig',(Math.round(to*10)/10+'').replace('.',',')+' von '+tn,tn?to/tn:0);
- const w=TOP.map((t,i)=>({t,p:ps[i]})).sort((a,b)=>a.p-b.p).slice(0,3);
- $('#nxt').innerHTML=w.map(({t,p})=>{const i=t.sk.findIndex((_,j)=>(S.sk[t.id+j]||0)<2),ot=allTasks(t).find(x=>!S.tk[x.id]);const why=i>=0?fx(t.sk[i]):ot?'Noch offen: '+esc(ot.p):'Im Training festigen';
+ $('#rows').innerHTML=row('Kann-Punkte, die sitzen'+(ku?' ('+ku+' unsicher)':''),ks+' / '+kt,ks/kt)+row('Tafel-Aufgaben erledigt',bd+' / '+board.length,bd/board.length)+row('Extras für die 1',xd+' / '+bonus.length,xd/bonus.length)+row('Training richtig',(Math.round(to*10)/10+'').replace('.',',')+' von '+tn,tn?to/tn:0)+row('3-Tage-Plan',BLK.filter(x=>S.pl[x.id]).length+' / '+BLK.length+' Blöcke',BLK.filter(x=>S.pl[x.id]).length/BLK.length);
+ const nb=BLK.find(x=>!S.pl[x.id]),w=TOP.map((t,i)=>({t,p:ps[i]})).sort((a,b)=>a.p-b.p).slice(0,nb?2:3);
+ $('#nxt').innerHTML=(nb?'<button class="nx" data-go="plan"><b>Plan, Tag '+nb.day+': '+esc(nb.h)+'</b><span class="pts">'+nb.min+' min</span><small>Dein nächster Block im 3-Tage-Plan</small></button>':'')+w.map(({t,p})=>{const i=t.sk.findIndex((_,j)=>(S.sk[t.id+j]||0)<2),ot=allTasks(t).find(x=>!S.tk[x.id]);const why=i>=0?fx(t.sk[i]):ot?'Noch offen: '+esc(ot.p):'Im Training festigen';
   return'<button class="nx" data-go="t-'+t.id+'"><b>'+esc(t.ch+' '+t.name)+'</b><span class="pts">'+p+' %</span><small>'+why+'</small></button>'}).join('');
  if(S.date){const[y,m,d]=S.date.split('-').map(Number),dd=Math.round((new Date(y,m-1,d)-today())/864e5);const open=(kt-ks)+(board.length+bonus.length-bd-xd);
   $('#cd').innerHTML=dd>1?'noch <b>'+dd+' Tage</b>, etwa <b>'+Math.ceil(open/dd)+'</b> Punkte pro Tag':dd===1?'<b>morgen</b>, heute noch alles durchgehen':dd===0?'<b>heute</b>, viel Erfolg':'die Arbeit ist vorbei'}
@@ -550,8 +587,7 @@ function renderTopics(){$('#tchips').innerHTML=TOP.map(t=>'<a class="chip" href=
  updTopics()}
 const SL=['offen','unsicher','sitzt'];
 function updTopics(){$$('.sk').forEach(b=>{b.querySelector('.st').textContent=SL[+b.dataset.s]});TOP.forEach(t=>{const p=prog(t),m=$('[data-m="'+t.id+'"]'),b=$('[data-p="'+t.id+'"]');if(m)m.style.width=p+'%';if(b)b.textContent=p+' %'});dash()}
-$('#topics').addEventListener('click',e=>{const b=e.target.closest('.sk');if(b){const v=((+b.dataset.s)+1)%3;b.dataset.s=v;S.sk[b.dataset.k]=v;save();updTopics();return}
- const tb=e.target.closest('[data-train]');if(tb){trSel=new Set([tb.dataset.train]);newTask();go('training')}});
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('.sk');if(b){const v=((+b.dataset.s)+1)%3;b.dataset.s=v;S.sk[b.dataset.k]=v;save();updTopics();return}});
 $('#topics').addEventListener('change',e=>{const c=e.target.closest('.task input');if(!c)return;const d=c.closest('.task');S.tk[d.dataset.task]=c.checked;d.classList.toggle('done',c.checked);save();updTopics()});
 
 /* ---------- Spickzettel ---------- */
@@ -611,22 +647,80 @@ function runProbe(){const s=norm($('#pe').value),o=$('#pr'),m=s.match(/^(.+?)(<=
 
 /* ---------- Backup ---------- */
 $('#bcp').addEventListener('click',async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bta').value=c;try{await navigator.clipboard.writeText(c);$('#bmsg').textContent='Code kopiert.'}catch(e){$('#bmsg').textContent='Code steht im Feld, bitte selbst kopieren.'}});
-$('#bin').addEventListener('click',()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bta').value.trim()))));if(!j||typeof j!=='object'||!j.sk)throw 0;S=Object.assign({sk:{},tk:{},tr:{},date:'',ex:[]},j);save();boot2();$('#bmsg').textContent='Fortschritt übernommen.'}catch(e){$('#bmsg').textContent='Der Code passt nicht.'}});
-let rsArm=false;$('#brs').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('#brs').textContent='Wirklich alles löschen?';setTimeout(()=>{rsArm=false;$('#brs').textContent='Alles zurücksetzen'},4000);return}S={sk:{},tk:{},tr:{},date:'',ex:[]};save();boot2();rsArm=false;$('#brs').textContent='Alles zurücksetzen';$('#bmsg').textContent='Zurückgesetzt.'});
+$('#bin').addEventListener('click',()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bta').value.trim()))));if(!j||typeof j!=='object'||!j.sk)throw 0;S=Object.assign({sk:{},tk:{},tr:{},pl:{},date:'',ex:[]},j);save();boot2();$('#bmsg').textContent='Fortschritt übernommen.'}catch(e){$('#bmsg').textContent='Der Code passt nicht.'}});
+let rsArm=false;$('#brs').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('#brs').textContent='Wirklich alles löschen?';setTimeout(()=>{rsArm=false;$('#brs').textContent='Alles zurücksetzen'},4000);return}S={sk:{},tk:{},tr:{},pl:{},date:'',ex:[]};save();boot2();rsArm=false;$('#brs').textContent='Alles zurücksetzen';$('#bmsg').textContent='Zurückgesetzt.'});
+
+/* ---------- 3-Tage-Plan ---------- */
+const PLAN=[
+{t:'Terme umformen',sub:'Kapitel 2.6 bis 2.8. Darauf baut alles andere auf, deshalb zuerst.',b:[
+{id:'p11',min:30,h:'Diagnose: erste Probearbeit',s:['Probearbeit schreiben: kein Spickzettel, kein Term-Checker, Timer an.','Danach jede Aufgabe mit weniger als 2 Punkten anschauen. Diese Themen sind deine Baustellen.'],z:'Wissen, wo du stehst. Die Note zählt hier nicht.',a:[['go','probearbeit','Probearbeit öffnen']]},
+{p:5},
+{id:'p12',min:30,h:'Ausklammern',s:['Regel und Rotstift-Fallen lesen, 3 Minuten.','S. 66 Nr. 1 und S. 67 Nr. 2: jede zweite Teilaufgabe (a, c, e …) ins Heft, dann aufdecken.','S. 67 Nr. 6 a, c, e, g, k, l und S. 68 Nr. 10 b, e, f.','Fehler gemacht? Dann die Nachbar-Teilaufgabe auch rechnen.'],z:'Im Training 5 richtig hintereinander.',a:[['go','t-aus','Zum Thema'],['train','aus','Trainieren']]},
+{id:'p13',min:25,h:'Produkt aus zwei Klammern',s:['S. 70 Nr. 1 a, c, f, g und Nr. 2 b, d, e, g.','S. 94 Nr. 4 komplett. d und e sind die Fallen.'],z:'Im Training 5 richtig hintereinander.',a:[['go','t-kla','Zum Thema'],['train','kla','Trainieren']]},
+{p:10},
+{id:'p14',min:35,h:'Binomische Formeln',s:['Die drei Formeln aus dem Kopf aufschreiben, dann vergleichen.','S. 73 Nr. 5 a, c, f, j, k und Nr. 8 a, c, f, k, l, p.','S. 74 Nr. 10 komplett (nur 6 Stück, alles Fallen) und Nr. 11 a und d.'],z:'Im Training 5 richtig hintereinander.',a:[['go','t-bin','Zum Thema'],['train','bin','Trainieren']]},
+{id:'p15',min:20,h:'Faktorisieren mit binomischen Formeln',s:['S. 94 Nr. 8 komplett.','Bei jeder Aufgabe die Mittelglied-Probe: `2·a·b` muss passen.'],z:'Im Training 3 richtig hintereinander.',a:[['go','t-ruc','Zum Thema'],['train','ruc','Trainieren']]},
+{id:'p16',min:10,h:'Abschluss Tag 1',s:['Kann-Liste 2.6 bis 2.8 ehrlich markieren: offen, unsicher, sitzt.','Abends vor dem Schlafen: die drei binomischen Formeln einmal aus dem Kopf aufschreiben.'],z:'Kein Kann-Punkt aus 2.6 bis 2.8 steht mehr auf „offen“.',a:[['go','checkliste','Zur Checkliste']]}]},
+{t:'Gleichungen lösen',sub:'Kapitel 2.7, 2.9 und 2.10. Zuerst kurz wiederholen, was gestern dran war.',b:[
+{id:'p21',min:15,h:'Aufwärmen: Tag 1 wiederholen',s:['Training mit Ausklammern, Klammern, Binomisch und Faktorisieren gemischt, 8 Aufgaben.','Was gestern saß und heute nicht: in der Kann-Liste zurück auf „unsicher“.'],z:'Mindestens 6 von 8 richtig.',a:[['train','aus,kla,bin,ruc','Gemischt trainieren']]},
+{id:'p22',min:30,h:'Gleichungen mit Klammern und Nullprodukt',s:['S. 71 Nr. 11 a, b, d und Nr. 12 (Leonies Fehler finden).','S. 77 Nr. 4 komplett: erst faktorisieren, nie durch x teilen.','S. 77 Nr. 5 a, d, f, h.'],z:'Im Training je 3 richtig hintereinander.',a:[['go','t-nul','Zum Thema'],['train','glk,nul','Trainieren']]},
+{p:10},
+{id:'p23',min:30,h:'Verhältnis- und Bruchgleichungen',s:['S. 79 Nr. 1 a, c, d, g.','S. 82 Nr. 11 a bis g: zuerst die verbotenen Zahlen aufschreiben, dann lösen.','Jede Lösung im Probe-Rechner kontrollieren.'],z:'Bei jeder Bruchgleichung steht `x ≠ …` in der ersten Zeile.',a:[['go','t-bru','Zum Thema'],['train','ver,bru','Trainieren'],['go','checker','Probe-Rechner']]},
+{id:'p24',min:25,h:'Rechnen mit Bruchtermen',s:['Tafelbeispiel ohne Hilfe nachrechnen: `{4/x − 2} · (x − 2)(x + 1)`.','S. 82 Nr. 22 a bis f.'],z:'Im Training 3 richtig hintereinander.',a:[['go','t-bte','Zum Thema'],['train','bte','Trainieren']]},
+{p:5},
+{id:'p25',min:20,h:'Gemischt: alle Gleichungen',s:['Training mit Gleichungen, Nullprodukt, Verhältnis, Bruchgleichung und Bruchtermen gemischt, 10 Aufgaben.','Jeden Fehler mit der Lösung vergleichen und die Zeile finden, in der es kippt.'],z:'8 von 10 richtig.',a:[['train','glk,nul,ver,bru,bte','Gemischt trainieren']]},
+{id:'p26',min:5,h:'Abschluss Tag 2',s:['Kann-Liste für Gleichungen, 2.9 und 2.10 markieren.','Abends: die 5 Schritte für Bruchgleichungen aus dem Kopf aufschreiben.'],z:'Kein Kann-Punkt aus diesen Themen steht mehr auf „offen“.',a:[['go','checkliste','Zur Checkliste']]}]},
+{t:'Ungleichungen und Generalprobe',sub:'Kapitel 2.12, dann die Arbeit einmal komplett simulieren und die letzten Lücken schließen.',b:[
+{id:'p31',min:15,h:'Aufwärmen: alles gemischt',s:['Training „Alles gemischt“, 8 Aufgaben.'],z:'Mindestens 6 von 8 richtig.',a:[['train','all','Alles gemischt']]},
+{id:'p32',min:35,h:'Ungleichungen',s:['Regel lesen: nur bei · oder : mit einer negativen Zahl dreht das Zeichen.','S. 87 Nr. 1 a, d, f, h und S. 88 Nr. 6 komplett.','S. 89 Nr. 13 und 14 (Sonderfälle) und S. 94 Nr. 11.'],z:'Im Training 5 richtig hintereinander.',a:[['go','t-ung','Zum Thema'],['train','ung','Trainieren']]},
+{p:10},
+{id:'p33',min:30,h:'Generalprobe',s:['Zweite Probearbeit wie in echt: Handy weg, Timer an, nichts nachschlagen.','Mit der Diagnose von Tag 1 vergleichen.'],z:'Note 1 oder 2.',a:[['go','probearbeit','Probearbeit öffnen']]},
+{id:'p34',min:30,h:'Fehlerjagd',s:['Jede Aufgabe der Generalprobe mit weniger als 2 Punkten: genau dieses Thema trainieren, bis 3 hintereinander sitzen.','Alle Kann-Punkte auf „unsicher“: das Musterbeispiel abdecken und selbst rechnen.'],z:'Kein Kann-Punkt steht mehr auf „offen“.',a:[['go','checkliste','Zur Checkliste'],['go','training','Zum Training']]},
+{p:5},
+{id:'p35',min:15,h:'Spickzettel aus dem Kopf',s:['Leeres Blatt: alle Regeln und Formeln aufschreiben, die du weißt.','Mit dem Spickzettel vergleichen, Lücken rot markieren, einmal abschreiben.','Dann Schluss. Nichts Neues mehr, früh schlafen.'],z:'Alle Formeln stehen ohne Hilfe auf dem Blatt.',a:[['go','spickzettel','Zum Spickzettel']]}]}];
+PLAN.forEach((d,i)=>d.b.forEach(x=>{if(x.id)x.day=i+1}));
+const BLK=PLAN.flatMap(d=>d.b.filter(x=>x.id));
+const TIPS={mo:['10 Minuten Spickzettel lesen, nicht mehr.','3 Trainingsaufgaben gemischt zum Wachwerden.','Stifte, Geodreieck und Taschenrechner (falls erlaubt) einpacken.'],
+in:['Erst alles überfliegen, mit der leichtesten Aufgabe anfangen.','Jede Umformung hinter einen Strich schreiben: `| −5`, `| :(−3)`.','Bruchgleichung: erste Zeile immer `x ≠ …`.','Ungleichung: bei · oder : mit negativer Zahl das Zeichen drehen.','Nullprodukt: nie durch x teilen.','`L = {…}` sauber hinschreiben, auch `L = ℚ` und `L = { }`.','Du hängst? Stern dran, weiter, am Ende zurück.','Bleibt Zeit: Probe bei jeder Gleichung.']};
+const PRIN=['Erst testen, dann lernen: die Diagnose zeigt, wo deine Zeit hingehört.','Selbst rechnen statt lesen: Lösung erst nach dem eigenen Versuch aufdecken.','Jeden Tag kurz wiederholen, was am Vortag dran war.','Gemischt üben: in der Arbeit steht auch nicht dran, welches Thema kommt.','Schlafen: im Schlaf wird gespeichert. Nicht bis Mitternacht lernen.'];
+const fmtD=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,k)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);
+function exDate(){if(!S.date)return null;const[y,m,d]=S.date.split('-').map(Number);return new Date(y,m-1,d)}
+let planDay=null;
+function autoDay(){const e=exDate();if(e){const dd=Math.round((e-today())/864e5);return dd>=3?0:dd===2?1:dd===1?2:3}const i=PLAN.findIndex(p=>p.b.some(x=>x.id&&!S.pl[x.id]));return i<0?3:i}
+const hm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+function blkHTML(x){if(x.p)return'<div class="ps">Pause, '+x.p+' Minuten: aufstehen, trinken, Fenster auf.</div>';const dn=!!S.pl[x.id];
+ return'<div class="blk'+(dn?' done':'')+'"><div class="tm">'+x.min+'<small>Minuten</small></div><div><h3>'+esc(x.h)+'</h3><ol>'+x.s.map(s=>'<li>'+fx(s)+'</li>').join('')+'</ol><p class="goal"><span>Ziel:</span> '+fx(x.z)+'</p><div class="bt">'+
+ x.a.map(([k,v,l])=>k==='train'?'<button class="b1" data-train="'+v+'">'+esc(l)+'</button>':'<button class="b2" data-go="'+v+'">'+esc(l)+'</button>').join('')+'<button class="b2" data-timer="'+x.id+'">Timer starten</button><label class="ck"><input type="checkbox" data-pl="'+x.id+'"'+(dn?' checked':'')+'> erledigt</label></div></div></div>'}
+function renderPlan(){if(planDay===null)planDay=autoDay();const e=exDate();
+ $('#pdays').innerHTML=PLAN.map((p,i)=>{const n=p.b.filter(x=>x.id),k=n.filter(x=>S.pl[x.id]).length;return'<button class="day" data-day="'+i+'" aria-pressed="'+(planDay===i)+'"><b>Tag '+(i+1)+'</b><small>'+(e?fmtD(addD(e,i-3))+', ':'')+k+' von '+n.length+' erledigt</small></button>'}).join('')+'<button class="day" data-day="3" aria-pressed="'+(planDay===3)+'"><b>Arbeit</b><small>'+(e?fmtD(e)+', ':'')+'Tipps für den Tag</small></button>';
+ if(planDay<3){const p=PLAN[planDay],tot=p.b.reduce((a,x)=>a+(x.min||0),0),pz=p.b.reduce((a,x)=>a+(x.p||0),0);
+  $('#pbody').innerHTML='<div class="dhead"><div><h2>Tag '+(planDay+1)+': '+esc(p.t)+'</h2><p class="hint" style="margin-top:6px">'+esc(p.sub)+'</p></div><span class="note">'+hm(tot)+' + '+pz+' min Pause</span></div>'+p.b.map(blkHTML).join('')}
+ else $('#pbody').innerHTML='<div class="dhead"><div><h2>Am Tag der Arbeit</h2><p class="hint" style="margin-top:6px">Nichts Neues mehr lernen. Ruhig bleiben, sauber aufschreiben.</p></div></div><div class="box ex"><h3>Morgens</h3><ul>'+TIPS.mo.map(s=>'<li>'+fx(s)+'</li>').join('')+'</ul><div class="bt"><button class="b1" data-train="all">Aufgaben zum Wachwerden</button><button class="b2" data-go="spickzettel">Spickzettel</button></div></div><div class="box trap"><h3>In der Arbeit</h3><ul>'+TIPS.in.map(s=>'<li>'+fx(s)+'</li>').join('')+'</ul></div>';
+ const td=addD(today(),3),dn=BLK.filter(x=>S.pl[x.id]).length;
+ $('#pside').innerHTML='<h3>So lernst du in 3 Tagen effektiv</h3><ul class="prin">'+PRIN.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><div class="row"><span>Plan geschafft</span><b>'+dn+' / '+BLK.length+'</b><div class="meter"><i style="width:'+Math.round(dn/BLK.length*100)+'%"></i></div></div>'+(e?'<p class="hint">Arbeit am '+fmtD(e)+' Ändern kannst du das Datum ganz oben.</p>':'<p class="hint">Trag das Datum der Arbeit ein, dann springt der Plan jeden Tag automatisch auf den richtigen Tag.</p><button class="b1" id="pdate" data-d="'+dstr(td)+'">Arbeit am '+fmtD(td)+' eintragen</button>')}
+let FT=null,ftI=null;
+function tick(){if(!FT)return;const r=Math.max(0,FT.end-Date.now());$('#ftc').textContent=Math.floor(r/6e4)+':'+String(Math.floor(r%6e4/1e3)).padStart(2,'0');if(!r){clearInterval(ftI);$('#ftc').textContent='Zeit um';$('#ftx').textContent='Abhaken'}}
+function startTimer(id){const x=BLK.find(b=>b.id===id);if(!x)return;FT={id,end:Date.now()+x.min*6e4};$('#ftt').textContent=x.h;$('#ftb').hidden=false;$('#ftx').textContent='Stopp';clearInterval(ftI);tick();ftI=setInterval(tick,1000)}
+$('#ftx').addEventListener('click',()=>{if(FT&&$('#ftx').textContent==='Abhaken'){S.pl[FT.id]=true;save();dash();if(!$('#v-plan').hidden)renderPlan()}clearInterval(ftI);FT=null;$('#ftb').hidden=true});
+$('#v-plan').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d){planDay=+d.dataset.day;renderPlan();return}const t=e.target.closest('[data-timer]');if(t){startTimer(t.dataset.timer);return}
+ if(e.target.id==='pdate'){S.date=e.target.dataset.d;$('#dt').value=S.date;planDay=null;save();dash();renderPlan()}});
+$('#v-plan').addEventListener('change',e=>{const c=e.target.closest('[data-pl]');if(!c)return;S.pl[c.dataset.pl]=c.checked;save();dash();renderPlan()});
 
 /* ---------- Navigation ---------- */
-const VIEWS=['checkliste','spickzettel','training','probearbeit','checker'];
-function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}}
-function route(){const h=location.hash.slice(1);if(h.startsWith('t-')&&TB[h.slice(2)]){show('checkliste');const el=document.getElementById(h);if(el)el.scrollIntoView()}else show(VIEWS.includes(h)?h:'checkliste')}
+const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker'];
+function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}if(v==='plan')renderPlan()}
+function route(){const h=location.hash.slice(1);if(h.startsWith('t-')&&TB[h.slice(2)]){show('checkliste');const el=document.getElementById(h);if(el)el.scrollIntoView()}else show(VIEWS.includes(h)?h:'plan')}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 $$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}const t=e.target.closest('[data-train]');if(t){const v=t.dataset.train;trSel=new Set(v==='all'?TOP.map(x=>x.id):v.split(','));newTask();go('training')}});
 window.addEventListener('hashchange',route);
-$('#dt').addEventListener('change',e=>{S.date=e.target.value;save();dash()});
+$('#dt').addEventListener('change',e=>{S.date=e.target.value;planDay=null;save();dash();if(!$('#v-plan').hidden)renderPlan()});
 
-function boot2(){$('#dt').value=S.date||'';renderTopics();renderAcc()}
+function boot2(){$('#dt').value=S.date||'';planDay=null;renderTopics();renderAcc();if(!$('#v-plan').hidden)renderPlan()}
 function start(d){if(d&&d.sk)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}}
- boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
+ S.pl=S.pl||{};boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
 window.__mt={G,gen,check,parse,equiv,TOP};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
