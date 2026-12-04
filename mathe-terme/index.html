@@ -166,6 +166,28 @@ input[type=date],.inp,select,textarea{border:1.5px solid var(--line);border-radi
 .verd.y{color:var(--ok)}.verd.n{color:var(--red)}.verd.p{color:var(--ink)}
 textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px}
 .foot{color:var(--mut);font-size:14px}
+.drop{display:grid;place-items:center;align-content:center;text-align:center;gap:6px;min-height:160px;border:2px dashed var(--line);border-radius:16px;background:var(--soft);cursor:pointer;padding:18px;font-weight:600}
+.drop:hover,.drop.ov,.drop:focus-within{border-color:var(--blue);color:var(--blue)}
+.drop b{font:700 20px 'Space Grotesk',sans-serif}
+.drop small{font-weight:400;color:var(--mut)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs:empty{display:none}
+.th{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-weight:700;line-height:1}
+#fout{margin-top:20px;display:grid;gap:12px}
+#fout:empty{display:none}
+.fres{padding:20px}
+.fz{font-size:17px;margin:12px 0 0}
+.fk p{margin:6px 0}
+.fkg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:baseline;margin:10px 0}
+.fkg>span{font-size:13px;color:var(--mut);font-weight:600}
+.fk ol{margin:6px 0 10px;padding-left:22px}
+.fk li{margin:4px 0}
+.xc{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--soft);margin:10px 0!important}
+.xc.w{background:none;border:2px solid var(--red)}
+.hl{display:grid;gap:6px}
+.hl button{text-align:left;display:grid;gap:2px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.hl small{color:var(--mut);font-weight:400}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .day{flex:1 1 150px;display:grid;gap:2px;text-align:left;min-height:58px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
@@ -230,6 +252,7 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
  <button class="tab" role="tab" data-v="training">Training</button>
  <button class="tab" role="tab" data-v="probearbeit">Probearbeit</button>
  <button class="tab" role="tab" data-v="checker">Term-Checker</button>
+ <button class="tab" role="tab" data-v="foto">Foto-Korrektur</button>
 </div></nav></div>
 <main class="band" style="padding-top:22px">
  <div class="wrap">
@@ -296,6 +319,21 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
      <div class="fb" id="pr"></div>
     </div>
    </div>
+  </section>
+  <section class="view" id="v-foto" hidden>
+   <div class="cols">
+    <div class="panel tool">
+     <h3>Foto-Korrektur</h3>
+     <p class="hint">Rechne im Heft, mach ein Foto und lass es korrigieren. Claude liest deine Rechnung, prüft jede Zeile und zeigt dir, wo es kippt. Der Term-Checker rechnet die Ergebnisse zusätzlich nach.</p>
+     <label class="drop" id="fdrop"><input class="sr" type="file" id="ffile" accept="image/jpeg,image/png,image/webp,image/gif" multiple><b>Foto aufnehmen oder auswählen</b><small>oder hierher ziehen. Gutes Licht, eine Heftseite pro Foto, gerade von oben.</small></label>
+     <div class="thumbs" id="fth"></div>
+     <label for="fnote">Welche Aufgabe ist das? (hilft beim Lesen, kann leer bleiben)</label><input class="inp" id="fnote" placeholder="z. B. S. 73 Nr. 8 a bis f" autocomplete="off">
+     <div class="bt"><button class="b1" id="fgo" disabled>Korrigieren lassen</button><button class="b2" id="fstop" hidden>Stopp</button></div>
+     <p class="hint" id="fst" aria-live="polite">Foto-Korrektur wird geladen …</p>
+    </div>
+    <aside class="panel side" id="fhist"></aside>
+   </div>
+   <div id="fout"></div>
   </section>
  </div>
 </main>
@@ -537,7 +575,7 @@ const steps=a=>'<div class="steps">'+a.map(l=>{const[m,an]=l.split(' @ ');return
 
 /* ---------- Zustand ---------- */
 const KEY='mathe-arbeit-terme-v1';
-let S={sk:{},tk:{},tr:{},pl:{},date:'',ex:[]};
+let S={sk:{},tk:{},tr:{},pl:{},fk:[],date:'',ex:[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const allTasks=t=>t.tk.concat(t.bx);
 function prog(t){const sk=t.sk.reduce((a,_,i)=>a+(S.sk[t.id+i]||0)/2,0)/t.sk.length,all=allTasks(t),tk=all.length?all.filter(x=>S.tk[x.id]).length/all.length:0,tr=Math.min(1,((S.tr[t.id]||{}).ok||0)/4);
@@ -647,8 +685,8 @@ function runProbe(){const s=norm($('#pe').value),o=$('#pr'),m=s.match(/^(.+?)(<=
 
 /* ---------- Backup ---------- */
 $('#bcp').addEventListener('click',async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bta').value=c;try{await navigator.clipboard.writeText(c);$('#bmsg').textContent='Code kopiert.'}catch(e){$('#bmsg').textContent='Code steht im Feld, bitte selbst kopieren.'}});
-$('#bin').addEventListener('click',()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bta').value.trim()))));if(!j||typeof j!=='object'||!j.sk)throw 0;S=Object.assign({sk:{},tk:{},tr:{},pl:{},date:'',ex:[]},j);save();boot2();$('#bmsg').textContent='Fortschritt übernommen.'}catch(e){$('#bmsg').textContent='Der Code passt nicht.'}});
-let rsArm=false;$('#brs').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('#brs').textContent='Wirklich alles löschen?';setTimeout(()=>{rsArm=false;$('#brs').textContent='Alles zurücksetzen'},4000);return}S={sk:{},tk:{},tr:{},pl:{},date:'',ex:[]};save();boot2();rsArm=false;$('#brs').textContent='Alles zurücksetzen';$('#bmsg').textContent='Zurückgesetzt.'});
+$('#bin').addEventListener('click',()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bta').value.trim()))));if(!j||typeof j!=='object'||!j.sk)throw 0;S=Object.assign({sk:{},tk:{},tr:{},pl:{},fk:[],date:'',ex:[]},j);save();boot2();$('#bmsg').textContent='Fortschritt übernommen.'}catch(e){$('#bmsg').textContent='Der Code passt nicht.'}});
+let rsArm=false;$('#brs').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('#brs').textContent='Wirklich alles löschen?';setTimeout(()=>{rsArm=false;$('#brs').textContent='Alles zurücksetzen'},4000);return}S={sk:{},tk:{},tr:{},pl:{},fk:[],date:'',ex:[]};save();boot2();rsArm=false;$('#brs').textContent='Alles zurücksetzen';$('#bmsg').textContent='Zurückgesetzt.'});
 
 /* ---------- 3-Tage-Plan ---------- */
 const PLAN=[
@@ -708,9 +746,80 @@ $('#v-plan').addEventListener('click',e=>{const d=e.target.closest('[data-day]')
  if(e.target.id==='pdate'){S.date=e.target.dataset.d;$('#dt').value=S.date;planDay=null;save();dash();renderPlan()}});
 $('#v-plan').addEventListener('change',e=>{const c=e.target.closest('[data-pl]');if(!c)return;S.pl[c.dataset.pl]=c.checked;save();dash();renderPlan()});
 
+/* ---------- Foto-Korrektur ---------- */
+['p12','p13','p14','p15','p22','p23','p24','p32'].forEach(id=>{const b=BLK.find(x=>x.id===id);if(b)b.a.push(['go','foto','Heft-Foto korrigieren'])});
+const pt=s=>String(s).replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/\s*([=<>≤≥])\s*/g,' $1 ').replace(/;\s*/g,'; ').trim().replace(/(\d)\.(\d)/g,'$1,$2').replace(/\^\(?(\d)\)?/g,(m,d)=>SUP[d]||'^'+d).replace(/\*/g,'·').replace(/([^\s({;=<>≤≥])([+\-])/g,'$1 $2 ').replace(/-/g,'−');
+const fxa=s=>esc(s).replace(/`([^`]+)`/g,(m,x)=>mx(pt(x.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'))));
+let SMP=null,FMAX=4,FTYPES=['image/jpeg','image/png','image/webp','image/gif'],FF=[],FCTL=null,FCUR=null,fT=null;
+const FST={richtig:['s2','richtig'],teilweise:['s1','teilweise richtig'],falsch:['s0','falsch'],unleserlich:['s1','nicht sicher lesbar']};
+function fState(){const busy=!!FCTL;$('#fgo').disabled=!SMP||!FF.length||busy;$('#fstop').hidden=!busy;$('#ffile').disabled=!SMP||busy}
+function fMsg(t){$('#fst').textContent=t}
+function renderThumbs(){$('#fth').innerHTML='';FF.forEach((f,i)=>{const d=document.createElement('div');d.className='th';const im=document.createElement('img');im.alt='Foto '+(i+1);im.src=f.url;const b=document.createElement('button');b.type='button';b.dataset.rm=i;b.setAttribute('aria-label','Foto '+(i+1)+' entfernen');b.textContent='×';d.append(im,b);$('#fth').append(d)});fState()}
+function addFiles(list){if(!SMP)return;let skip=0;for(const f of list){if(FF.length>=FMAX){skip++;continue}if(!FTYPES.includes(f.type)){skip++;continue}const it={f,url:''};FF.push(it);const r=new FileReader();r.onload=()=>{it.url=r.result;renderThumbs()};r.readAsDataURL(f)}
+ renderThumbs();fMsg(skip?(FF.length>=FMAX?'Höchstens '+FMAX+' Fotos auf einmal.':'Nur JPG, PNG, WebP oder GIF.'):FF.length?FF.length+(FF.length>1?' Fotos':' Foto')+' bereit.':'')}
+$('#ffile').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('#fth').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||FCTL)return;FF.splice(+b.dataset.rm,1);renderThumbs();fMsg(FF.length?FF.length+(FF.length>1?' Fotos':' Foto')+' bereit.':'')});
+const fd=$('#fdrop');['dragenter','dragover'].forEach(t=>fd.addEventListener(t,e=>{e.preventDefault();fd.classList.add('ov')}));['dragleave','drop'].forEach(t=>fd.addEventListener(t,e=>{e.preventDefault();fd.classList.remove('ov')}));fd.addEventListener('drop',e=>{if(!FCTL&&e.dataTransfer)addFiles(e.dataTransfer.files)});
+function fPrompt(note){return['Du bist ein genauer, freundlicher Mathelehrer, Klasse 8, Kapitel „Terme und Gleichungen“. Auf den Fotos steht die handschriftliche Rechnung eines Schülers aus dem Heft.',
+'Hinweis des Schülers, welche Aufgabe das ist: '+(note||'keiner'),
+'Themen (id: Name): '+TOP.map(t=>t.id+': '+t.name).join('; '),
+'Vorgehen:','1. Lies jede Teilaufgabe auf den Fotos. Fehlt die Aufgabenstellung, erschließe sie aus der ersten Zeile der Rechnung oder aus dem Hinweis.','2. Rechne jede Aufgabe selbst vollständig und sorgfältig nach, bevor du urteilst.','3. Prüfe die Rechnung Zeile für Zeile. Finde die erste falsche Zeile und benenne den Fehler genau, zum Beispiel: Vorzeichenfehler beim Auflösen einer Minusklammer, Mittelglied der binomischen Formel vergessen, Ungleichheitszeichen beim Teilen durch eine negative Zahl nicht umgedreht, verbotene Zahl der Bruchgleichung nicht ausgeschlossen, durch x geteilt statt faktorisiert.',
+'4. status: "richtig" wenn Weg und Ergebnis stimmen. "teilweise" wenn das Ergebnis stimmt, aber Form oder Notation Mängel hat (nicht fertig vereinfacht, Lösungsmenge fehlt, Definitionsmenge fehlt), oder bei einem kleinen Rechenfehler in einem sonst richtigen Weg. "falsch" bei falschem Ansatz oder Regelfehler. "unleserlich" wenn du die Rechnung nicht sicher lesen kannst: dann nichts raten.',
+'Antworte NUR mit JSON in genau dieser Form:',
+'{"aufgaben":[{"nr":"8 a","thema":"bin","art":"term","aufgabe":"(2x+3)^2","schueler":"4x^2+9","loesung":"4x^2+12x+9","status":"falsch","fehler":"Das Mittelglied 2·2x·3 = 12x fehlt.","schritte":["`(2x+3)^2 = (2x)^2 + 2·2x·3 + 3^2`","`= 4x^2 + 12x + 9`"],"tipp":"Bei (a+b)^2 immer drei Glieder: a², 2ab, b²."}],"fazit":"Gute Arbeit bei den Klammern, bei den binomischen Formeln fehlt noch das Mittelglied."}',
+'Regeln für die Felder:',
+'- aufgabe, schueler, loesung: maschinenlesbar in ASCII. ^ für Potenzen, * oder nichts für mal, / für Brüche mit Klammern wie (x+1)/(x-2), Punkt statt Komma bei Dezimalzahlen. Bei Termen nur der Term ohne Gleichheitszeichen. Bei Gleichungen und Ungleichungen steht in "aufgabe" die ganze (Un)Gleichung mit = < > <= >=, in "schueler" und "loesung" die Lösungsmenge wie L={2;-3} oder L={}, bei Ungleichungen wie x<4.',
+'- schueler: das Endergebnis des Schülers, so wie es dasteht, auch wenn es falsch ist. "" wenn keins da ist.',
+'- art: "term", "gleichung" oder "ungleichung". thema: genau eine id aus der Liste.',
+'- fehler: 1 bis 2 Sätze, bei "richtig" "".',
+'- schritte: der richtige Rechenweg, 2 bis 6 kurze Zeilen, Formeln in Backticks. Bei "richtig" darf es [] sein.',
+'- tipp: ein kurzer Merksatz gegen genau diesen Fehler, sonst "".',
+'- fazit: 1 bis 2 Sätze an den Schüler, Du-Form, ehrlich und ermutigend.',
+'Ist auf den Fotos keine Mathe-Rechnung zu sehen: {"aufgaben":[],"fazit":"Auf dem Foto ist keine Rechnung zu erkennen."}'].join('\n')}
+function fClean(j){const ids=TOP.map(t=>t.id),S_=x=>x==null?'':String(x).slice(0,600);if(!j||!Array.isArray(j.aufgaben))return null;
+ return{fazit:S_(j.fazit),aufgaben:j.aufgaben.slice(0,30).filter(a=>a&&typeof a==='object').map(a=>({nr:S_(a.nr).slice(0,40),thema:ids.includes(a.thema)?a.thema:'',art:['term','gleichung','ungleichung'].includes(a.art)?a.art:'term',aufgabe:S_(a.aufgabe),schueler:S_(a.schueler),loesung:S_(a.loesung),status:FST[a.status]?a.status:'unleserlich',fehler:S_(a.fehler),schritte:Array.isArray(a.schritte)?a.schritte.slice(0,8).map(S_):[],tipp:S_(a.tipp)}))}}
+function xcheck(a){try{if(!a.aufgabe)return null;
+ if(a.art==='term'){if(/[=<>≤≥]/.test(a.aufgabe))return null;const A=parse(a.aufgabe);if(A.err)return null;const r={k:'t'};if(a.loesung){const L=parse(a.loesung);if(!L.err)r.l=equiv(A.ast,L.ast)}if(a.schueler){const U=parse(a.schueler);if(!U.err)r.s=equiv(A.ast,U.ast)}return r}
+ if(a.art==='gleichung'){const m=norm(a.aufgabe).match(/^([^=<>]+)=([^=<>]+)$/);if(!m)return null;const L=parse(m[1]),R=parse(m[2]);if(L.err||R.err)return null;const vs=[...new Set([...vars(L.ast),...vars(R.ast)])];if(vs.length!==1)return null;
+  const hold=v=>{const e={[vs[0]]:v},l=ev(L.ast,e),r=ev(R.ast,e);return isFinite(l)&&isFinite(r)&&Math.abs(l-r)<1e-7*Math.max(1,Math.abs(l))};const r={k:'g'},ls=a.loesung?parseSet(a.loesung):null,ss=a.schueler?parseSet(a.schueler):null;
+  if(ls&&ls.length)r.l=ls.every(hold);if(ss&&ss.length){r.s=ss.every(hold);r.v=ss[0]}return r}}catch(e){}return null}
+function xcHTML(a,r){if(!r)return'';const t=r.k==='t'?'Term-Checker':'Probe',w=[],o=[];
+ if(r.l===false)w.push(r.k==='t'?'Die Lösung oben ist nicht gleichwertig zur Aufgabe. Prüf das lieber selbst im Term-Checker.':'Die Lösung oben erfüllt die Gleichung nicht. Prüf das lieber selbst im Probe-Rechner.');
+ if(r.s===false&&a.status==='richtig')w.push(r.k==='t'?'Dein Ergebnis ist nicht gleichwertig zur Aufgabe. Vermutlich falsch gelesen, prüf es im Term-Checker.':'Deine Lösung erfüllt die Gleichung nicht. Vermutlich falsch gelesen, prüf es im Probe-Rechner.');
+ if(r.s===true&&a.status==='falsch')w.push(r.k==='t'?'Dein Ergebnis ist gleichwertig zur Aufgabe. Dann liegt der Fehler in der Form oder im Weg, nicht im Wert.':'Deine Zahlen erfüllen die Gleichung. Vielleicht fehlt eine Lösung oder es hapert an der Schreibweise.');
+ if(!w.length){if(r.l===true)o.push(r.k==='t'?'bestätigt die Lösung':'bestätigt die Lösung');if(r.s===true&&a.status!=='falsch')o.push(r.k==='t'?'dein Ergebnis ist gleichwertig':'deine Zahlen stimmen')}
+ if(w.length)return'<p class="xc w"><b>'+t+':</b> '+esc(w.join(' '))+'</p>';return o.length?'<p class="xc"><b>'+t+':</b> '+esc(o.join(', '))+'.</p>':''}
+function fCard(a,i){const[c,lbl]=FST[a.status],r=xcheck(a),tp=TOP.find(t=>t.id===a.thema);
+ let h='<div class="fb '+c+' fk"><p class="h">'+(a.nr?'Nr. '+esc(a.nr)+': ':'')+lbl+'</p>';
+ if(a.status==='unleserlich')h+='<p>'+fxa(a.fehler||'Diese Stelle konnte nicht sicher gelesen werden.')+' Mach ein schärferes Foto, näher dran.</p>';
+ else{h+='<div class="fkg">'+(a.aufgabe?'<span>Aufgabe</span><span>'+mx(pt(a.aufgabe))+'</span>':'')+(a.schueler?'<span>Dein Ergebnis</span><span>'+mx(pt(a.schueler))+'</span>':'')+(a.loesung&&a.status!=='richtig'?'<span>Richtig</span><span>'+mx(pt(a.loesung))+'</span>':'')+'</div>';
+  if(a.fehler)h+='<p><b>Fehler:</b> '+fxa(a.fehler)+'</p>';if(a.schritte.length&&a.status!=='richtig')h+='<p><b>So geht’s:</b></p><ol>'+a.schritte.map(s=>'<li>'+fxa(s)+'</li>').join('')+'</ol>';if(a.tipp)h+='<p><b>Merksatz:</b> '+fxa(a.tipp)+'</p>'}
+ h+=xcHTML(a,r)+'<div class="bt">';if(tp&&a.status!=='richtig')h+='<button class="b1" data-train="'+tp.id+'">'+esc(tp.name)+' trainieren</button><button class="b2" data-go="t-'+tp.id+'">Zum Thema</button>';
+ if(r)h+='<button class="b2" data-fc="'+i+'">'+(r.k==='t'?'Im Term-Checker öffnen':'Im Probe-Rechner öffnen')+'</button>';return h+'</div></div>'}
+function renderFRes(e){FCUR=e;const A=e.r.aufgaben,n=A.filter(a=>a.status==='richtig').length,tot=A.filter(a=>a.status!=='unleserlich').length;
+ $('#fout').innerHTML='<div class="panel fres"><div class="dhead" style="margin:0"><div><h2>Korrektur</h2><p class="hint" style="margin-top:6px">'+esc((e.n?e.n+', ':'')+new Date(e.d).toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}))+'</p></div>'+(tot?'<span class="note">'+n+' von '+tot+' richtig</span>':'')+'</div>'+(e.r.fazit?'<p class="fz">'+fxa(e.r.fazit)+'</p>':'')+'</div>'+A.map(fCard).join('')}
+function renderFHist(){const H=S.fk||[],cnt={};H.forEach(e=>e.r.aufgaben.forEach(a=>{if((a.status==='falsch'||a.status==='teilweise')&&a.thema)cnt[a.thema]=(cnt[a.thema]||0)+1}));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('#fhist').innerHTML='<h3>Deine Korrekturen</h3>'+(H.length?'<div class="hl">'+H.map((e,i)=>{const A=e.r.aufgaben,n=A.filter(a=>a.status==='richtig').length,t=A.filter(a=>a.status!=='unleserlich').length;return'<button data-fh="'+i+'">'+esc(e.n||'Heft-Foto')+'<small>'+esc(new Date(e.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'}))+', '+n+' von '+t+' richtig</small></button>'}).join('')+'</div>':'<p class="hint">Noch keine. Deine letzten 10 Korrekturen landen hier, die Fotos selbst werden nicht gespeichert.</p>')+
+ (top.length?'<h3>Hier passieren deine Fehler</h3><div class="bt">'+top.map(([id,k])=>{const t=TOP.find(x=>x.id===id);return'<button class="b2" data-train="'+id+'">'+esc(t.name)+' ('+k+')</button>'}).join('')+'</div>':'')}
+const FERR={rate_limited:'Gerade zu viele Anfragen. Versuch es in ein paar Minuten nochmal.',image_rejected:'Ein Foto ging nicht durch. JPG oder PNG nehmen, nicht riesig.',refused:'Claude konnte die Fotos nicht auswerten. Schärferes Foto, eine Heftseite pro Bild.',empty_completion:'Claude konnte die Fotos nicht auswerten. Schärferes Foto, eine Heftseite pro Bild.',invalid_json:'Die Antwort kam unvollständig an. Tipp nochmal auf „Korrigieren lassen“.',session_expired:'Bitte bei Claude neu anmelden und nochmal versuchen.',prompt_too_large:'Zu viel auf einmal. Weniger Fotos nehmen.'};
+const FOFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'];
+$('#fgo').addEventListener('click',async()=>{if(!SMP||!FF.length||FCTL)return;const note=$('#fnote').value.trim().slice(0,120),ctl=FCTL=new AbortController(),t0=Date.now();let wr=false;fState();$('#fout').innerHTML='';
+ const tk=()=>fMsg((wr?'Claude schreibt die Korrektur':'Claude liest und rechnet nach')+' … '+Math.round((Date.now()-t0)/1e3)+' s');tk();clearInterval(fT);fT=setInterval(tk,1000);
+ try{const j=await SMP.json(fPrompt(note),{images:FF.map(x=>x.f),signal:ctl.signal,onText:()=>{wr=true}});const r=fClean(j);if(!r){fMsg(FERR.invalid_json);return}
+  const e={d:Date.now(),n:note,r};S.fk=[e,...(S.fk||[])].slice(0,10);save();renderFRes(e);renderFHist();fMsg(r.aufgaben.length?'Fertig. Korrektur steht unten.':r.fazit||'Keine Rechnung erkannt.');
+  if(r.aufgaben.length)$('#fout').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){const c=e&&e.code;if(c==='cancelled')fMsg('Abgebrochen.');else if(FOFF.includes(c)){SMP=null;fMsg('Foto-Korrektur ist hier nicht freigegeben. Alles andere funktioniert weiter.')}else fMsg(FERR[c]||'Die Verbindung ist abgebrochen. Versuch es nochmal.')}
+ finally{clearInterval(fT);FCTL=null;fState()}});
+$('#fstop').addEventListener('click',()=>FCTL&&FCTL.abort());
+$('#v-foto').addEventListener('click',e=>{const h=e.target.closest('[data-fh]');if(h){const x=S.fk[+h.dataset.fh];if(x){renderFRes(x);$('#fout').scrollIntoView({behavior:'smooth',block:'start'})}return}
+ const c=e.target.closest('[data-fc]');if(c&&FCUR){const a=FCUR.r.aufgaben[+c.dataset.fc],r=xcheck(a);if(!r)return;if(r.k==='t'){$('#ca').value=pt(a.aufgabe);$('#cb').value=pt(a.schueler||a.loesung);$('#cm').value='g'}else{$('#pe').value=pt(a.aufgabe);const v=(parseSet(a.schueler)||parseSet(a.loesung)||[])[0];$('#pv').value=v==null?'':num(v)}go('checker')}});
+(async()=>{let s=null;try{s=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){}let L=null;if(s){try{L=await s.limits()}catch(e){}}
+ if(!s||!L||!L.images){fMsg('Foto-Korrektur funktioniert nur, wenn die Seite in Claude geöffnet ist. Alles andere geht trotzdem.');$('#fdrop').style.opacity=.5;fState();return}
+ SMP=s;FMAX=L.images.maxCount||4;if(L.images.mediaTypes&&L.images.mediaTypes.length){FTYPES=L.images.mediaTypes;$('#ffile').accept=FTYPES.join(',')}fMsg('Bis zu '+FMAX+' Fotos auf einmal. Beim ersten Mal fragt Claude, ob die Seite das darf.');fState()})();
+
 /* ---------- Navigation ---------- */
-const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker'];
-function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}if(v==='plan')renderPlan()}
+const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker','foto'];
+function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}if(v==='plan')renderPlan();if(v==='foto')renderFHist()}
 function route(){const h=location.hash.slice(1);if(h.startsWith('t-')&&TB[h.slice(2)]){show('checkliste');const el=document.getElementById(h);if(el)el.scrollIntoView()}else show(VIEWS.includes(h)?h:'plan')}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 $$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
@@ -720,7 +829,7 @@ $('#dt').addEventListener('change',e=>{S.date=e.target.value;planDay=null;save()
 
 function boot2(){$('#dt').value=S.date||'';planDay=null;renderTopics();renderAcc();if(!$('#v-plan').hidden)renderPlan()}
 function start(d){if(d&&d.sk)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}}
- S.pl=S.pl||{};boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
+ S.pl=S.pl||{};S.fk=Array.isArray(S.fk)?S.fk:[];boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
 window.__mt={G,gen,check,parse,equiv,TOP};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
