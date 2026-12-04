@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Arbeit Checkliste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, sharp and sure of itself: a checklist that does the maths with you
+   IDEA a German Karo-Heft checked by a machine: Königsblau ink, the teacher's red pen, a highlighter, a live HUD
+   PICTURE skill radar of the ten chapter topics, filling with Königsblau as items are ticked and tasks solved
+   COLOUR white Karopapier (night: graphite), ink, Königsblau lead, Rotstift red for traps and errors, Textmarker yellow for "unsicher"
+   TYPE Space Grotesk display + Inter text + STIX Two for every formula
+   LAYOUT laptop: title row, radar 55% left + readiness and next steps right, tab bar, one view at a time; phone: title, radar, stats, tabs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1117);--grid:light-dark(#dfe9f6,#182030);--ink:light-dark(#0d1420,#e8edf4);--mut:light-dark(#566173,#9ba6b6);--line:light-dark(#d8dfe9,#283244);--card:light-dark(#ffffff,#141a24);--soft:light-dark(#f2f5fb,#19212d);--blue:light-dark(#2446d8,#8199ff);--blue2:light-dark(#e8edff,#1b2547);--red:light-dark(#d4002a,#ff6476);--ok:light-dark(#0b8a4f,#45d18f);--hi:#ffe45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h3{font-size:18px;margin:0 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.m{font-family:'STIX Two Text','Cambria Math',Georgia,serif;font-size:1.07em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;margin:0 .1em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;border-bottom:2px solid var(--ink)}
+.top>div:first-child{flex:1 1 480px}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(32px,4.6vw,52px);text-wrap:balance;max-width:17ch}
+.lead{margin:10px 0 0;color:var(--mut);max-width:58ch}
+.date{display:grid;grid-template-columns:auto auto;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.date label{font-weight:600}
+input[type=date],.inp,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:16px;min-height:44px}
+.cd{font-size:14px;color:var(--mut);grid-column:1/-1;max-width:30ch}
+.cd b{color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.fig{position:relative;min-height:390px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;cursor:pointer}
+.fig text.pc{fill:var(--blue);font-weight:700}
+.ring{fill:none;stroke:var(--line);stroke-width:1}
+.ring.o{stroke:var(--ink);stroke-width:1.5}
+.ax{stroke:var(--line)}
+.rp{fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.rd{fill:var(--blue)}
+.stats{padding:20px;display:flex;flex-direction:column;gap:16px}
+.big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.big strong{font:700 clamp(56px,8vw,80px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.big span{color:var(--mut);font-size:14px;max-width:22ch}
+.note{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 12px;border-radius:10px;background:var(--blue2);color:var(--blue);white-space:nowrap}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{grid-column:1/-1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .5s ease}
+.next h3{margin-bottom:6px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;min-height:44px}
+.nx:hover{border-color:var(--blue)}
+.nx b{font-family:'Space Grotesk',sans-serif}
+.nx small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.tabs{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.tabs{position:sticky;top:0}}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.tabs nav{padding:0 max(5vw,16px)}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:none;font-weight:600;white-space:nowrap;color:var(--mut)}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.view[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.chip i{font-style:normal;color:var(--blue);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed=true] i{color:#fff}
+.topic{border-top:2px solid var(--ink);padding:26px 0 30px;scroll-margin-top:70px}
+.th{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:baseline}
+.ch{font:700 20px 'Space Grotesk',sans-serif;color:var(--blue)}
+.th h2{font-size:clamp(24px,3vw,34px)}
+.pg{color:var(--mut);font-size:14px;white-space:nowrap}
+.pg b{color:var(--ink);font-size:16px}
+.tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.sk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;min-height:44px}
+.sk:hover .st{border-color:var(--blue)}
+.st{flex:none;font-size:13px;font-weight:600;padding:3px 0;border-radius:99px;border:1.5px solid var(--line);color:var(--mut);width:78px;text-align:center;transition:background .2s}
+.sk[data-s="1"] .st{background:var(--hi);border-color:var(--hi);color:#1a1400}
+.sk[data-s="2"] .st{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.sub{margin-top:22px}
+.task{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+.task>label{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;min-height:48px}
+.task input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.task .pp{font-weight:700;white-space:nowrap}
+.task .tt{color:var(--mut);font-size:14px}
+.task.done .pp{text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.xt{font-size:12px;font-weight:700;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:0 6px;margin-left:auto;white-space:nowrap}
+.task summary{padding:8px 12px;cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;border-top:1px solid var(--line);min-height:40px}
+.sol{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 22px;padding:2px 12px 12px}
+.sol>div{display:grid;grid-template-columns:1.7em minmax(0,1fr);padding:6px 0;border-bottom:1px dashed var(--line)}
+.sol>div>b{color:var(--mut);font-weight:600;font-size:14px}
+.sol .a{display:block;color:var(--blue)}
+.sol.pr{grid-template-columns:1fr}
+.tnote{font-size:14px;color:var(--mut);padding:0 12px 12px;margin:0}
+.box{border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.rule{background:var(--blue2)}
+.rule .f{font-size:19px;display:block;margin:4px 0}
+.ex{background:var(--soft)}
+.trap{border:2px solid var(--red)}
+.trap h3{color:var(--red)}
+.trap ul{margin:0;padding-left:20px}
+.trap li{margin:6px 0}
+.trap li::marker{color:var(--red)}
+.lab{font:600 13px Inter,sans-serif;color:var(--mut);margin:0 0 6px}
+.steps{display:grid;grid-template-columns:max-content auto;gap:3px 16px;overflow-x:auto;justify-content:start}
+.steps .an{color:var(--blue);font-size:14px;align-self:center}
+.steps .an:not(:empty)::before{content:'| '}
+.b1,.b2{min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;border:2px solid var(--ink)}
+.b1{background:var(--ink);color:var(--bg)}
+.b2{background:var(--card)}
+.b1:hover,.b2:hover{border-color:var(--blue)}
+.b1:hover{background:var(--blue)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.tcard{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:14px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.tcard>*{position:relative}
+.tag{display:inline-block;font-weight:700;color:var(--blue);background:var(--card);border:1.5px solid var(--blue);border-radius:8px;padding:2px 10px;font-size:14px}
+.tpr{margin:0;font-weight:600;background:var(--card);justify-self:start;align-self:flex-start;padding:0 4px}
+.tq{font-size:clamp(24px,3.6vw,36px);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto}
+.tq .fr{font-size:.8em}
+.inp{width:100%;font-family:'STIX Two Text',Georgia,serif;font-size:20px}
+.prev{font-size:14px;color:var(--mut);min-height:22px;background:var(--card);align-self:flex-start;padding:0 4px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-family:'STIX Two Text',serif;font-size:18px}
+.fb{border-radius:12px;padding:12px 14px;background:var(--card);border:2px solid var(--line)}
+.fb:empty{display:none}
+.fb.s2{border-color:var(--ok)}
+.fb.s1{border-color:var(--hi);box-shadow:inset 6px 0 0 var(--hi)}
+.fb.s0{border-color:var(--red)}
+.fb .h{font-weight:700;margin:0 0 6px}
+.fb.s2 .h{color:var(--ok)}
+.fb.s0 .h{color:var(--red)}
+.side{padding:18px;display:flex;flex-direction:column;gap:14px}
+.acc{display:grid;gap:8px}
+.acc .row{font-size:14px}
+.hint{font-size:14px;color:var(--mut);margin:0}
+.ext{display:grid;gap:16px}
+.eq{padding:16px 18px}
+.eqh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}
+.eqh b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.eqh span{color:var(--mut);font-size:14px}
+.timer{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:16px}
+.timer strong{font:700 34px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.res{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;padding:20px;margin-bottom:16px}
+.res strong{font:700 clamp(64px,10vw,96px)/.9 'Space Grotesk',sans-serif}
+.pts{font-weight:700;white-space:nowrap}
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cheat .box{margin:0;border:1px solid var(--line)}
+.cheat .f{font-size:17px;display:block}
+.tool{padding:20px;display:grid;gap:12px}
+.tool label{font-weight:600;font-size:14px}
+.verd{font:700 22px 'Space Grotesk',sans-serif}
+.verd.y{color:var(--ok)}.verd.n{color:var(--red)}.verd.p{color:var(--ink)}
+textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px}
+.foot{color:var(--mut);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.tg,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#trc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#trc .chip{flex:none}.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:330px}.th{grid-template-columns:auto minmax(0,1fr)}.th .pg{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Mathe-Arbeit: Terme und Gleichungen</h1>
+    <p class="lead">Alles aus Kapitel 2.6 bis 2.12 und jede Aufgabe von der Tafel. Hak ab, was sitzt, rechne nach, schreib eine Probearbeit. Die Liste rechnet mit.</p>
+   </div>
+   <div class="date"><label for="dt">Arbeit am</label><input type="date" id="dt"><span class="cd" id="cd">Datum eintragen</span></div>
+  </div>
+  <div class="hgrid">
+   <div class="panel fig" id="rfig"><svg id="radar" role="img" aria-label="Stand pro Thema"></svg></div>
+   <div class="panel stats">
+    <div class="big"><strong id="pct">0 %</strong><span>bereit für die Arbeit <span class="note" id="nt">Prognose: –</span></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="next"><h3>Als Nächstes</h3><div id="nxt"></div></div>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="tabs"><nav aria-label="Bereiche"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" data-v="checkliste">Checkliste</button>
+ <button class="tab" role="tab" data-v="spickzettel">Spickzettel</button>
+ <button class="tab" role="tab" data-v="training">Training</button>
+ <button class="tab" role="tab" data-v="probearbeit">Probearbeit</button>
+ <button class="tab" role="tab" data-v="checker">Term-Checker</button>
+</div></nav></div>
+<main class="band" style="padding-top:22px">
+ <div class="wrap">
+  <section class="view" id="v-checkliste">
+   <div class="chips" id="tchips"></div>
+   <p class="hint">Tipp auf ein Kann-Kärtchen: offen → unsicher → sitzt. Tafel-Aufgaben abhaken, Lösungen erst nach dem Rechnen aufklappen.</p>
+   <div id="topics"></div>
+   <div class="panel tool" style="margin-top:26px">
+    <h3>Fortschritt sichern</h3>
+    <p class="hint">Der Stand bleibt in diesem Browser. Für ein anderes Gerät: Code kopieren und dort einfügen.</p>
+    <div class="bt"><button class="b2" id="bcp">Code kopieren</button><button class="b2" id="bin">Code einfügen</button><button class="b2" id="brs">Alles zurücksetzen</button><span class="foot" id="bmsg"></span></div>
+    <label for="bta" class="sr">Fortschritts-Code</label><textarea id="bta" placeholder="Hier den Code einfügen und dann auf „Code einfügen“ tippen"></textarea>
+   </div>
+  </section>
+  <section class="view" id="v-spickzettel" hidden>
+   <div class="cheat" id="cheat"></div>
+  </section>
+  <section class="view" id="v-training" hidden>
+   <div class="chips" id="trc"></div>
+   <div class="cols">
+    <div class="panel tcard">
+     <div class="bt" style="justify-content:space-between"><span class="tag" id="ttag"></span><span class="pts" id="tstr"></span></div>
+     <p class="tpr" id="tpr"></p>
+     <div class="tq m" id="tq"></div>
+     <label for="tin" class="lab" style="margin:0;background:var(--card);align-self:flex-start;padding:0 4px">Deine Antwort</label>
+     <input class="inp" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <div class="keys" id="keys"></div>
+     <div class="prev" id="tpv"></div>
+     <div class="bt"><button class="b1" id="tck">Prüfen</button><button class="b2" id="tsl">Lösung zeigen</button><button class="b2" id="tnx">Neue Aufgabe</button></div>
+     <div class="fb" id="tfb"></div>
+    </div>
+    <div class="panel side">
+     <h3>Trefferquote</h3>
+     <div class="acc" id="tacc"></div>
+     <p class="hint">Eingabe: <span class="m">x^2</span> oder <span class="m">x²</span>, <span class="m">3/4</span> für Brüche, Komma geht. Lösungsmengen: <span class="m">3; −2</span> oder <span class="m">{ }</span>. Ungleichungen: <span class="m">x ≤ 5</span>. Enter prüft, nochmal Enter gibt eine neue Aufgabe.</p>
+    </div>
+   </div>
+  </section>
+  <section class="view" id="v-probearbeit" hidden>
+   <div id="exam"></div>
+  </section>
+  <section class="view" id="v-checker" hidden>
+   <div class="cols">
+    <div class="panel tool">
+     <h3>Term-Checker</h3>
+     <p class="hint">Für jede Aufgabe aus dem Buch: Aufgabe eintippen, dein Ergebnis eintippen. Geprüft wird durch Einsetzen vieler Zufallszahlen.</p>
+     <label for="ca">Aufgabe (Ausgangsterm)</label><input class="inp" id="ca" value="(3x − y)(x − 5y)" autocomplete="off" spellcheck="false">
+     <div class="prev" id="cap"></div>
+     <label for="cb">Dein Ergebnis</label><input class="inp" id="cb" value="3x² − 16xy + 5y²" autocomplete="off" spellcheck="false">
+     <div class="prev" id="cbp"></div>
+     <label for="cm">Was soll geprüft werden?</label>
+     <select id="cm"><option value="g">Gleichwertig?</option><option value="e">Gleichwertig und ausmultipliziert?</option><option value="f">Gleichwertig und faktorisiert (Produkt)?</option></select>
+     <div class="fb" id="cr"></div>
+    </div>
+    <div class="panel tool">
+     <h3>Probe-Rechner</h3>
+     <p class="hint">Gleichung oder Ungleichung und deine Lösung: beide Seiten werden ausgerechnet.</p>
+     <label for="pe">Gleichung oder Ungleichung</label><input class="inp" id="pe" value="(x − 2)(x − 1) = x² − 7" autocomplete="off" spellcheck="false">
+     <label for="pv">Einsetzen</label><input class="inp" id="pv" value="3" autocomplete="off" spellcheck="false">
+     <div class="fb" id="pr"></div>
+    </div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="band foot" style="padding-top:0"><div class="wrap">Aufgaben und Seitenzahlen aus deinem Buch und von der Tafel. Alle Lösungen nachgerechnet. Notenschlüssel der Probearbeit: 92 / 81 / 67 / 50 / 30 %, dein Lehrer kann anders werten.</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const frac=s=>s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const mx=s=>'<span class="m">'+frac(esc(s))+'</span>';
+const fx=s=>esc(s).replace(/`([^`]+)`/g,(m,x)=>mx(x.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+const SUP={'2':'²','3':'³','4':'⁴','5':'⁵'};
+
+/* ---------- Inhalte: Themen, Kann-Liste, Regeln, Tafel-Aufgaben mit Lösungen ---------- */
+const TOP=[
+{id:'aus',ch:'2.6',name:'Ausklammern',sh:['Ausklammern','Ausklam.'],pg:'S. 66–68',
+pr:'Klammere so aus, dass der Term in der Klammer möglichst einfach wird.',
+sk:['Den größten gemeinsamen Faktor finden: ggT der Zahlen und jede Variable, die in allen Gliedern steckt, mit der kleinsten Hochzahl','Eine Zahl ausklammern: `14x + 7yz = 7(2x + yz)`','Variablen und Potenzen ausklammern: `9a²b − 3a⁴b = 3a²b(3 − a²)`','Bleibt ein Glied ganz übrig, steht eine 1 in der Klammer: `9 − 9x = 9(1 − x)`','Den Faktor −1 ausklammern (Minusklammer): `−8x − 3 = −(8x + 3)`','Eine ganze Klammer ausklammern: `3(x² + y) + 7(x² + y) = 10(x² + y)`','In zwei Schritten ausklammern: `2c + 2d + ac + ad = (2 + a)(c + d)`','Die Probe durch Ausmultiplizieren machen'],
+rt:'Das Distributivgesetz von rechts nach links gelesen.',rf:['ab + ac = a(b + c)','ab − ac = a(b − c)'],
+ex:['8ab + 4a²c','= 4a·2b + 4a·ac @ gemeinsamer Faktor 4a','= 4a(2b + ac)','Probe: 4a·2b + 4a·ac = 8ab + 4a²c ✓'],
+tr:['Ausklammern heißt durch den Faktor teilen: `9 − 9x = 9(1 − x)`, die 1 bleibt stehen.','Minus ausklammern dreht jedes Vorzeichen in der Klammer: `−24a − 30b = −6(4a + 5b)`.','Erst zusammenfassen, dann ausklammern: `15uv − 45uv = −30uv`.','„Möglichst einfach“ heißt: in der Klammer steckt kein gemeinsamer Faktor mehr.'],
+tk:[{id:'s66n1',p:'S. 66 Nr. 1',t:'Eine Zahl ausklammern',s:[['a','5a + 5b','5(a + b)'],['b','13r + 26s','13(r + 2s)'],['c','11x − 11y','11(x − y)'],['d','14x + 7yz','7(2x + yz)'],['e','6rs + 2t²','2(3rs + t²)'],['f','9 − 9x','9(1 − x)'],['g','{4/5}u + {4/5}','{4/5}(u + 1)'],['h','25a − 15b','5(5a − 3b)']]},
+{id:'s67n2',p:'S. 67 Nr. 2',t:'Eine Variable ausklammern',s:[['a','4b + ab','b(4 + a)'],['b','xy − xz','x(y − z)'],['c','3x − xy','x(3 − y)'],['d','rs + rr','r(s + r)'],['e','t + t²','t(1 + t)'],['f','x² − 2xy','x(x − 2y)'],['g','r² − r','r(r − 1)'],['h','4ab − 9bc','b(4a − 9c)'],['i','a²b + zb²','b(a² + zb)'],['j','3rs − 5r + 2rt','r(3s − 5 + 2t)'],['k','−8uv² − u²x','−u(8v² + ux)'],['l','6ac − 3bc + 4ac','c(6a − 3b + 4a) = c(10a − 3b)']]},
+{id:'s67n6',p:'S. 67 Nr. 6',t:'Möglichst einfach ausklammern',s:[['a','9a²b − 3a⁴b','3a²b(3 − a²)'],['b','10a⁵b + 8a³b²','2a³b(5a² + 4b)'],['c','4ab² + 6a²b + 10ab','2ab(2b + 3a + 5)'],['d','{3/4}x + {3/4}y + {3/4}z','{3/4}(x + y + z)'],['e','10pq + 15p²q − 20pq²','5pq(2 + 3p − 4q)'],['f','17xy² − 34y²z','17y²(x − 2z)'],['g','8ab + 12a² + 60ab²','4a(2b + 3a + 15b²)'],['h','0,5ab + abc','ab(0,5 + c)'],['i','800xy² + 24yt²','8y(100xy + 3t²)'],['j','18u²v − 999uv','9uv(2u − 111)'],['k','75x³uv + 125x²r² − 150x⁴','25x²(3xuv + 5r² − 6x²)'],['l','15uv − 5ut + 20ur − 45uv','−30uv − 5ut + 20ur = 5u(4r − t − 6v)'],['m','{2/5}ab + {2/5}a²c − {4/5}abc − {1/5}a','{1/5}a(2b + 2ac − 4bc − 1)'],['n','42rs + 56st − 35s² + 91rst','7s(6r + 8t − 5s + 13rt)']]},
+{id:'s68n10',p:'S. 68 Nr. 10',t:'Eine Summe ausklammern',s:[['a','3(x² + y) + 7(x² + y)','10(x² + y)'],['b','9(a + b) − 13(a + b)','−4(a + b)'],['c','5(x + y) + 11(x + y)','16(x + y)'],['d','17(x − y) + 9(x − y)','26(x − y)'],['e','2(5x − 4y) − 8(5x − 4y)','−6(5x − 4y)'],['f','2,5(a + 9b) + 4,5(9b + a)','7(a + 9b)']]},
+{id:'s94n7',p:'S. 94 Nr. 7',t:'Bist du fit: ausklammern',s:[['a','12ab + 7bc','b(12a + 7c)'],['b','−4x − 4y','−4(x + y)'],['c','40xy − 25xz','5x(8y − 5z)'],['d','−5x² − 10xy','−5x(x + 2y)'],['e','45 − 27ab + 36x²','9(5 − 3ab + 4x²)'],['f','−24a − 30b + 66b','−24a + 36b = −12(2a − 3b)'],['g','0,9u − 0,9u² + 0,9u','1,8u − 0,9u² = 0,9u(2 − u)'],['h','{r/2} + {r²/2} − {3/2}rs','{1/2}r(1 + r − 3s)']]}],
+bx:[{id:'s68n13',p:'S. 68 Nr. 13',t:'In zwei Schritten ausklammern',s:[['a','2c + 2d + ac + ad','2(c + d) + a(c + d) = (2 + a)(c + d)'],['b1','ax + ay + bx + by','a(x + y) + b(x + y) = (a + b)(x + y)'],['b2','2pr − 2ps + 2qr − 2qs','2[p(r − s) + q(r − s)] = 2(p + q)(r − s)']]}]},
+
+{id:'kla',ch:'2.7',name:'Produkt aus zwei Klammern',sh:['Klammern ×','Klammern'],pg:'S. 69–71',
+pr:'Löse die Klammern auf und fasse zusammen.',
+sk:['Jedes Glied der ersten Klammer mit jedem Glied der zweiten multiplizieren: 2 × 2 = 4 Produkte','Vorzeichenregeln sicher: `(−a)·(−3) = +3a`','Danach gleichartige Glieder zusammenfassen: `−15xy − xy = −16xy`','Mit Brüchen und Dezimalzahlen in Klammern rechnen: `(1 − r)({2/5} − r)`','Lange Terme vereinfachen: erst alle Klammern auflösen, dann zusammenfassen','Minus vor einem Produkt: Ergebnis erst in Klammern schreiben, dann jedes Vorzeichen drehen'],
+rt:'Jedes Glied der ersten Klammer mal jedes Glied der zweiten Klammer.',rf:['(a + b)(c + d) = ac + ad + bc + bd','(a − b)(c + d + e) = ac + ad + ae − bc − bd − be'],
+ex:['(3x − y)(x − 5y)','= 3x² − 15xy − xy + 5y² @ jedes mit jedem','= 3x² − 16xy + 5y² @ zusammenfassen'],
+tr:['Das Vorzeichen gehört zum Glied dahinter: `(−a − b²)(a − 3) = −a² + 3a − ab² + 3b²`.','Produkt und Summe nicht verwechseln: `(x − 2) + (x + 9) = 2x + 7`, aber `(x − 2)(x + 9) = x² + 7x − 18` (S. 70 Nr. 5).','Minus vor dem Produkt: `−(x + y)(3x + y) = −(3x² + 4xy + y²) = −3x² − 4xy − y²`.'],
+tk:[{id:'s70n1',p:'S. 70 Nr. 1',t:'Klammern auflösen',s:[['a','(x + 7)(y + 4)','xy + 4x + 7y + 28'],['b','(a + 9)(b − 3)','ab − 3a + 9b − 27'],['c','(a − 1)(b − 8)','ab − 8a − b + 8'],['e','(x − y)(u − v)','xu − xv − yu + yv'],['f','(−x + y)(2 + a)','−2x − ax + 2y + ay'],['g','(−a − b)(x − y)','−ax + ay − bx + by']],n:'d) und h) sind auf dem Foto am Rand abgeschnitten. Aufgabe und Ergebnis in den Term-Checker tippen, der sagt dir sofort, ob es stimmt.'},
+{id:'s70n2',p:'S. 70 Nr. 2',t:'Auflösen und zusammenfassen',s:[['a','(8r + s)(s − 2t)','8rs − 16rt + s² − 2st'],['b','(9x − 4y)(6z + 3)','54xz + 27x − 24yz − 12y'],['c','(8a − 3b)(5c − 7d)','40ac − 56ad − 15bc + 21bd'],['d','(3x − y)(x − 5y)','3x² − 16xy + 5y²'],['e','(−a − b²)(a − 3)','−a² + 3a − ab² + 3b²'],['f','(1 − r)({2/5} − r)','r² − {7/5}r + {2/5}'],['g','(9a − {1/2}b)({1/3}a + 4b)','3a² + {215/6}ab − 2b²'],['h','(u − {v/2})({1/2}n + v)','{1/2}un + uv − {1/4}nv − {1/2}v²']]},
+{id:'s94n4',p:'S. 94 Nr. 4',t:'Bist du fit: vereinfachen',s:[['a','6(5a − 24b) + 3(5b − 2a)','24a − 129b'],['b','r(4 − 12s) − 4s(3r + 1)','4r − 24rs − 4s'],['c','−u(v − 7) − (1 − u)','−uv + 8u − 1'],['d','(7x − 5y)² − (5y − 7x)²','0, beide Quadrate sind gleich'],['e','(4a − 3b)(a + 5b) − (2a + b)²','13ab − 16b²'],['f','9(3x − 5y) + (8x − 3)(5y + 1)','40xy + 35x − 60y − 3']]}],bx:[]},
+
+{id:'bin',ch:'2.8',name:'Binomische Formeln',sh:['Binomisch','Binom.'],pg:'S. 72–74',
+pr:'Wende die binomischen Formeln an.',
+sk:['Alle drei binomischen Formeln auswendig, auch mit anderen Buchstaben','Den ganzen ersten Term quadrieren: `(3x)² = 9x²`, nicht `3x²`','Das Mittelglied nie vergessen: `2·3x·5 = 30x`','Vertauschte Reihenfolge erkennen: `(4a − 9)(−9 + 4a) = (4a − 9)²`','Vorzeichenfallen: `(−a − b)² = (a + b)²` und `(−a + b)² = (a − b)²`','Dezimalzahlen und Brüche quadrieren: `(0,5x − 3)² = 0,25x² − 3x + 9`','Terme mit mehreren Quadraten vereinfachen, Minus vor dem Quadrat mit Klammer auflösen'],
+rt:'Die drei Abkürzungen für besondere Produkte.',rf:['(a + b)² = a² + 2ab + b²','(a − b)² = a² − 2ab + b²','(a + b)(a − b) = a² − b²'],
+ex:['(3x − 5)²','= (3x)² − 2·3x·5 + 5² @ a = 3x, b = 5','= 9x² − 30x + 25'],
+tr:['`(a + b)² ≠ a² + b²`, das Mittelglied `2ab` fehlt (S. 73 Nr. 3). Test mit a = b = 1: 4 ≠ 2.','`(4a − 9)(9 − 4a) = −(4a − 9)²`, der zweite Faktor ist das Negative des ersten.','Potenzen: `(3x²)² = 9x⁴`, `(4a³)² = 16a⁶`.','`(7x − 5y)² = (5y − 7x)²`, ihre Differenz ist 0.'],
+tk:[{id:'s73n5',p:'S. 73 Nr. 5',t:'Binomische Formeln anwenden',s:[['a','(2x + 3)²','4x² + 12x + 9'],['b','(3x + 2y)²','9x² + 12xy + 4y²'],['c','(0,5x − 3)²','0,25x² − 3x + 9'],['d','(1,5 + x)²','2,25 + 3x + x²'],['e','(x − 0,8)²','x² − 1,6x + 0,64'],['f','(a + 3,2)(a − 3,2)','a² − 10,24'],['g','(0,2x − y)²','0,04x² − 0,4xy + y²'],['h','(x + 2,5y)²','x² + 5xy + 6,25y²'],['i','(x − 0,1)(x + 0,1)','x² − 0,01'],['j','({4/5} − y)²','{16/25} − {8/5}y + y²'],['k','({1/2}x + {2/3}y)²','{1/4}x² + {2/3}xy + {4/9}y²'],['l','({1/3}x + y)({1/3}x − y)','{1/9}x² − y²']]},
+{id:'s73n8',p:'S. 73 Nr. 8',t:'Auf die Vorzeichen achten',s:[['a','(−4 + x)²','16 − 8x + x²'],['b','(x + (−3))²','x² − 6x + 9'],['c','(−2 − x)²','4 + 4x + x²'],['d','(1 − (−x))²','1 + 2x + x²'],['e','(−r + s)²','r² − 2rs + s²'],['f','(−r − s)²','r² + 2rs + s²'],['g','(r + (−s))²','r² − 2rs + s²'],['h','(−r + (−s))²','r² + 2rs + s²'],['i','(−6x + y)²','36x² − 12xy + y²'],['j','(4x + (−3y))²','16x² − 24xy + 9y²'],['k','(−5x − 7y)²','25x² + 70xy + 49y²'],['l','(−3x − (−4y))²','9x² − 24xy + 16y²'],['m','(−3a + 2b)²','9a² − 12ab + 4b²'],['n','(−a − 4b)²','a² + 8ab + 16b²'],['o','(8u − v)(8u + v)','64u² − v²'],['p','(u + v)(−u + v)','v² − u²']]},
+{id:'s74n10',p:'S. 74 Nr. 10',t:'Passende Formel erkennen',s:[['a','(4a − 9)(4a + 9)','16a² − 81'],['b','(4a − 9)(−9 + 4a)','(4a − 9)² = 16a² − 72a + 81'],['c','(4a + 9)(9 + 4a)','(4a + 9)² = 16a² + 72a + 81'],['d','(4a − 9)(9 − 4a)','−(4a − 9)² = −16a² + 72a − 81'],['e','(4a − 9)(−4a − 9)','−(4a − 9)(4a + 9) = 81 − 16a²'],['f','(−4a + 9)(4a − 9)','−(4a − 9)² = −16a² + 72a − 81']]},
+{id:'s74n11',p:'S. 74 Nr. 11',t:'Vereinfachen',s:[['a','(a + 3b)² + (a + b)(4a + b)','5a² + 11ab + 10b²'],['b','(a + 4b)² + (7a + b)(7a − b)','50a² + 8ab + 15b²'],['c','(3,5a + b)² + (a + 1,5b)²','13,25a² + 10ab + 3,25b²'],['d','(4x + y)² − (x + y)(3x + y)','13x² + 4xy'],['e','(0,5x + 0,3y)² − (0,2x − 0,4y)²','0,21x² + 0,46xy − 0,07y²'],['f','({a/2} − 2b)² + (6a − {b/3})²','36,25a² − 6ab + {37/9}b²']]}],
+bx:[{id:'s73n37',p:'S. 73 Nr. 3 und 7',t:'Begründen',s:[['3','`(a + b)² = a² + b²` ist falsch','Es fehlt `2ab`. Mit a = b = 1: links 4, rechts 2.'],['7','`(a + b)² − (a − b)²`','`= a² + 2ab + b² − a² + 2ab − b² = 4ab`']]},
+{id:'s74n13',p:'S. 74 Nr. 13, 14 und S. 94 Nr. 9',t:'Grundstücke und Beweis',s:[['13','Quadrat, 2 m Streifen an zwei Seiten, 120 m² kleiner','`a² − (a − 2)² = 120 → 4a − 4 = 120 → a = 31`: vorher 961 m², nachher 841 m²'],['14','`n² + (n + 1)²`','`= 2n² + 2n + 1 = 2·n·(n + 1) + 1` ✓'],['9','Quadrat, 1 m Streifen, 57 m² kleiner (S. 94)','`a² − (a − 1)² = 57 → 2a − 1 = 57 → a = 29`: neu 28² = 784 m²']]}]},
+
+{id:'ruc',ch:'2.8',name:'Faktorisieren mit binomischen Formeln',sh:['Faktorisieren','Faktor.'],pg:'S. 72–74, 94',
+pr:'Faktorisiere mit einer binomischen Formel.',
+sk:['`a² − b²` als `(a + b)(a − b)` erkennen','`a² ± 2ab + b²` erkennen: Wurzel aus erstem und letztem Glied, dann das Mittelglied prüfen','Erst den gemeinsamen Faktor ausklammern: `5x² + 10xy + 5y² = 5(x + y)²`','Wissen, was nicht geht: `a² + b²` lässt sich nicht faktorisieren'],
+rt:'Die binomischen Formeln von rechts nach links gelesen.',rf:['a² + 2ab + b² = (a + b)²','a² − 2ab + b² = (a − b)²','a² − b² = (a + b)(a − b)'],
+ex:['64x² − 192xy + 144y²','= 16(4x² − 12xy + 9y²) @ 16 ausklammern','= 16(2x − 3y)² @ 2·2x·3y = 12xy ✓'],
+tr:['Mittelglied prüfen: `4x² + 10x + 9` ist keine binomische Formel, denn `2·2x·3 = 12x`.','`16x² − 25y² = (4x + 5y)(4x − 5y)`, nicht `(4x − 5y)²`.'],
+tk:[{id:'s94n8',p:'S. 94 Nr. 8',t:'Bist du fit: faktorisieren',s:[['a','16x² − 25y²','(4x + 5y)(4x − 5y)'],['b','64x² − 192xy + 144y²','16(2x − 3y)²'],['c','5x² + 10xy + 5y²','5(x + y)²'],['d','12x² − 36xy + 27y²','3(2x − 3y)²']]}],bx:[]},
+
+{id:'glk',ch:'2.7',name:'Gleichungen mit Klammern',sh:['Gleichungen','Gleich.'],pg:'S. 71, 94',
+pr:'Bestimme die Lösungsmenge.',
+sk:['Beide Seiten ausmultiplizieren und zusammenfassen','`x²` auf beiden Seiten abziehen, dann linear lösen','Jede Umformung hinter einen Strich schreiben: `| −x²`, `| :(−3)`','Minus vor einem Klammerprodukt richtig auflösen (Leonies Fehler, S. 71 Nr. 12)','Probe machen: Lösung links und rechts einsetzen','Sonderfälle: wahre Aussage → `L = ℚ`, falsche Aussage → `L = { }`'],
+rt:'Klammern auflösen, zusammenfassen, x² auf beiden Seiten abziehen, linear lösen, Probe.',rf:[],
+ex:['(x − 2)(x − 1) = x² − 7','x² − 3x + 2 = x² − 7 @ −x²','−3x + 2 = −7 @ −2','−3x = −9 @ :(−3)','x = 3','L = {3}'],
+tr:['`x² − (x + 1)(x − 3) = x² − (x² − 2x − 3) = 2x + 3`. Ohne die Klammer um das Produkt passiert Leonies Fehler.','Fällt x ganz weg: wahre Aussage → `L = ℚ`, falsche → `L = { }`.'],
+tk:[],
+bx:[{id:'s71n11',p:'S. 71 Nr. 11',t:'Gleichungen mit Klammern',pre:'→ ',s:[['a','(5x − 2)(x + 4) = 5(x² + 2)','18x − 8 = 10, L = {1}'],['b','(2x − 5)(5x − 2) = 10x² − 34x','−29x + 10 = −34x, L = {−2}'],['c','(3x − 1)(4x + 2) = (2x + 1)(6x − 2)','12x² + 2x − 2 = 12x² + 2x − 2, L = ℚ'],['d','(x + 7)(x − 4) = x² + 2','3x − 28 = 2, L = {10}']]},
+{id:'s71n12',p:'S. 71 Nr. 12',t:'Leonies Fehler',s:[['','Fehler','`−(x + 1)(x − 3)` wurde zu `−x² − 3x + x − 3`. Richtig: `−(x² − 2x − 3) = −x² + 2x + 3`.'],['','richtig','`2x + 3 = 7 → x = 2`, Probe: `4 − (3)(−1) = 7` ✓']]},
+{id:'s94n5',p:'S. 94 Nr. 5',t:'Bist du fit: Lösungsmenge',pre:'→ ',s:[['a','(2 − x)² = (2 + x)²','L = {0}'],['b','(8x − 6)(4x − 2) = 32x² + 52','L = {−1}'],['c','(6 + x)² = x(4 + x) + 44','L = {1}'],['d','(2x − 8)(2x + 10) = 4x² − 64','L = {4}'],['e','(3x + 9)(4x − 8) = (x − 1)(12x + 60) + 132','L = {−4}'],['f','(2y − 8)(y + 5)·2 = (2y + 8)(2y − 8)','L = {4}'],['g','7(2x − 2) = 6(4x + 7)','L = {−5,6}'],['h','(2x − 2)(3x − 6) − (3x − 27)·2x = 0','L = {−{1/3}}']]}]},
+
+{id:'nul',ch:'2.9',name:'Satz vom Nullprodukt',sh:['Nullprodukt','Nullpr.'],pg:'S. 76–77',
+pr:'Bestimme die Lösungsmenge.',
+sk:['Satz vom Nullprodukt: ein Produkt ist 0, wenn mindestens ein Faktor 0 ist','Jeden Faktor einzeln gleich 0 setzen und lösen','Erst eine Seite auf 0 bringen: `x² = 3x → x² − 3x = 0`','Geschickt faktorisieren: x ausklammern oder 3. binomische Formel','Nie durch x teilen, sonst geht `x = 0` verloren (Sarah)','Lösungsmenge sauber notieren: `L = {−3; 3}`, doppelte Lösung nur einmal (Tom)','Lückenterme zu einer vorgegebenen Lösungsmenge ergänzen (S. 77 Nr. 5)'],
+rt:'Ein Produkt ist genau dann 0, wenn mindestens einer der Faktoren 0 ist.',rf:['a · b = 0 ⇔ a = 0 oder b = 0'],
+ex:['x² − 7x = 0','x(x − 7) = 0 @ x ausklammern','x = 0 oder x − 7 = 0','x = 0 oder x = 7','L = {0; 7}'],
+tr:['`x² = 2x | :x` verliert die Lösung `x = 0` (Sarah, S. 77 Nr. 3).','Nur bei „= 0“: `(x − 5)(x + 3) = 7` geht so nicht.','`(2x − 6)(9 − 3x) = 0` hat nur die Lösung 3, also `L = {3}` (Tom).','Das mathematische „oder“ ist kein „entweder … oder“.'],
+tk:[{id:'s77n4',p:'S. 77 Nr. 4',t:'Geschickt faktorisieren',pre:'→ ',s:[['a','x² − 7x = 0','x(x − 7) = 0, L = {0; 7}'],['b','x² + 5x = 0','x(x + 5) = 0, L = {−5; 0}'],['c','6x² − 24 = 0','6(x + 2)(x − 2) = 0, L = {−2; 2}'],['d','x² = 3x','x(x − 3) = 0, L = {0; 3}'],['e','4x − x² = 0','x(4 − x) = 0, L = {0; 4}'],['f','40 − 10x² = 0','10(2 + x)(2 − x) = 0, L = {−2; 2}'],['g','3x² + 5x = 0','x(3x + 5) = 0, L = {−{5/3}; 0}'],['h','−3x − 2x² = 0','−x(3 + 2x) = 0, L = {−1,5; 0}']]},
+{id:'s77n5',p:'S. 77 Nr. 5',t:'Lücken füllen',pre:'→ ',s:[['a','(3z − 21)(5z − ■) = 0; {7; 5}','■ = 25'],['b','(2y + ■)(4y − 12) = 0; {3; 8}','■ = −16'],['c','(7x − ■)(3x + 9) = 0; {−3; 0}','■ = 0'],['d','(■·w + 7)·8w = 0; {1; 0}','■ = −7'],['e','(■·v − 1)(v + 6) = 0; {−6; 0,1}','■ = 10'],['f','(■·u + 8)(u + 4) = 0; {−4}','■ = 2 (auch ■ = 0 geht)'],['g','8·■(12t + 5) = 0; {−{5/12}; 0}','■ = t'],['h','(5s − ■)(■·s + 2) = 0; {−{2/3}; 1}','erstes ■ = 5, zweites ■ = 3']]}],bx:[]},
+
+{id:'ver',ch:'2.10',name:'Verhältnisgleichungen',sh:['Verhältnis','Verh.'],pg:'S. 78–79',
+pr:'Löse die Verhältnisgleichung.',
+sk:['Verhältnisse als Brüche schreiben: `x : 2 = 4 : 9 ⇔ {x/2} = {4/9}`','Mit dem Hauptnenner multiplizieren, damit die Nenner verschwinden','Über Kreuz multiplizieren und begründen können: `{a/b} = {c/d} ⇔ a·d = b·c`','Steht x im Nenner: mit x multiplizieren','Sachaufgaben (Eisenträger, Orangensaft) als Verhältnisgleichung aufstellen'],
+rt:'Gleichungen mit Verhältnissen auf beiden Seiten.',rf:['x : 2 = 4 : 9 ⇔ {x/2} = {4/9}','{a/b} = {c/d} ⇔ a · d = b · c'],
+ex:['5 : 4 = 3 : x','{5/4} = {3/x} @ ·4x','5x = 12 @ :5','x = 2,4'],
+tr:['Bei `4 : x = 5 : 9` steht x im Nenner: `5x = 36`, also `x = 7,2`.','Probe: beide Verhältnisse müssen denselben Wert haben.'],
+tk:[{id:'s79n1',p:'S. 79 Nr. 1',t:'Verhältnisgleichung lösen',pre:'→ ',s:[['a','{x/4} = {2/3}','x = {8/3}'],['b','{x/3} = {4/7}','x = {12/7}'],['c','{2/x} = {4/9}','4x = 18, x = 4,5'],['d','{2/7} = {3/x}','2x = 21, x = 10,5'],['e','x : 5 = 3 : 4','x = {15/4} = 3,75'],['f','x : 2 = 2 : 3','x = {4/3}'],['g','4 : x = 5 : 9','5x = 36, x = 7,2'],['h','4 : 5 = 2 : x','4x = 10, x = 2,5']]}],
+bx:[{id:'s79n45',p:'S. 79 Nr. 4 und 5',t:'Sachaufgaben',s:[['4','4,80 m wiegen 73,5 kg, 3,90 m?','`{73,5/4,8} = {m/3,9} → m ≈ 59,7 kg`'],['5a','50 kg → 14 Flaschen, 113 kg?','`{14/50} = {x/113} → x = 31,64`, also 31 volle Flaschen'],['5b','25 Flaschen?','`{50/14} · 25 ≈ 89,3 kg` Orangen']]}]},
+
+{id:'bru',ch:'2.10',name:'Bruchgleichungen',sh:['Bruchgleichung','Bruchgl.'],pg:'S. 80–82',
+pr:'Bestimme die Lösungsmenge. Denk an die verbotenen Zahlen.',
+sk:['Vorher die Zahlen bestimmen, die nicht Lösung sein können (Nenner = 0)','Mit dem Hauptnenner multiplizieren und kürzen, bis kein Bruch mehr da ist','Die entstandene Gleichung lösen','Prüfen, ob die Lösung erlaubt ist, sonst `L = { }`','Sonderfall erkennen: gilt für alle erlaubten Zahlen → `L = ℚ \\ {1; 2}`'],
+rt:'Fünf Schritte: verbotene Zahlen bestimmen, mit dem Hauptnenner multiplizieren und kürzen, lösen, Lösung prüfen, L angeben.',rf:[],
+ex:['{x − 1/x − 2} = {x + 7/x + 5} @ x ≠ 2; x ≠ −5','(x − 1)(x + 5) = (x + 7)(x − 2) @ ·(x − 2)(x + 5), kürzen','x² + 4x − 5 = x² + 5x − 14 @ −x² − 4x + 14','9 = x @ 9 ist erlaubt','L = {9}'],
+tr:['`{4/x − 2} = {2x/x − 2}` liefert x = 2, und die ist verboten: `L = { }`.','Gilt die Gleichung für jedes erlaubte x: `L = ℚ \\ {1; 2}`.','Verbotene Zahlen vor dem Rechnen notieren, nicht am Ende raten.'],
+tk:[{id:'s82n11',p:'S. 82 Nr. 11',t:'Verbotene Zahlen, dann lösen',pre:'→ ',s:[['a','{7/x} = 5','x ≠ 0; L = {1,4}'],['b','{8/x − 1} = 4','x ≠ 1; L = {3}'],['c','{15/x + 10} = 5','x ≠ −10; L = {−7}'],['d','{−12/2 + 6x} = 6','x ≠ −{1/3}; L = {−{2/3}}'],['e','{5/x − 7} = {9/x}','x ≠ 0; 7; L = {15,75}'],['f','{9/x − 5} = {12/x − 3}','x ≠ 3; 5; L = {11}'],['g','{x − 3/x + 3} = {x/x − 3}','x ≠ −3; 3; L = {1}']],n:'h) ist auf dem Foto abgeschnitten. Links gilt x ≠ 3, denn 2x − 6 = 0 bei x = 3. Dein Ergebnis prüfst du im Probe-Rechner.'}],
+bx:[{id:'s94n10',p:'S. 94 Nr. 10',t:'Bist du fit: Bruchgleichungen',pre:'→ ',s:[['a','{1/x + 2} + {1/x − 1} = {2/x}','x ≠ −2; 0; 1; x(x − 1) + x(x + 2) = 2(x + 2)(x − 1), L = {4}'],['b','{4/x − 1} + {3/x − 2} = {7/x − 2}','{4/x − 1} = {4/x − 2} → x − 2 = x − 1 falsch, L = { }']]}]},
+
+{id:'bte',ch:'2.10',name:'Rechnen mit Bruchtermen',sh:['Bruchterme','Bruchterm'],pg:'S. 82, Tafel',
+pr:'Vereinfache so weit wie möglich.',
+sk:['Multiplizieren: Zähler mal Zähler, Nenner mal Nenner, dann kürzen','Dividieren: mit dem Kehrwert multiplizieren','Addieren und Subtrahieren: erst gleichnamig machen (Hauptnenner)','Nur Faktoren kürzen, nie Summanden: `{x + 2/2} ≠ x + 1`','Erst faktorisieren, dann kürzen: `{x² − 9/x − 3} = x + 3`'],
+rt:'Wie Bruchrechnung mit Zahlen, nur stehen Terme im Zähler und Nenner.',rf:['{a/b} · {c/d} = {ac/bd}','{a/b} : {c/d} = {a/b} · {d/c}','{a/c} + {b/c} = {a + b/c}'],
+ex:['{4/x − 2} · (x − 2)(x + 1) @ Tafelbeispiel','= 4 · (x + 1) @ (x − 2) kürzen, x ≠ 2','= 4x + 4'],
+tr:['Aus Summen nicht kürzen: `{x + 2/2} ≠ x + 1`.','Erst gleichnamig machen: `{3/x} + {5/2x} = {6/2x} + {5/2x} = {11/2x}`.','Die verbotene Zahl bleibt verboten, auch wenn ihr Faktor weggekürzt ist.'],
+tk:[{id:'tafel',p:'Tafel',t:'Beispiel von der Tafel',s:[['','{4/x − 2} · (x − 2)(x + 1)','4 · (x + 1) = 4x + 4']]}],
+bx:[{id:'s82n22',p:'S. 82 Nr. 22',t:'Bruchterme multiplizieren und dividieren',s:[['a','{4x²/5a} · {7y²/3a²}','{28x²y²/15a³}'],['b','{9p²/8q} · {9q²/4p}','{81pq/32}'],['c','{x + y/x·y} · {x/y}','{x + y/y²}'],['d','{5x/8y} · {16y²/25x²}','{2y/5x}'],['e','{ax/b} : {a²x/b}','{1/a}'],['f','{u²v²/3r} : {uv/r²}','{uvr/3}']]}]},
+
+{id:'ung',ch:'2.12',name:'Ungleichungen',sh:['Ungleichungen','Ungl.'],pg:'S. 86–89, 94',
+pr:'Bestimme die Lösungsmenge.',
+sk:['Addieren und Subtrahieren ändert das Zeichen nicht','Mal oder geteilt durch eine negative Zahl dreht das Zeichen: `−4x < 20 | :(−4) → x > −5`','Mal oder geteilt durch eine positive Zahl lässt es stehen (Mias Fehler, S. 89 Nr. 10)','Lösungsmenge beschreibend notieren: `L = {x ∈ ℚ | x < 4}`','Auf der Zahlengeraden zeigen: offener Kreis bei `<` und `>`, gefüllter bei `≤` und `≥`','Sonderfälle: `L = ℚ` und `L = { }`','Textaufgaben in eine Ungleichung übersetzen (Rechteck, Motoren)'],
+rt:'Umformen wie bei Gleichungen, mit einer einzigen Ausnahme.',rf:['· oder : mit negativer Zahl ⇒ Zeichen umdrehen','< wird >, ≤ wird ≥'],
+ex:['7 − 3x ≥ −8 @ −7','−3x ≥ −15 @ :(−3), Zeichen dreht','x ≤ 5','L = {x ∈ ℚ | x ≤ 5}'],
+tr:['`3x ≤ −3 | :3` ergibt `x ≤ −1`. Gedreht wird nur bei negativen Zahlen (Mia).','`<`: die Grenze gehört nicht dazu, `≤`: sie gehört dazu.','`5 + 3x < 3x + 8 → 5 < 8` wahr → `L = ℚ`. `5 < 1` falsch → `L = { }`.'],
+tk:[{id:'s87n1',p:'S. 87 Nr. 1',t:'Lösungsmenge bestimmen',pre:'→ ',s:[['a','2x + 8 < 18','L = {x ∈ ℚ | x < 5}'],['b','6r − 9 > −3','L = {r ∈ ℚ | r > 1}'],['c','13z − 7 < 84','L = {z ∈ ℚ | z < 7}'],['d','16u − 1,7 > 4,7','L = {u ∈ ℚ | u > 0,4}'],['e','2,3 + 1,4m < 9,3','L = {m ∈ ℚ | m < 5}'],['f','{1/8}w − 0,2 > −7,45','L = {w ∈ ℚ | w > −58}'],['g','0 < {2/5} + {1/3}q + 0,6','L = {q ∈ ℚ | q > −3}'],['h','1 > {3/4}y + {3/4} − y','·(−4) dreht: L = {y ∈ ℚ | y > −1}']]},
+{id:'s88n6',p:'S. 88 Nr. 6',t:'Zahlenrätsel als Ungleichung',pre:'→ ',s:[['a','12 + x < 3','x < −9'],['b','5x > 20','x > 4'],['c','{x/3} < −10','x < −30'],['d','3x − 18 < 0','x < 6'],['e','{x/−2} + 5 > 0','·(−2) dreht: x < 10']]},
+{id:'s89n13',p:'S. 89 Nr. 13',t:'Sonderfälle',pre:'→ ',s:[['a','x < x + 1','0 < 1 wahr, L = ℚ'],['b','x > x','0 > 0 falsch, L = { }'],['c','2x ≥ x','L = {x ∈ ℚ | x ≥ 0}'],['d','29x − 3 < 29x + 3','−3 < 3 wahr, L = ℚ'],['e','{3/4}x + 1 > 0,75x','1 > 0 wahr, L = ℚ'],['f','5 − x < 5 + x','L = {x ∈ ℚ | x > 0}']]},
+{id:'s89n14',p:'S. 89 Nr. 14',t:'Zwei Ungleichungen vergleichen',pre:'→ ',s:[['a1','x + 9 − 4x ≤ 9 − 3x','9 ≤ 9 wahr, L = ℚ'],['a2','x + 9 − 4x > 9 − 3x','9 > 9 falsch, L = { }'],['b1','5x + 1,1 − 2x ≥ 0,2 + 3x + 0,9','1,1 ≥ 1,1 wahr, L = ℚ'],['b2','5x + 1,1 − 2x < 0,2 + 3x + 0,9','1,1 < 1,1 falsch, L = { }']],n:'Auffällig: (2) ist jeweils genau das Gegenteil von (1). Was die eine erfüllt, erfüllt die andere nicht, zusammen ergeben sie ℚ.'},
+{id:'s94n11',p:'S. 94 Nr. 11',t:'Bist du fit: Ungleichungen',pre:'→ ',s:[['a','2x + 3 < 19','x < 8'],['b','−3x + 5 > 20',':(−3) dreht: x < −5'],['c','5x + 4 ≤ 4x + 3','x ≤ −1'],['d','−2x + 6 ≥ 4x − 12',':(−6) dreht: x ≤ 3']]}],
+bx:[{id:'s89n10',p:'S. 89 Nr. 10 bis 12',t:'Fehler und Textaufgaben',s:[['10','Mia: `3x ≤ −3 | :3 → x ≥ −1`','Falsch gedreht, 3 ist positiv: `x ≤ −1`'],['11','Umfang mindestens 20 cm, eine Seite 2 cm länger','`2a + 2(a + 2) ≥ 20 → a ≥ 4`: die kürzere Seite ist mindestens 4 cm'],['12','5 Motoren + 1195 kg ≤ 1530 kg','`5m + 1195 ≤ 1530 → m ≤ 67`: höchstens 67 kg pro Motor']]}]}
+];
+
+/* ---------- Term-Parser: liest Schülereingaben wie 3x(2x−5y), x², 1/2a, 0,5 ---------- */
+const FRU={'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅛':'1/8'};
+const norm=s=>String(s).replace(/[−–—]/g,'-').replace(/[·×⋅∙*]/g,'*').replace(/:/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅛]/g,c=>'('+FRU[c]+')').replace(/\[/g,'(').replace(/\]/g,')').replace(/(\d),(\d)/g,'$1.$2').toLowerCase();
+function lex(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(/\s/.test(c)){i++;continue}
+ if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=Number(s.slice(i,j));if(isNaN(v))throw 'Die Zahl „'+s.slice(i,j)+'“ verstehe ich nicht';t.push({k:'n',v});i=j;continue}
+ if(/[a-z]/.test(c)){t.push({k:'v',v:c});i++;continue}
+ if('+-*/^()'.includes(c)){t.push({k:c});i++;continue}
+ throw 'Das Zeichen „'+c+'“ verstehe ich nicht'}
+ const o=[];for(const b of t){const a=o[o.length-1];if(a&&(a.k==='n'||a.k==='v'||a.k===')')&&(b.k==='v'||b.k==='('||(b.k==='n'&&a.k!=='n')))o.push({k:'*'});o.push(b)}return o}
+function parse(src){try{const t=lex(norm(src));if(!t.length)throw 'Noch nichts eingegeben';let i=0;const pk=()=>t[i],nx=()=>t[i++];
+ const E=()=>{let a=T();while(pk()&&(pk().k==='+'||pk().k==='-')){const o=nx().k;a={t:o,a,b:T()}}return a};
+ const T=()=>{let a=U();while(pk()&&(pk().k==='*'||pk().k==='/')){const o=nx().k;a={t:o,a,b:U()}}return a};
+ const U=()=>{if(pk()&&pk().k==='-'){nx();return{t:'neg',a:U()}}if(pk()&&pk().k==='+'){nx();return U()}return W()};
+ const W=()=>{const a=X();if(pk()&&pk().k==='^'){nx();return{t:'^',a,b:U()}}return a};
+ const X=()=>{const k=nx();if(!k)throw 'Der Term hört zu früh auf';if(k.k==='n')return{t:'n',v:k.v};if(k.k==='v')return{t:'v',v:k.v};
+  if(k.k==='('){const e=E();if(!pk()||pk().k!==')')throw 'Eine Klammer ist nicht geschlossen';nx();return e}throw 'An der Stelle „'+k.k+'“ fehlt etwas'};
+ const ast=E();if(i<t.length)throw 'Zu viel: „'+(t[i].v!==undefined?t[i].v:t[i].k)+'“';return{ast}}catch(e){return{err:typeof e==='string'?e:'Den Term kann ich nicht lesen'}}}
+function ev(n,e){switch(n.t){case'n':return n.v;case'v':return e[n.v];case'neg':return-ev(n.a,e);case'+':return ev(n.a,e)+ev(n.b,e);case'-':return ev(n.a,e)-ev(n.b,e);case'*':return ev(n.a,e)*ev(n.b,e);case'/':return ev(n.a,e)/ev(n.b,e);default:return Math.pow(ev(n.a,e),ev(n.b,e))}}
+function vars(n,s=new Set()){if(n.t==='v')s.add(n.v);if(n.a)vars(n.a,s);if(n.b)vars(n.b,s);return s}
+function rnd(vs){const e={};vs.forEach(v=>e[v]=Math.round((Math.random()*6-3)*1000)/1000+.137);return e}
+function equiv(A,B){const vs=[...new Set([...vars(A),...vars(B)])];let ok=0;for(let k=0;k<60&&ok<7;k++){const e=rnd(vs),x=ev(A,e),y=ev(B,e);if(!isFinite(x)||!isFinite(y)||Math.abs(x)>1e12)continue;if(Math.abs(x-y)>1e-7*Math.max(1,Math.abs(x),Math.abs(y)))return false;ok++}return ok>=3?true:null}
+function pr(n,p=0){let s,q;switch(n.t){case'n':s=String(+n.v.toFixed(6)).replace('.',',');q=9;break;case'v':s=n.v;q=9;break;case'neg':s='−'+pr(n.a,3);q=3;break;
+ case'+':case'-':s=pr(n.a,1)+(n.t==='+'?' + ':' − ')+pr(n.b,2);q=1;break;
+ case'*':{const l=pr(n.a,2),r=n.b.t==='neg'?'('+pr(n.b)+')':pr(n.b,2);s=l+(/^[a-z(]/.test(r)?'':'·')+r;q=2;break}
+ case'/':s=pr(n.a,2)+'/'+pr(n.b,3);q=2;break;default:{const b=pr(n.b,9);s=pr(n.a,5)+(SUP[b]||'^'+b);q=4}}return q<p?'('+s+')':s}
+const isSum=n=>n.t==='+'||n.t==='-'||(n.t==='^'&&isSum(n.a));
+function factors(n,o=[]){if(n.t==='*'){factors(n.a,o);factors(n.b,o)}else if(n.t==='neg'){o.push({t:'n',v:-1});factors(n.a,o)}else o.push(n);return o}
+function nTerms(n){if(n.t==='+'||n.t==='-')return nTerms(n.a)+nTerms(n.b);if(n.t==='neg')return nTerms(n.a);return 1}
+function linear(f){const b=f.t==='^'?f.a:f;for(const v of vars(b)){const e=rnd(vars(b));const g=x=>{e[v]=x;return ev(b,e)};if(Math.abs(g(0)+g(2)-2*g(1))>1e-7)return false}return true}
+function evNum(s){const p=parse(s);if(p.err||vars(p.ast).size)return NaN;return ev(p.ast,{})}
+
+/* ---------- Antworten prüfen ---------- */
+function chkExpr(inp,t){const u=parse(inp);if(u.err)return{s:0,m:u.err+'.'};const A=parse(t.ans).ast,eq=equiv(u.ast,A);
+ if(eq===null)return{s:0,m:'Das konnte ich nicht prüfen. Tippfehler?'};if(!eq)return{s:0,m:'Nicht gleichwertig zur Aufgabe. Mach die Probe durch Einsetzen oder Ausmultiplizieren.'};
+ const raw=norm(inp);
+ if(t.mode==='exp'){if(raw.includes('('))return{s:1,m:'Gleichwertig, aber die Klammern sind noch nicht aufgelöst.'};if(nTerms(u.ast)>nTerms(A))return{s:1,m:'Gleichwertig, aber fasse noch gleichartige Glieder zusammen.'};return{s:2,m:'Richtig ausmultipliziert und zusammengefasst.'}}
+ if(t.mode==='simp'){const k=(raw.match(/\//g)||[]).length;if(t.noFrac&&k)return{s:1,m:'Gleichwertig, aber da lässt sich noch kürzen, bis kein Bruch mehr bleibt.'};if(t.oneFrac&&k>1)return{s:1,m:'Gleichwertig, aber fasse zu einem einzigen Bruch zusammen.'};return{s:2,m:'Richtig vereinfacht.'}}
+ const fs=factors(u.ast),sums=fs.filter(isSum);if(!sums.length)return{s:0,m:'Gleichwertig, aber noch kein Produkt. Setze den gemeinsamen Faktor vor eine Klammer.'};
+ if(t.mode==='fac'){const mo=fs.filter(f=>!isSum(f));const M=mo.length?mo.reduce((a,b)=>({t:'*',a,b})):{t:'n',v:1};const F=parse(t.F).ast;if(equiv(M,F)||equiv(M,{t:'neg',a:F}))return{s:2,m:'Perfekt ausgeklammert.'};return{s:1,m:'Gleichwertig, aber da geht noch mehr: der größte gemeinsame Faktor ist '+P(t.F)+'.'}}
+ if(t.mode==='bin'){if(sums.some(f=>!linear(f)))return{s:1,m:'Gleichwertig, aber in einer Klammer steckt noch eine binomische Formel.'};return{s:2,m:'Richtig faktorisiert.'}}
+ return{s:2,m:'Richtig.'}}
+function parseSet(s){let x=norm(s).replace(/\s+(oder|und)\s+/g,';').replace(/,\s+/g,';').replace(/\s/g,'');if(/^(l=)?(\{\}|∅|leer|keine?|leeremenge)$/.test(x))return[];x=x.replace(/^l=/,'').replace(/[{}]/g,'');if(!x)return[];
+ const v=x.split(';').map(p=>p.replace(/^[a-z]\d*=/,'')).filter(Boolean).map(evNum);return v.some(isNaN)?null:v}
+function chkSet(inp,t){const u=parseSet(inp);if(u===null)return{s:0,m:'Schreib die Lösungen so: 3; −2 oder L = {3; −2}, leere Menge als { }.'};const a=t.ans;
+ const has=(arr,v,tol)=>arr.some(w=>Math.abs(w-v)<tol);const U=u.filter((v,i)=>!has(u.slice(0,i),v,1e-9));
+ const exact=U.length===a.length&&a.every(v=>has(U,v,1e-6));if(exact)return{s:2,m:a.length?'Richtig.':'Richtig, die Lösungsmenge ist leer.'};
+ const near=U.length===a.length&&a.every(v=>has(U,v,.006));if(near)return{s:2,m:'Richtig, gerundet. Exakt: L = {'+a.map(num).join('; ')+'}.'};
+ if(!a.length)return{s:0,m:'Prüfe die verbotenen Zahlen: deine Lösung darf man gar nicht einsetzen.'};
+ if(U.length&&U.every(v=>has(a,v,1e-6)))return{s:1,m:'Stimmt, aber es fehlt noch eine Lösung.'};return{s:0,m:'Nicht ganz. Setz deine Zahl zur Probe ein.'}}
+const RS={'<':'<','>':'>','<=':'≤','>=':'≥'},FL={'<':'>','>':'<','<=':'>=','>=':'<='};
+function parseIneq(s){let x=norm(s).replace(/≤|=</g,'<=').replace(/≥|=>/g,'>=').replace(/\s/g,'');if(/^(l=)?(ℚ|q|alle|allezahlen)$/.test(x))return{all:1};if(/^(l=)?(\{\}|∅|leer|keine?)$/.test(x))return{none:1};
+ x=x.replace(/^l=/,'').replace(/[{}]/g,'').replace(/^[a-z]∈[qℚ]\|/,'');let m=x.match(/^([a-z])(<=|>=|<|>)(.+)$/);if(m){const v=evNum(m[3]);return isNaN(v)?null:{r:m[2],v}}
+ m=x.match(/^(.+?)(<=|>=|<|>)([a-z])$/);if(m){const v=evNum(m[1]);return isNaN(v)?null:{r:FL[m[2]],v}}return null}
+function chkIneq(inp,t){const u=parseIneq(inp),a=t.ans;if(!u)return{s:0,m:'Schreib z. B. x < 5, x ≥ −2, L = ℚ oder { }.'};
+ if(a.all||a.none)return(u.all&&a.all)||(u.none&&a.none)?{s:2,m:'Richtig erkannt: Sonderfall.'}:{s:0,m:'Hier fällt x ganz weg. Ist die Aussage, die übrig bleibt, wahr oder falsch?'};
+ if(u.all||u.none)return{s:0,m:'Kein Sonderfall, x bleibt stehen.'};const ok=Math.abs(u.v-a.v)<1e-6;
+ if(ok&&u.r===a.r)return{s:2,m:'Richtig.'};if(ok&&u.r[0]===a.r[0])return{s:1,m:'Richtung stimmt, aber gehört die Grenze dazu? '+(a.r.length>1?'Hier ja: ≤ oder ≥.':'Hier nicht: < oder >.')};
+ if(ok)return{s:1,m:'Die Grenze stimmt, das Zeichen zeigt aber in die falsche Richtung. Durch eine negative Zahl geteilt?'};return{s:0,m:'Die Grenze stimmt nicht.'}}
+const check=(inp,t)=>t.kind==='set'?chkSet(inp,t):t.kind==='ineq'?chkIneq(inp,t):chkExpr(inp,t);
+
+/* ---------- Aufgaben-Generatoren, eine Sorte pro Thema ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),NZ=(a,b)=>{let v=0;while(!v)v=R(a,b);return v},PK=a=>a[Math.floor(Math.random()*a.length)];
+const GCD=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const P=s=>s.replace(/\^(\d)/g,(m,d)=>SUP[d]||'^'+d).replace(/\*/g,'·').replace(/([^\s(])([+\-])/g,'$1 $2 ').replace(/-/g,'−');
+function num(n){if(Math.abs(n-Math.round(n))<1e-9)return String(Math.round(n)).replace('-','−');for(let d=2;d<=12;d++){const z=n*d;if(Math.abs(z-Math.round(z))<1e-9){const zz=Math.round(z),g=GCD(zz,d),dd=d/g;if([2,4,5,8,10].includes(dd))return String(+n.toFixed(4)).replace('.',',').replace('-','−');return(n<0?'−':'')+'{'+Math.abs(zz)/g+'/'+dd+'}'}}return String(+n.toFixed(4)).replace('.',',').replace('-','−')}
+function poly(ts){let s='';for(const[c,m]of ts){if(!c)continue;const a=Math.abs(c);s+=(c<0?'-':(s?'+':''))+((a===1&&m)?'':a)+m}return s||'0'}
+const lin=(a,b,v='x')=>poly([[a,v],[b,'']]);
+const cp=()=>{let a,b;do{a=R(1,9);b=R(1,9)}while(a===b||GCD(a,b)>1);return[a,b]};
+const G={
+aus(){const g=R(2,9),v=R(1,4);let ts,inn,F;const[c1,c2]=cp(),sg=PK([1,-1]);
+ if(v===1){const[u,w]=PK([['a','b'],['x','y'],['r','s'],['u','v']]);ts=[[g*c1,u],[sg*g*c2,w]];inn=[[c1,u],[sg*c2,w]];F=''+g}
+ else if(v===2){ts=[[g*c1,'x^2'],[sg*g*c2,'xy']];inn=[[c1,'x'],[sg*c2,'y']];F=g+'x'}
+ else if(v===3){let d1,d2,d3;do{d1=R(1,6);d2=R(1,6);d3=R(1,6)}while(GCD(GCD(d1,d2),d3)>1);const s2=PK([1,-1]),s3=PK([1,-1]);ts=[[g*d1,'a^2b'],[s2*g*d2,'ab^2'],[s3*g*d3,'ab']];inn=[[d1,'a'],[s2*d2,'b'],[s3*d3,'']];F=g+'ab'}
+ else{ts=[[-g*c1,'x'],[-g*c2,'y']];inn=[[c1,'x'],[c2,'y']];F='-'+g}
+ const e=poly(ts);return{kind:'expr',mode:'fac',q:P(e),ans:e,F,sol:[P(e),'= '+P(F)+'('+P(poly(inn))+') @ '+P(F)+' ausklammern']}},
+kla(){const a=NZ(-5,5),b=NZ(-9,9),c=NZ(-5,5),d=NZ(-9,9),y=Math.random()<.4,v2=y?'y':'';
+ const e='('+poly([[a,'x'],[b,v2]])+')('+poly([[c,'x'],[d,v2]])+')';const ans=poly([[a*c,'x^2'],[a*d+b*c,y?'xy':'x'],[b*d,y?'y^2':'']]);
+ return{kind:'expr',mode:'exp',q:P(e),ans,sol:[P(e),'= '+P(poly([[a*c,'x^2'],[a*d,y?'xy':'x'],[b*c,y?'xy':'x'],[b*d,y?'y^2':'']]))+' @ jedes mit jedem','= '+P(ans)+' @ zusammenfassen']}},
+bin(){const v=R(1,3),a=R(1,6),b=R(1,9),y=Math.random()<.35,yy=y?'y':'';const A=a===1?'x':a+'x',B=y?(b===1?'y':b+'y'):''+b,sq=s=>/[a-z]/.test(s)&&s.length>1?'('+s+')^2':s+'^2';
+ if(v<3){const s=v===1?1:-1,e='('+poly([[a,'x'],[s*b,yy]])+')^2',ans=poly([[a*a,'x^2'],[2*s*a*b,y?'xy':'x'],[b*b,y?'y^2':'']]);
+  return{kind:'expr',mode:'exp',q:P(e),ans,sol:[P(e),'= '+P(sq(A))+(s>0?' + ':' − ')+'2·'+A+'·'+B+' + '+P(sq(B))+' @ '+v+'. binomische Formel','= '+P(ans)]}}
+ const e='('+poly([[a,'x'],[b,yy]])+')('+poly([[a,'x'],[-b,yy]])+')',ans=poly([[a*a,'x^2'],[-b*b,y?'y^2':'']]);
+ return{kind:'expr',mode:'exp',q:P(e),ans,sol:[P(e),'= '+P(sq(A))+' − '+P(sq(B))+' @ 3. binomische Formel','= '+P(ans)]}},
+ruc(){const v=R(1,3),a=R(1,6),b=R(1,9),k=Math.random()<.3?R(2,5):1,y=Math.random()<.35,yy=y?'y':'';let e,F,inner;
+ if(v<3){const s=v===1?1:-1;inner=poly([[a*a,'x^2'],[2*s*a*b,y?'xy':'x'],[b*b,y?'y^2':'']]);e=poly([[k*a*a,'x^2'],[k*2*s*a*b,y?'xy':'x'],[k*b*b,y?'y^2':'']]);F=(k>1?k:'')+'('+poly([[a,'x'],[s*b,yy]])+')^2'}
+ else{inner=poly([[a*a,'x^2'],[-b*b,y?'y^2':'']]);e=poly([[k*a*a,'x^2'],[-k*b*b,y?'y^2':'']]);F=(k>1?k:'')+'('+poly([[a,'x'],[b,yy]])+')('+poly([[a,'x'],[-b,yy]])+')'}
+ return{kind:'expr',mode:'bin',q:P(e),ans:e,sol:[P(e)].concat(k>1?['= '+k+'('+P(inner)+') @ '+k+' ausklammern']:[],['= '+P(F)+' @ '+(v<3?v+'.':'3.')+' binomische Formel rückwärts'])}},
+glk(){const p=Math.random()<.5?1:R(2,4),x0=R(-6,8);let a,b;do{a=NZ(-9,9);b=NZ(-9,9)}while(p*b+a===0);const k=p*b+a,c=k*x0+a*b;
+ const l='('+lin(p,a)+')('+lin(1,b)+')',r=poly([[p,'x^2'],[c,'']]);const st=[P(l)+' = '+P(r),P(poly([[p,'x^2'],[k,'x'],[a*b,'']]))+' = '+P(r)+' @ ausmultiplizieren',P(lin(k,a*b))+' = '+num(c)+' @ −'+(p>1?p:'')+'x²',P(poly([[k,'x']]))+' = '+num(c-a*b)+' @ '+(a*b>0?'−':'+')+Math.abs(a*b)];
+ if(k!==1)st.push('x = '+num(x0)+' @ :'+(k<0?'('+num(k)+')':k));st.push('L = {'+num(x0)+'}');return{kind:'set',q:P(l)+' = '+P(r),ans:[x0],sol:st}},
+nul(){const v=R(1,4);let q,ans,st;
+ if(v===1){let p,r;do{p=NZ(-9,9);r=NZ(-9,9)}while(p===r);q='('+lin(1,-p)+')('+lin(1,-r)+') = 0';ans=[p,r];st=[P(q),P(lin(1,-p))+' = 0 oder '+P(lin(1,-r))+' = 0','x = '+num(p)+' oder x = '+num(r)]}
+ else if(v===2){const k=R(2,5),z=NZ(-9,9),r=NZ(-9,9);q='('+lin(k,-z)+')('+lin(1,-r)+') = 0';ans=[z/k,r];st=[P(q),P(lin(k,-z))+' = 0 oder '+P(lin(1,-r))+' = 0','x = '+num(z/k)+' oder x = '+num(r)]}
+ else if(v===3){const a=NZ(-6,6),b=NZ(-12,12);q=poly([[a,'x^2'],[b,'x']])+' = 0';ans=[0,-b/a];st=[P(q),'x('+P(lin(a,b))+') = 0 @ x ausklammern','x = 0 oder '+P(lin(a,b))+' = 0','x = 0 oder x = '+num(-b/a)]}
+ else{const k=R(1,5),s=R(1,9);q=poly([[k,'x^2'],[-k*s*s,'']])+' = 0';ans=[-s,s];st=[P(q),(k>1?k:'')+'(x + '+s+')(x − '+s+') = 0 @ '+(k>1?k+' ausklammern, ':'')+'3. binomische Formel','x = −'+s+' oder x = '+s]}
+ ans=ans.filter((v,i)=>ans.indexOf(v)===i).sort((a,b)=>a-b);st.push('L = {'+ans.map(num).join('; ')+'}');return{kind:'set',q:P(q),ans,sol:st}},
+ver(){const v=R(1,3),a=R(2,12),b=R(1,12),c=R(2,12);
+ if(v===2){const x=a*c/b;return{kind:'set',q:a+' : x = '+b+' : '+c,ans:[x],sol:['{'+a+'/x} = {'+b+'/'+c+'} @ ·'+c+'x',a*c+' = '+b+'x @ :'+b,'x = '+num(x)]}}
+ const x=a*b/c;return{kind:'set',q:v===1?'x : '+a+' = '+b+' : '+c:'{x/'+a+'} = {'+b+'/'+c+'}',ans:[x],sol:['{x/'+a+'} = {'+b+'/'+c+'} @ ·'+a,'x = {'+a+'·'+b+'/'+c+'}','x = '+num(x)]}},
+bru(){if(Math.random()<.2){const p=NZ(-6,6),k=R(2,5),d=P(lin(1,-p));return{kind:'set',q:'{'+num(k*p)+'/'+d+'} = {'+k+'x/'+d+'}',ans:[],sol:['x ≠ '+num(p),num(k*p)+' = '+k+'x @ ·('+d+')','x = '+num(p)+' @ verboten!','L = { }']}}
+ let x0,p,r;do{x0=R(-6,8);p=R(-6,6);r=R(-6,6)}while(p===r||x0===p||x0===r);const k=NZ(-3,3),a=k*(x0-p),b=k*(x0-r),d1=P(lin(1,-p)),d2=P(lin(1,-r));
+ return{kind:'set',q:'{'+num(a)+'/'+d1+'} = {'+num(b)+'/'+d2+'}',ans:[x0],sol:['x ≠ '+[p,r].sort((m,n)=>m-n).map(num).join('; '),num(a)+'('+d2+') = '+num(b)+'('+d1+') @ ·('+d1+')('+d2+'), kürzen',P(lin(a,-a*r))+' = '+P(lin(b,-b*p)),P(poly([[a-b,'x']]))+' = '+num(a*r-b*p),'x = '+num(x0)+' @ erlaubt ✓','L = {'+num(x0)+'}']}},
+bte(){const v=R(1,3);
+ if(v===1){const k=NZ(-9,9),p=NZ(-6,6),r=NZ(-6,6),ans=lin(k,k*r);return{kind:'expr',mode:'simp',noFrac:1,q:'{'+num(k)+'/'+P(lin(1,-p))+'} · ('+P(lin(1,-p))+')('+P(lin(1,r))+')',ans,sol:['= '+num(k)+' · ('+P(lin(1,r))+') @ ('+P(lin(1,-p))+') kürzen, x ≠ '+num(p),'= '+P(ans)]}}
+ if(v===2){const p=R(1,9),s=PK([1,-1]),ans=lin(1,-s*p);return{kind:'expr',mode:'simp',noFrac:1,q:'{x² − '+p*p+'/'+P(lin(1,s*p))+'}',ans,sol:['= {(x + '+p+')(x − '+p+')/'+P(lin(1,s*p))+'} @ 3. binomische Formel','= '+P(ans)+' @ kürzen, x ≠ '+num(-s*p)]}}
+ const a=R(1,9),b=R(1,9),k=R(2,5),z=a*k+b,g=GCD(z,k),st=['= {'+a*k+'/'+k+'x} + {'+b+'/'+k+'x} @ Hauptnenner '+k+'x','= {'+z+'/'+k+'x}'];if(g>1)st.push('= {'+z/g+'/'+(k/g===1?'':k/g)+'x} @ kürzen');
+ return{kind:'expr',mode:'simp',oneFrac:1,q:'{'+a+'/x} + {'+b+'/'+k+'x}',ans:'('+z+')/('+k+'x)',sol:st}},
+ung(){const rel=PK(['<','>','<=','>=']);
+ if(Math.random()<.15){const a=NZ(-6,6);let b,d;do{b=R(-9,9);d=R(-9,9)}while(b===d);const tr={'<':b<d,'>':b>d,'<=':b<=d,'>=':b>=d}[rel];const q=P(lin(a,b))+' '+RS[rel]+' '+P(lin(a,d));
+  return{kind:'ineq',q,ans:tr?{all:1}:{none:1},sol:[q,num(b)+' '+RS[rel]+' '+num(d)+' @ '+(a>0?'−':'+')+(Math.abs(a)===1?'':Math.abs(a))+'x',(tr?'wahr, L = ℚ':'falsch, L = { }')]}}
+ let a,c;do{a=NZ(-9,9);c=R(-9,9)}while(a===c);const x0=R(-8,8),b=R(-12,12),d=b+(a-c)*x0,k=a-c,rf=k<0?FL[rel]:rel;const q=P(lin(a,b))+' '+RS[rel]+' '+P(lin(c,d));
+ const st=[q,P(poly([[k,'x']]))+' '+RS[rel]+' '+num(d-b)+' @ x nach links, Zahlen nach rechts'];if(k!==1)st.push('x '+RS[rf]+' '+num(x0)+' @ :'+(k<0?'('+k+'), Zeichen dreht':k));st.push('L = {x ∈ ℚ | x '+RS[rf]+' '+num(x0)+'}');
+ return{kind:'ineq',q,ans:{r:rf,v:x0},sol:st}}};
+const gen=id=>Object.assign(G[id](),{tp:id});
+const PH={expr:'z. B. 3x(2x − 5y)',set:'z. B. 3; −2 oder { }',ineq:'z. B. x < 5 oder L = ℚ'};
+const TB=Object.fromEntries(TOP.map(t=>[t.id,t]));
+const steps=a=>'<div class="steps">'+a.map(l=>{const[m,an]=l.split(' @ ');return mx(m)+'<span class="an">'+esc(an||'')+'</span>'}).join('')+'</div>';
+
+/* ---------- Zustand ---------- */
+const KEY='mathe-arbeit-terme-v1';
+let S={sk:{},tk:{},tr:{},date:'',ex:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const allTasks=t=>t.tk.concat(t.bx);
+function prog(t){const sk=t.sk.reduce((a,_,i)=>a+(S.sk[t.id+i]||0)/2,0)/t.sk.length,all=allTasks(t),tk=all.length?all.filter(x=>S.tk[x.id]).length/all.length:0,tr=Math.min(1,((S.tr[t.id]||{}).ok||0)/4);
+ return Math.round(100*(.5*sk+.3*tk+.2*tr))}
+const noteOf=p=>p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+
+/* ---------- Radar ---------- */
+const rs=$('#radar');
+function drawRadar(){const W=rs.clientWidth,H=rs.clientHeight;if(!W||!H)return;const nar=W<470,n=TOP.length,cx=W/2,cy=H/2+6,R0=Math.max(70,Math.min(W/2-(nar?62:104),H/2-40));
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};let g='';
+ for(const f of[.25,.5,.75,1])g+='<polygon class="ring'+(f===1?' o':'')+'" points="'+TOP.map((_,i)=>pt(i,R0*f).join(',')).join(' ')+'"/>';
+ TOP.forEach((_,i)=>{const[x,y]=pt(i,R0);g+='<line class="ax" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'});
+ const ps=TOP.map(t=>prog(t));g+='<polygon class="rp" points="'+ps.map((p,i)=>pt(i,R0*Math.max(.03,p/100)).join(',')).join(' ')+'"/>';
+ ps.forEach((p,i)=>{const[x,y]=pt(i,R0*Math.max(.03,p/100));g+='<circle class="rd" cx="'+x+'" cy="'+y+'" r="4"/>'});
+ TOP.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),[x,y]=pt(i,R0+14),an=c>.25?'start':c<-.25?'end':'middle',dy=s>.3?14:s<-.3?-18:-2;
+  g+='<text data-t="'+t.id+'" text-anchor="'+an+'" x="'+x+'" y="'+(y+dy)+'">'+esc(t.sh[nar?1:0])+'</text><text class="pc" data-t="'+t.id+'" text-anchor="'+an+'" x="'+x+'" y="'+(y+dy+16)+'">'+ps[i]+' %</text>'});
+ rs.innerHTML=g}
+const ro=new ResizeObserver(drawRadar);ro.observe(rs);
+rs.addEventListener('click',e=>{const id=e.target.getAttribute&&e.target.getAttribute('data-t');if(id)go('t-'+id)});
+
+/* ---------- Dashboard ---------- */
+function dash(){const ps=TOP.map(prog),avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);$('#pct').textContent=avg+' %';
+ const last=S.ex[S.ex.length-1];$('#nt').textContent=last?'Probearbeit: Note '+last.note:'Prognose: Note '+noteOf(avg);
+ let ks=0,ku=0,kt=0;TOP.forEach(t=>t.sk.forEach((_,i)=>{kt++;const v=S.sk[t.id+i]||0;if(v===2)ks++;if(v===1)ku++}));
+ const board=TOP.flatMap(t=>t.tk),bonus=TOP.flatMap(t=>t.bx),bd=board.filter(x=>S.tk[x.id]).length,xd=bonus.filter(x=>S.tk[x.id]).length;
+ let tn=0,to=0;Object.values(S.tr).forEach(v=>{tn+=v.n||0;to+=v.ok||0});
+ const row=(l,v,p)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b><div class="meter"><i style="width:'+Math.round(p*100)+'%"></i></div></div>';
+ $('#rows').innerHTML=row('Kann-Punkte, die sitzen'+(ku?' ('+ku+' unsicher)':''),ks+' / '+kt,ks/kt)+row('Tafel-Aufgaben erledigt',bd+' / '+board.length,bd/board.length)+row('Extras für die 1',xd+' / '+bonus.length,xd/bonus.length)+row('Training richtig',(Math.round(to*10)/10+'').replace('.',',')+' von '+tn,tn?to/tn:0);
+ const w=TOP.map((t,i)=>({t,p:ps[i]})).sort((a,b)=>a.p-b.p).slice(0,3);
+ $('#nxt').innerHTML=w.map(({t,p})=>{const i=t.sk.findIndex((_,j)=>(S.sk[t.id+j]||0)<2),ot=allTasks(t).find(x=>!S.tk[x.id]);const why=i>=0?fx(t.sk[i]):ot?'Noch offen: '+esc(ot.p):'Im Training festigen';
+  return'<button class="nx" data-go="t-'+t.id+'"><b>'+esc(t.ch+' '+t.name)+'</b><span class="pts">'+p+' %</span><small>'+why+'</small></button>'}).join('');
+ if(S.date){const[y,m,d]=S.date.split('-').map(Number),dd=Math.round((new Date(y,m-1,d)-today())/864e5);const open=(kt-ks)+(board.length+bonus.length-bd-xd);
+  $('#cd').innerHTML=dd>1?'noch <b>'+dd+' Tage</b>, etwa <b>'+Math.ceil(open/dd)+'</b> Punkte pro Tag':dd===1?'<b>morgen</b>, heute noch alles durchgehen':dd===0?'<b>heute</b>, viel Erfolg':'die Arbeit ist vorbei'}
+ else $('#cd').textContent='Datum eintragen für den Countdown';
+ drawRadar();$$('[data-chip]').forEach(c=>{c.querySelector('i').textContent=prog(TB[c.dataset.chip])+' %'})}
+
+/* ---------- Checkliste ---------- */
+const solRows=(x)=>{const pre=x.pre===undefined?'= ':x.pre;return'<div class="sol">'+x.s.map(([l,q,a])=>{const prose=q.includes('`')||a.includes('`');
+ return'<div><b>'+(l?esc(l)+')':'')+'</b><span>'+(q.includes('`')?fx(q):prose?esc(q):mx(q))+'<span class="a">'+(prose?fx(a):mx(pre+a))+'</span></span></div>'}).join('')+'</div>'};
+const taskHTML=(x,bonus)=>'<div class="task'+(S.tk[x.id]?' done':'')+'" data-task="'+x.id+'"><label><input type="checkbox" '+(S.tk[x.id]?'checked':'')+'><span><span class="pp">'+esc(x.p)+'</span><br><span class="tt">'+esc(x.t)+'</span></span>'+(bonus?'<span class="xt">Extra</span>':'')+'</label><details><summary>Lösungen aufdecken</summary>'+solRows(x)+(x.n?'<p class="tnote">'+esc(x.n)+'</p>':'')+'</details></div>';
+function renderTopics(){$('#tchips').innerHTML=TOP.map(t=>'<a class="chip" href="#t-'+t.id+'" data-chip="'+t.id+'">'+esc(t.sh[0])+'<i></i></a>').join('');
+ $('#topics').innerHTML=TOP.map(t=>'<section class="topic" id="t-'+t.id+'"><div class="th"><span class="ch">'+t.ch+'</span><h2>'+esc(t.name)+'</h2><span class="pg">'+esc(t.pg)+'&emsp;<b data-p="'+t.id+'"></b></span><div class="meter" style="grid-column:1/-1"><i data-m="'+t.id+'"></i></div></div><div class="tg"><div><h3>Das musst du können</h3>'+
+ t.sk.map((s,i)=>'<button class="sk" data-k="'+t.id+i+'" data-s="'+(S.sk[t.id+i]||0)+'"><span class="st"></span><span>'+fx(s)+'</span></button>').join('')+
+ (t.tk.length?'<div class="sub"><h3>Aufgaben von der Tafel</h3>'+t.tk.map(x=>taskHTML(x,0)).join('')+'</div>':'')+(t.bx.length?'<div class="sub"><h3>'+(t.tk.length?'Extra für die 1':'Nicht auf der Tafel, kommt aber gern dran')+'</h3>'+t.bx.map(x=>taskHTML(x,1)).join('')+'</div>':'')+
+ '</div><div><div class="box rule"><p class="lab">Regel</p><p style="margin:0 0 6px">'+esc(t.rt)+'</p>'+t.rf.map(f=>'<span class="f">'+mx(f)+'</span>').join('')+'</div><div class="box ex"><p class="lab">Musterbeispiel</p>'+steps(t.ex)+'</div><div class="box trap"><h3>Rotstift-Fallen</h3><ul>'+t.tr.map(s=>'<li>'+fx(s)+'</li>').join('')+'</ul></div><button class="b1" data-train="'+t.id+'">'+esc(t.sh[0])+' trainieren</button></div></div></section>').join('');
+ updTopics()}
+const SL=['offen','unsicher','sitzt'];
+function updTopics(){$$('.sk').forEach(b=>{b.querySelector('.st').textContent=SL[+b.dataset.s]});TOP.forEach(t=>{const p=prog(t),m=$('[data-m="'+t.id+'"]'),b=$('[data-p="'+t.id+'"]');if(m)m.style.width=p+'%';if(b)b.textContent=p+' %'});dash()}
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('.sk');if(b){const v=((+b.dataset.s)+1)%3;b.dataset.s=v;S.sk[b.dataset.k]=v;save();updTopics();return}
+ const tb=e.target.closest('[data-train]');if(tb){trSel=new Set([tb.dataset.train]);newTask();go('training')}});
+$('#topics').addEventListener('change',e=>{const c=e.target.closest('.task input');if(!c)return;const d=c.closest('.task');S.tk[d.dataset.task]=c.checked;d.classList.toggle('done',c.checked);save();updTopics()});
+
+/* ---------- Spickzettel ---------- */
+$('#cheat').innerHTML=TOP.map(t=>'<div class="box"><p class="lab">'+t.ch+'</p><h3>'+esc(t.name)+'</h3>'+(t.rf.length?t.rf.map(f=>'<span class="f">'+mx(f)+'</span>').join(''):'<p style="margin:0">'+esc(t.rt)+'</p>')+'<div style="margin-top:10px">'+steps(t.ex)+'</div></div>').join('')+
+ '<div class="box"><p class="lab">Notation</p><h3>Lösungsmengen schreiben</h3>'+steps(['L = {3} @ eine Lösung','L = {−1; 4} @ zwei Lösungen','L = { } @ keine Lösung','L = ℚ @ jede Zahl','L = ℚ \\ {1; 2} @ alle außer 1 und 2','L = {x ∈ ℚ | x < 4} @ Ungleichung'])+'</div>'+
+ '<div class="box"><p class="lab">Notation</p><h3>Umformungen notieren</h3>'+steps(['3x + 5 = 20 @ −5','3x = 15 @ :3','x = 5 @ Probe: 3·5 + 5 = 20 ✓'])+'</div>';
+
+/* ---------- Training ---------- */
+let trSel=new Set(TOP.map(t=>t.id)),cur=null,answered=false,streak=0;
+function renderTrChips(){const all=trSel.size===TOP.length;$('#trc').innerHTML='<button class="chip" data-tr="all" aria-pressed="'+all+'">Alles gemischt</button>'+TOP.map(t=>'<button class="chip" data-tr="'+t.id+'" aria-pressed="'+(!all&&trSel.has(t.id))+'">'+esc(t.sh[0])+'</button>').join('')}
+function newTask(){renderTrChips();const ids=[...trSel];cur=gen(PK(ids));answered=false;const t=TB[cur.tp];$('#ttag').textContent=t.ch+' '+t.name;$('#tpr').textContent=t.pr;$('#tq').innerHTML=mx(cur.q);
+ const i=$('#tin');i.value='';i.placeholder=PH[cur.kind];$('#tpv').textContent='';$('#tfb').className='fb';$('#tfb').innerHTML='';$('#tstr').textContent=streak?'Serie: '+streak:'';renderAcc()}
+function fbHTML(r,t){return'<p class="h">'+(r.s===2?'Richtig':r.s===1?'Fast':'Noch nicht')+'</p><p style="margin:0 0 8px">'+frac(esc(r.m))+'</p>'+steps(t.sol)}
+function doCheck(){if(!cur)return;const v=$('#tin').value.trim();if(!v){$('#tpv').textContent='Erst eine Antwort eintippen.';return}const r=check(v,cur);
+ if(!answered){const o=S.tr[cur.tp]||(S.tr[cur.tp]={n:0,ok:0});o.n++;o.ok+=r.s/2;streak=r.s===2?streak+1:0;answered=true;save();updTopics()}
+ $('#tfb').className='fb s'+r.s;$('#tfb').innerHTML=fbHTML(r,cur);$('#tstr').textContent=streak?'Serie: '+streak:''}
+function renderAcc(){$('#tacc').innerHTML=TOP.map(t=>{const o=S.tr[t.id]||{n:0,ok:0};const p=o.n?o.ok/o.n:0;return'<div class="row"><span>'+esc(t.sh[0])+'</span><b>'+(o.n?Math.round(p*100)+' % von '+o.n:'–')+'</b><div class="meter"><i style="width:'+Math.round(p*100)+'%"></i></div></div>'}).join('')}
+$('#trc').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;const id=b.dataset.tr,all=trSel.size===TOP.length;
+ if(id==='all')trSel=new Set(TOP.map(t=>t.id));else if(all)trSel=new Set([id]);else{trSel.has(id)?trSel.delete(id):trSel.add(id);if(!trSel.size)trSel=new Set(TOP.map(t=>t.id))}newTask()});
+$('#tck').addEventListener('click',doCheck);$('#tnx').addEventListener('click',()=>{newTask();$('#tin').focus()});
+$('#tsl').addEventListener('click',()=>{if(!cur)return;if(!answered){const o=S.tr[cur.tp]||(S.tr[cur.tp]={n:0,ok:0});o.n++;answered=true;streak=0;save();updTopics()}$('#tfb').className='fb';$('#tfb').innerHTML='<p class="h">Lösung</p>'+steps(cur.sol);$('#tstr').textContent=''});
+$('#tin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(answered&&$('#tfb').innerHTML)newTask();else doCheck()}});
+$('#tin').addEventListener('input',()=>{const v=$('#tin').value;if(!v.trim()||!cur){$('#tpv').textContent='';return}if(cur.kind!=='expr'){$('#tpv').textContent='';return}const p=parse(v);$('#tpv').textContent=p.err?p.err:'erkannt als '+pr(p.ast)});
+const KEYS=['²','³','(',')','−','·','/',';','<','>','≤','≥','ℚ','{ }'];
+$('#keys').innerHTML=KEYS.map(k=>'<button type="button" data-key="'+k+'">'+k+'</button>').join('');
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;const i=$('#tin'),k=b.dataset.key,s=i.selectionStart??i.value.length,en=i.selectionEnd??s;i.value=i.value.slice(0,s)+k+i.value.slice(en);const c=s+(k==='{ }'?1:k.length);i.focus();i.setSelectionRange(c,c);i.dispatchEvent(new Event('input'))});
+
+/* ---------- Probearbeit ---------- */
+let EX=null,exT=null;
+function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
+ (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+x.p+' von 20 Punkten</span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
+ $('#exs').addEventListener('click',examStart)}
+function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
+ EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"></div>').join('')+'</div>';
+ $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=m+':'+String(s).padStart(2,'0');if(!r)examGrade()},1000)}
+function examGrade(){if(!EX)return;clearInterval(exT);const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?check(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
+ const d=new Date();S.ex.push({d:d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),p,note});save();dash();EX=null;
+ $('#exam').innerHTML='<div class="panel res"><strong>'+note+'</strong><div><b style="font-size:20px">'+p+' von 20 Punkten ('+p*5+' %)</b><br><span class="hint">'+(note<=1?'Das ist eine 1. So schreibst du die Arbeit.':note<=2?'Stark. Die Fehler unten anschauen, dann reicht es für die 1.':'Schau dir jede rote Aufgabe an und trainier genau dieses Thema.')+'</span></div><button class="b1" id="exs2">Neue Probearbeit</button></div><div class="ext">'+
+ rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+x.r.s+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+x.r.s+'">'+fbHTML(x.r,x.t)+'</div></div>').join('')+'</div>';
+ $('#exs2').addEventListener('click',examStart)}
+
+/* ---------- Term-Checker und Probe-Rechner ---------- */
+function runChecker(){const a=parse($('#ca').value),b=parse($('#cb').value),m=$('#cm').value;$('#cap').textContent=a.err||'erkannt als '+pr(a.ast);$('#cbp').textContent=b.err||'erkannt als '+pr(b.ast);const o=$('#cr');
+ if(a.err||b.err){o.className='fb s0';o.innerHTML='<p class="h">Eingabe prüfen</p><p style="margin:0">'+esc(a.err||b.err)+'</p>';return}
+ const eq=equiv(a.ast,b.ast);if(eq===null){o.className='fb s0';o.innerHTML='<p class="h">Nicht prüfbar</p>';return}
+ if(!eq){o.className='fb s0';o.innerHTML='<p class="h">Nicht gleichwertig</p><p style="margin:0">Irgendwo steckt ein Fehler. Häufig: Vorzeichen, vergessenes Mittelglied, falsch zusammengefasst.</p>';return}
+ if(m==='e'){const raw=norm($('#cb').value);const ok=!raw.includes('(');o.className='fb s'+(ok?2:1);o.innerHTML='<p class="h">'+(ok?'Gleichwertig und ausmultipliziert':'Gleichwertig, aber noch mit Klammern')+'</p>';return}
+ if(m==='f'){const fs=factors(b.ast),ok=fs.some(isSum);o.className='fb s'+(ok?2:1);o.innerHTML='<p class="h">'+(ok?'Gleichwertig und als Produkt geschrieben':'Gleichwertig, aber noch kein Produkt')+'</p>';return}
+ o.className='fb s2';o.innerHTML='<p class="h">Gleichwertig</p><p style="margin:0">Beide Terme haben für jede eingesetzte Zahl denselben Wert.</p>'}
+function runProbe(){const s=norm($('#pe').value),o=$('#pr'),m=s.match(/^(.+?)(<=|>=|=|<|>|≤|≥)(.+)$/);if(!m){o.className='fb s0';o.innerHTML='<p class="h">Es fehlt ein =, < oder ></p>';return}
+ const L=parse(m[1]),Rr=parse(m[3]);if(L.err||Rr.err){o.className='fb s0';o.innerHTML='<p class="h">'+esc(L.err||Rr.err)+'</p>';return}
+ const vs=[...new Set([...vars(L.ast),...vars(Rr.ast)])],val=evNum($('#pv').value.replace(/^[a-z]\s*=\s*/i,''));if(vs.length>1){o.className='fb s0';o.innerHTML='<p class="h">Bitte nur eine Variable</p>';return}if(isNaN(val)){o.className='fb s0';o.innerHTML='<p class="h">Zahl zum Einsetzen fehlt</p>';return}
+ const e={};if(vs[0])e[vs[0]]=val;const l=ev(L.ast,e),r=ev(Rr.ast,e),op=m[2].replace('≤','<=').replace('≥','>=');if(!isFinite(l)||!isFinite(r)){o.className='fb s0';o.innerHTML='<p class="h">Nicht erlaubt: durch 0 geteilt</p><p style="margin:0">Diese Zahl ist verboten, sie kann keine Lösung sein.</p>';return}
+ const t=Math.abs(l-r)<1e-9*Math.max(1,Math.abs(l)),ok={'=':t,'<':l<r&&!t,'>':l>r&&!t,'<=':l<r||t,'>=':l>r||t}[op];
+ o.className='fb s'+(ok?2:0);o.innerHTML='<p class="h">'+(ok?'Wahre Aussage':'Falsche Aussage')+'</p><p style="margin:0">'+mx('links = '+num(l)+',  rechts = '+num(r))+'</p>'}
+['#ca','#cb','#cm'].forEach(s=>$(s).addEventListener('input',runChecker));['#pe','#pv'].forEach(s=>$(s).addEventListener('input',runProbe));
+
+/* ---------- Backup ---------- */
+$('#bcp').addEventListener('click',async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bta').value=c;try{await navigator.clipboard.writeText(c);$('#bmsg').textContent='Code kopiert.'}catch(e){$('#bmsg').textContent='Code steht im Feld, bitte selbst kopieren.'}});
+$('#bin').addEventListener('click',()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bta').value.trim()))));if(!j||typeof j!=='object'||!j.sk)throw 0;S=Object.assign({sk:{},tk:{},tr:{},date:'',ex:[]},j);save();boot2();$('#bmsg').textContent='Fortschritt übernommen.'}catch(e){$('#bmsg').textContent='Der Code passt nicht.'}});
+let rsArm=false;$('#brs').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('#brs').textContent='Wirklich alles löschen?';setTimeout(()=>{rsArm=false;$('#brs').textContent='Alles zurücksetzen'},4000);return}S={sk:{},tk:{},tr:{},date:'',ex:[]};save();boot2();rsArm=false;$('#brs').textContent='Alles zurücksetzen';$('#bmsg').textContent='Zurückgesetzt.'});
+
+/* ---------- Navigation ---------- */
+const VIEWS=['checkliste','spickzettel','training','probearbeit','checker'];
+function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}}
+function route(){const h=location.hash.slice(1);if(h.startsWith('t-')&&TB[h.slice(2)]){show('checkliste');const el=document.getElementById(h);if(el)el.scrollIntoView()}else show(VIEWS.includes(h)?h:'checkliste')}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+window.addEventListener('hashchange',route);
+$('#dt').addEventListener('change',e=>{S.date=e.target.value;save();dash()});
+
+function boot2(){$('#dt').value=S.date||'';renderTopics();renderAcc()}
+function start(d){if(d&&d.sk)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}}
+ boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
+window.__mt={G,gen,check,parse,equiv,TOP};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
