@@ -641,7 +641,7 @@ let trSel=new Set(TOP.map(t=>t.id)),cur=null,answered=false,streak=0;
 function renderTrChips(){const all=trSel.size===TOP.length;$('#trc').innerHTML='<button class="chip" data-tr="all" aria-pressed="'+all+'">Alles gemischt</button>'+TOP.map(t=>'<button class="chip" data-tr="'+t.id+'" aria-pressed="'+(!all&&trSel.has(t.id))+'">'+esc(t.sh[0])+'</button>').join('')}
 function newTask(){renderTrChips();const ids=[...trSel];cur=gen(PK(ids));answered=false;const t=TB[cur.tp];$('#ttag').textContent=t.ch+' '+t.name;$('#tpr').textContent=t.pr;$('#tq').innerHTML=mx(cur.q);
  const i=$('#tin');i.value='';i.placeholder=PH[cur.kind];$('#tpv').textContent='';$('#tfb').className='fb';$('#tfb').innerHTML='';$('#tstr').textContent=streak?'Serie: '+streak:'';renderAcc()}
-function fbHTML(r,t){return'<p class="h">'+(r.s===2?'Richtig':r.s===1?'Fast':'Noch nicht')+'</p><p style="margin:0 0 8px">'+frac(esc(r.m))+'</p>'+steps(t.sol)}
+function fbHTML(r,t){return'<p class="h">'+(r.s===2?'Richtig':r.slip?'Fast richtig, '+fP(r.s)+' Punkte':r.s===1?'Fast':r.s>0?fP(r.s)+' Punkte':'Noch nicht')+'</p><p style="margin:0 0 8px">'+frac(esc(r.m))+'</p>'+steps(t.sol)}
 function doCheck(){if(!cur)return;const v=$('#tin').value.trim();if(!v){$('#tpv').textContent='Erst eine Antwort eintippen.';return}const r=check(v,cur);
  if(!answered){const o=S.tr[cur.tp]||(S.tr[cur.tp]={n:0,ok:0});o.n++;o.ok+=r.s/2;streak=r.s===2?streak+1:0;answered=true;save();updTopics()}
  $('#tfb').className='fb s'+r.s;$('#tfb').innerHTML=fbHTML(r,cur);$('#tstr').textContent=streak?'Serie: '+streak:''}
@@ -658,8 +658,8 @@ $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-key]');i
 
 /* ---------- Probearbeit ---------- */
 let EX=null,exT=null;
-function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><p class="hint" style="margin:0">Lieber auf Papier rechnen wie in der echten Arbeit? Dann am Ende dein Blatt fotografieren, auch mit mehreren Fotos. Die Ergebnisse werden abgelesen und eingetragen.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
- (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+x.p+' von 20 Punkten</span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
+function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Korrigiert wird wie in der Schule: Flüchtigkeitsfehler wie eine offene Klammer oder ein vergessenes Minus kosten nur 0,5 Punkte. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><p class="hint" style="margin:0">Lieber auf Papier rechnen wie in der echten Arbeit? Dann am Ende dein Blatt fotografieren, auch mit mehreren Fotos. Die Ergebnisse werden abgelesen und eingetragen.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
+ (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+fP(x.p)+' von 20 Punkten</span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
  $('#exs').addEventListener('click',examStart)}
 function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b2" id="exup">Blatt hochladen</button><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
  EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"><p class="uh" id="eu'+i+'" hidden></p></div>').join('')+'</div>'+
@@ -668,10 +668,10 @@ function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exa
  '<div class="bt"><button class="b1" id="ego" disabled>Hochladen und korrigieren</button><button class="b2" id="estop" hidden>Stopp</button></div><p class="hint" id="est" aria-live="polite"></p></div>';
  EF=[];EW=[];exPhotoInit();
  $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=r?m+':'+String(s).padStart(2,'0'):'Zeit um';if(!r){clearInterval(exT);$('#est')&&($('#est').textContent='Die Zeit ist um. Jetzt Fotos hochladen oder abgeben.')}},1000)}
-function examGrade(){if(!EX)return;if(ECTL)ECTL.abort();clearInterval(exT);const W=EW;EW=[];const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?check(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
+function examGrade(){if(!EX)return;if(ECTL)ECTL.abort();clearInterval(exT);const W=EW;EW=[];const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?checkSchool(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
  const d=new Date();S.ex.push({d:d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),p,note});save();dash();EX=null;
- $('#exam').innerHTML='<div class="panel res"><strong>'+note+'</strong><div><b style="font-size:20px">'+p+' von 20 Punkten ('+p*5+' %)</b><br><span class="hint">'+(note<=1?'Das ist eine 1. So schreibst du die Arbeit.':note<=2?'Stark. Die Fehler unten anschauen, dann reicht es für die 1.':'Schau dir jede rote Aufgabe an und trainier genau dieses Thema.')+'</span></div><button class="b1" id="exs2">Neue Probearbeit</button></div><div class="ext">'+
- rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+x.r.s+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+x.r.s+'">'+fbHTML(x.r,x.t)+'</div>'+(W[i]?'<p class="xc"><b>Zu deinem Rechenweg:</b> '+fxa(W[i])+'</p>':'')+'</div>').join('')+'</div>';
+ $('#exam').innerHTML='<div class="panel res"><strong>'+note+'</strong><div><b style="font-size:20px">'+fP(p)+' von 20 Punkten ('+fP(p*5)+' %)</b><br><span class="hint">'+(note<=1?'Das ist eine 1. So schreibst du die Arbeit.':note<=2?'Stark. Die Fehler unten anschauen, dann reicht es für die 1.':'Schau dir jede rote Aufgabe an und trainier genau dieses Thema.')+'</span></div><button class="b1" id="exs2">Neue Probearbeit</button></div><div class="ext">'+
+ rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+fP(x.r.s)+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+(x.r.s>=2?2:x.r.s>0?1:0)+'">'+fbHTML(x.r,x.t)+'</div>'+(W[i]?'<p class="xc"><b>Zu deinem Rechenweg:</b> '+fxa(W[i])+'</p>':'')+'</div>').join('')+'</div>';
  $('#exs2').addEventListener('click',examStart)}
 
 /* ---------- Term-Checker und Probe-Rechner ---------- */
@@ -857,6 +857,27 @@ document.addEventListener('click',async e=>{const rm=e.target.closest('[data-erm
 document.addEventListener('click',e=>{if(e.target.id==='exup')$('#exp').scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('input',e=>{const m=e.target.id&&e.target.id.match(/^ea(\d+)$/);if(m){e.target.classList.remove('uns');const uh=$('#eu'+m[1]);if(uh)uh.hidden=true}});
 
+/* ---------- Schul-Korrektur: Flüchtigkeitsfehler −0,5 ---------- */
+const fP=p=>String(p).replace('.',',');
+function sgnVariants(ast){const J=JSON.stringify(ast),out=[],P=[];
+ (function w(n,path,ap){P.push([path,n.t,ap]);const c=n.t==='+'||n.t==='-';if(n.a)w(n.a,[...path,'a'],c);if(n.b)w(n.b,[...path,'b'],c)})(ast,[],true);
+ for(const[path,t,ap]of P){const mk=fn=>{const c=JSON.parse(J);if(!path.length)return fn(c);let q=c;for(let i=0;i<path.length-1;i++)q=q[path[i]];const k=path[path.length-1];q[k]=fn(q[k]);return c};
+  if(t==='+'||t==='-')out.push(mk(x=>({...x,t:x.t==='+'?'-':'+'})));if(t==='neg')out.push(mk(x=>x.a));else if(ap&&t!=='+'&&t!=='-')out.push(mk(x=>({t:'neg',a:x})))}
+ return out.slice(0,80)}
+function fixParens(inp){let o=0,c=0;for(const ch of inp){if(ch==='(')o++;if(ch===')')c++}if(o===c)return[];
+ if(o===c+1){const k=inp.lastIndexOf('('),out=[];for(let i=inp.length;i>k+1;i--)out.push(inp.slice(0,i)+')'+inp.slice(i));return out}
+ if(o>c)return[inp+')'.repeat(o-c)];let x=inp;for(let i=0;i<c-o;i++)x=x.replace(/\)(?=[^)]*$)/,'');return[x]}
+function slipOne(inp,t){
+ if(t.kind==='expr'){const u=parse(inp);if(u.err)return null;for(const v of sgnVariants(u.ast)){const r=chkExpr(pr(v),t);if(r.s===2)return{s:1.5,m:'Ein Vorzeichen stimmt nicht, sonst alles richtig. Flüchtigkeitsfehler: −0,5.'}}return null}
+ if(t.kind==='set'){let x=norm(inp).replace(/\s+(oder|und)\s+/g,';').replace(/,\s+/g,';').replace(/\s/g,'').replace(/^l=/,'').replace(/[{}]/g,'');const parts=x.split(';').map(p=>p.replace(/^[a-z]\d*=/,'')).filter(Boolean);let fixed=false;
+  const vals=parts.map(p=>{let v=evNum(p);if(isFinite(v))return v;for(let k=p.length-1;k>0;k--){v=evNum(p.slice(0,k));if(isFinite(v)){fixed=true;return v}}fixed=true;return null}).filter(v=>v!==null);
+  const S_=a=>'{'+a.map(v=>String(v)).join(';')+'}';if(fixed&&vals.length&&chkSet(S_(vals),t).s===2)return{s:1.5,m:'Die Lösungen stimmen, aber in der Lösungsmenge steht ein Schreibfehler. −0,5.'};
+  for(let i=0;i<vals.length;i++){const w=vals.slice();w[i]=-w[i];if(chkSet(S_(w),t).s===2)return{s:1.5,m:'Bei einer Lösung fehlt oder stört ein Minus, sonst richtig. Flüchtigkeitsfehler: −0,5.'}}return null}
+ if(t.kind==='ineq'){const u=parseIneq(inp);if(!u||u.all||u.none)return null;const r=chkIneq('x'+u.r+String(-u.v),t);if(r.s===2)return{s:1.5,m:'Richtung stimmt, aber bei der Grenze fehlt oder stört ein Minus. Flüchtigkeitsfehler: −0,5.'};return null}return null}
+function checkSchool(inp,t){const r=check(inp,t);if(r.s>=2)return r;let best=null;const tryR=(x,pen,why)=>{if(!x)return;const q=x.s?{s:x.s-pen,m:why+x.m}:null;if(q&&q.s>(best?best.s:r.s))best=q};
+ for(const fp of fixParens(inp)){const r2=check(fp,t);tryR(r2.s?{s:r2.s,m:r2.m}:null,.5,'Klammer nicht geschlossen (−0,5). ');if(!best||best.s<1.5)tryR(slipOne(fp,t),.5,'Klammer nicht geschlossen (−0,5). ');if(best&&best.s>=1.5)break}
+ tryR(slipOne(inp,t),0,'');return best&&best.s>r.s?{...best,s:Math.max(0,best.s),slip:1}:r}
+
 /* ---------- Navigation ---------- */
 const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker','foto'];
 function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}if(v==='plan')renderPlan();if(v==='foto')renderFHist()}
@@ -870,7 +891,7 @@ $('#dt').addEventListener('change',e=>{S.date=e.target.value;planDay=null;save()
 function boot2(){$('#dt').value=S.date||'';planDay=null;renderTopics();renderAcc();if(!$('#v-plan').hidden)renderPlan()}
 function start(d){if(d&&d.sk)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}}
  S.pl=S.pl||{};S.fk=Array.isArray(S.fk)?S.fk:[];boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
-window.__mt={G,gen,check,parse,equiv,TOP};
+window.__mt={G,gen,check,parse,equiv,TOP,checkSchool:(a,b)=>checkSchool(a,b)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
