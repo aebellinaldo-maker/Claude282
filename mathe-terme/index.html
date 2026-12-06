@@ -658,8 +658,8 @@ $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-key]');i
 
 /* ---------- Probearbeit ---------- */
 let EX=null,exT=null;
-function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Korrigiert wird wie in der Schule: Flüchtigkeitsfehler wie eine offene Klammer oder ein vergessenes Minus kosten nur 0,5 Punkte. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><p class="hint" style="margin:0">Lieber auf Papier rechnen wie in der echten Arbeit? Dann am Ende dein Blatt fotografieren, auch mit mehreren Fotos. Die Ergebnisse werden abgelesen und eingetragen.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
- (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+fP(x.p)+' von 20 Punkten</span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
+function examIntro(){const N=S.ex.length,h=S.ex.slice(-5).map((x,j)=>({...x,i:N-Math.min(5,N)+j})).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Korrigiert wird wie in der Schule: Flüchtigkeitsfehler wie eine offene Klammer oder ein vergessenes Minus kosten nur 0,5 Punkte. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><p class="hint" style="margin:0">Lieber auf Papier rechnen wie in der echten Arbeit? Dann am Ende dein Blatt fotografieren, auch mit mehreren Fotos. Die Ergebnisse werden abgelesen und eingetragen.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
+ (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+fP(x.p)+' von 20 Punkten <button class="b2" data-exdel="'+x.i+'" aria-label="Versuch löschen" style="min-height:32px;padding:0 10px;margin-left:6px">Löschen</button></span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
  $('#exs').addEventListener('click',examStart)}
 function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b2" id="exup">Blatt hochladen</button><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
  EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"><p class="uh" id="eu'+i+'" hidden></p></div>').join('')+'</div>'+
@@ -669,7 +669,7 @@ function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exa
  EF=[];EW=[];exPhotoInit();
  $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=r?m+':'+String(s).padStart(2,'0'):'Zeit um';if(!r){clearInterval(exT);$('#est')&&($('#est').textContent='Die Zeit ist um. Jetzt Fotos hochladen oder abgeben.')}},1000)}
 function examGrade(){if(!EX)return;if(ECTL)ECTL.abort();clearInterval(exT);const W=EW;EW=[];const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?checkSchool(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
- const d=new Date();S.ex.push({d:d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),p,note});save();dash();EX=null;
+ const d=new Date();if(rs_.filter(x=>x.v.trim()).length>1)S.ex.push({d:d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),p,note,a:rs_.map(x=>x.v),t:rs_.map(x=>x.t)});S.ex=S.ex.slice(-30);save();dash();EX=null;
  $('#exam').innerHTML='<div class="panel res"><strong>'+note+'</strong><div><b style="font-size:20px">'+fP(p)+' von 20 Punkten ('+fP(p*5)+' %)</b><br><span class="hint">'+(note<=1?'Das ist eine 1. So schreibst du die Arbeit.':note<=2?'Stark. Die Fehler unten anschauen, dann reicht es für die 1.':'Schau dir jede rote Aufgabe an und trainier genau dieses Thema.')+'</span></div><button class="b1" id="exs2">Neue Probearbeit</button></div><div class="ext">'+
  rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+fP(x.r.s)+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+(x.r.s>=2?2:x.r.s>0?1:0)+'">'+fbHTML(x.r,x.t)+'</div>'+(W[i]?'<p class="xc"><b>Zu deinem Rechenweg:</b> '+fxa(W[i])+'</p>':'')+'</div>').join('')+'</div>';
  $('#exs2').addEventListener('click',examStart)}
@@ -878,6 +878,10 @@ function checkSchool(inp,t){const r=check(inp,t);if(r.s>=2)return r;let best=nul
  for(const fp of fixParens(inp)){const r2=check(fp,t);tryR(r2.s?{s:r2.s,m:r2.m}:null,.5,'Klammer nicht geschlossen (−0,5). ');if(!best||best.s<1.5)tryR(slipOne(fp,t),.5,'Klammer nicht geschlossen (−0,5). ');if(best&&best.s>=1.5)break}
  tryR(slipOne(inp,t),0,'');return best&&best.s>r.s?{...best,s:Math.max(0,best.s),slip:1}:r}
 
+function exClean(){if(!Array.isArray(S.ex))S.ex=[];S.ex=S.ex.filter(x=>x&&(Array.isArray(x.a)?x.a.filter(v=>String(v||'').trim()).length>1:x.p>2));
+ S.ex.forEach(x=>{if(!Array.isArray(x.a)||!Array.isArray(x.t))return;try{const p=x.t.reduce((s_,t,i)=>s_+(String(x.a[i]||'').trim()?checkSchool(x.a[i],t).s:0),0);x.p=p;x.note=noteOf(p*5)}catch(e){}});save()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exdel]');if(!b)return;S.ex.splice(+b.dataset.exdel,1);save();dash();examIntro()});
+
 /* ---------- Navigation ---------- */
 const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker','foto'];
 function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='probearbeit'&&!EX)examIntro();if(v==='training'&&!cur)newTask();if(v==='checker'){runChecker();runProbe()}if(v==='plan')renderPlan();if(v==='foto')renderFHist()}
@@ -890,7 +894,7 @@ $('#dt').addEventListener('change',e=>{S.date=e.target.value;planDay=null;save()
 
 function boot2(){$('#dt').value=S.date||'';planDay=null;renderTopics();renderAcc();if(!$('#v-plan').hidden)renderPlan()}
 function start(d){if(d&&d.sk)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}}
- S.pl=S.pl||{};S.fk=Array.isArray(S.fk)?S.fk:[];boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
+ S.pl=S.pl||{};exClean();S.fk=Array.isArray(S.fk)?S.fk:[];boot2();route();window.claude?.hot?.snapshot?.(()=>S)}
 window.__mt={G,gen,check,parse,equiv,TOP,checkSchool:(a,b)=>checkSchool(a,b)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
