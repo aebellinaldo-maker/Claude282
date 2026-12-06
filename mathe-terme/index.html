@@ -188,6 +188,9 @@ textarea{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size
 .hl{display:grid;gap:6px}
 .hl button{text-align:left;display:grid;gap:2px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .hl small{color:var(--mut);font-weight:400}
+.inp.uns{border-color:var(--hi);box-shadow:inset 6px 0 0 var(--hi)}
+.uh{font-size:13px;color:var(--mut);margin:6px 0 0}
+#exp{margin-top:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .day{flex:1 1 150px;display:grid;gap:2px;text-align:left;min-height:58px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
@@ -655,16 +658,20 @@ $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-key]');i
 
 /* ---------- Probearbeit ---------- */
 let EX=null,exT=null;
-function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
+function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div class="panel tool"><h3>Probearbeit</h3><p style="margin:0">10 Aufgaben, eine aus jedem Thema, je 2 Punkte. 30 Minuten. Kein Spickzettel, kein Term-Checker. Danach siehst du deine Note und jede Lösung.</p><p class="hint" style="margin:0">Lieber auf Papier rechnen wie in der echten Arbeit? Dann am Ende dein Blatt fotografieren, auch mit mehreren Fotos. Die Ergebnisse werden abgelesen und eingetragen.</p><div class="bt"><button class="b1" id="exs">Probearbeit starten</button></div>'+
  (h.length?'<h3 style="margin-top:8px">Letzte Versuche</h3><div class="rows">'+h.map(x=>'<div class="row"><span>'+esc(x.d)+', '+x.p+' von 20 Punkten</span><b>Note '+x.note+'</b><div class="meter"><i style="width:'+x.p*5+'%"></i></div></div>').join('')+'</div>':'')+'</div>';
  $('#exs').addEventListener('click',examStart)}
-function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
- EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"></div>').join('')+'</div>';
- $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=m+':'+String(s).padStart(2,'0');if(!r)examGrade()},1000)}
-function examGrade(){if(!EX)return;clearInterval(exT);const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?check(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
+function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b2" id="exup">Blatt hochladen</button><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
+ EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"><p class="uh" id="eu'+i+'" hidden></p></div>').join('')+'</div>'+
+ '<div class="panel tool" id="exp"><h3>Auf Papier gerechnet? Blatt hochladen</h3><p class="hint">Fotografier deine ganze Probearbeit, gern mit mehreren Fotos. Claude liest deine Endergebnisse ab und trägt sie oben ein, bewertet wird danach wie immer vom Checker. Gelb markierte Felder waren schwer zu lesen: kurz prüfen, dann abgeben.</p>'+
+ '<label class="drop" id="edrop"><input class="sr" type="file" id="effile" accept="image/jpeg,image/png,image/webp,image/gif" multiple><b>Fotos vom Blatt aufnehmen oder auswählen</b><small>Alle Seiten, gutes Licht, Aufgabennummern sichtbar.</small></label><div class="thumbs" id="eth"></div>'+
+ '<div class="bt"><button class="b1" id="ego" disabled>Ergebnisse ablesen lassen</button><button class="b2" id="estop" hidden>Stopp</button></div><p class="hint" id="est" aria-live="polite"></p></div>';
+ EF=[];EW=[];exPhotoInit();
+ $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=r?m+':'+String(s).padStart(2,'0'):'Zeit um';if(!r){clearInterval(exT);$('#est')&&($('#est').textContent='Die Zeit ist um. Jetzt Fotos hochladen oder abgeben.')}},1000)}
+function examGrade(){if(!EX)return;if(ECTL)ECTL.abort();clearInterval(exT);const W=EW;EW=[];const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?check(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
  const d=new Date();S.ex.push({d:d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),p,note});save();dash();EX=null;
  $('#exam').innerHTML='<div class="panel res"><strong>'+note+'</strong><div><b style="font-size:20px">'+p+' von 20 Punkten ('+p*5+' %)</b><br><span class="hint">'+(note<=1?'Das ist eine 1. So schreibst du die Arbeit.':note<=2?'Stark. Die Fehler unten anschauen, dann reicht es für die 1.':'Schau dir jede rote Aufgabe an und trainier genau dieses Thema.')+'</span></div><button class="b1" id="exs2">Neue Probearbeit</button></div><div class="ext">'+
- rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+x.r.s+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+x.r.s+'">'+fbHTML(x.r,x.t)+'</div></div>').join('')+'</div>';
+ rs_.map((x,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[x.t.tp].name)+'</span><span class="pts">'+x.r.s+' / 2</span></div><div class="m" style="font-size:22px;margin-bottom:8px">'+mx(x.t.q)+'</div><p style="margin:0 0 8px">Deine Antwort: '+(x.v?mx(x.v):'–')+'</p><div class="fb s'+x.r.s+'">'+fbHTML(x.r,x.t)+'</div>'+(W[i]?'<p class="xc"><b>Zu deinem Rechenweg:</b> '+fxa(W[i])+'</p>':'')+'</div>').join('')+'</div>';
  $('#exs2').addEventListener('click',examStart)}
 
 /* ---------- Term-Checker und Probe-Rechner ---------- */
@@ -816,6 +823,37 @@ $('#v-foto').addEventListener('click',e=>{const h=e.target.closest('[data-fh]');
 (async()=>{let s=null;try{s=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){}let L=null;if(s){try{L=await s.limits()}catch(e){}}
  if(!s||!L||!L.images){fMsg('Foto-Korrektur funktioniert nur, wenn die Seite in Claude geöffnet ist. Alles andere geht trotzdem.');$('#fdrop').style.opacity=.5;fState();return}
  SMP=s;FMAX=L.images.maxCount||4;if(L.images.mediaTypes&&L.images.mediaTypes.length){FTYPES=L.images.mediaTypes;$('#ffile').accept=FTYPES.join(',')}fMsg('Bis zu '+FMAX+' Fotos auf einmal. Beim ersten Mal fragt Claude, ob die Seite das darf.');fState()})();
+
+/* ---------- Probearbeit vom Blatt ---------- */
+let EF=[],EW=[],ECTL=null,eT=null;
+function eMsg(t){const e=$('#est');if(e)e.textContent=t}
+function eState(){const g=$('#ego');if(!g)return;g.disabled=!SMP||!EF.length||!!ECTL;$('#estop').hidden=!ECTL;$('#effile').disabled=!SMP||!!ECTL}
+function eThumbs(){const c=$('#eth');if(!c)return;c.innerHTML='';EF.forEach((f,i)=>{const d=document.createElement('div');d.className='th';const im=document.createElement('img');im.alt='Foto '+(i+1);if(f.url)im.src=f.url;const b=document.createElement('button');b.type='button';b.dataset.erm=i;b.setAttribute('aria-label','Foto '+(i+1)+' entfernen');b.textContent='×';d.append(im,b);c.append(d)});eState()}
+function eAdd(list){if(!SMP)return;let skip=0;for(const f of list){if(EF.length>=FMAX||!FTYPES.includes(f.type)){skip++;continue}const it={f,url:''};EF.push(it);const r=new FileReader();r.onload=()=>{it.url=r.result;eThumbs()};r.readAsDataURL(f)}
+ eThumbs();eMsg(skip?(EF.length>=FMAX?'Höchstens '+FMAX+' Fotos auf einmal.':'Nur JPG, PNG, WebP oder GIF.'):EF.length+(EF.length>1?' Fotos':' Foto')+' bereit.')}
+function ePrompt(){return['Auf den Fotos steht die handschriftliche Probearbeit eines Schülers der Klasse 8 (Terme und Gleichungen). Sie hat diese 10 Aufgaben:',
+ ...EX.t.map((t,i)=>'Aufgabe '+(i+1)+' ('+TB[t.tp].name+', Auftrag: '+TB[t.tp].pr+'): '+t.q+'   Antwortformat: '+(t.kind==='set'?'Lösungsmenge wie L={2;-3} oder L={}':t.kind==='ineq'?'Lösung wie x<4, x>=-2, L=Q oder L={}':'ein Term')),
+ 'Deine Aufgabe:','1. Finde zu jeder Aufgabe das ENDERGEBNIS, das der Schüler hingeschrieben hat (meist die letzte Zeile, oft unterstrichen). Ordne über die Aufgabennummern zu; fehlen die, über den Inhalt.','2. Schreib es EXAKT so ab, wie es dasteht, auch wenn es falsch ist. Korrigiere nichts, ergänze nichts, rechne nicht selbst weiter. Steht kein Ergebnis da: "".','3. sicher: false, wenn du das Ergebnis nicht sicher lesen kannst.','4. weg: Ist im Rechenweg ein Fehler zu sehen, benenne die erste falsche Zeile in einem Satz (Formeln in Backticks). Sonst "".',
+ 'Schreibweise für antwort: ASCII, ^ für Potenzen, * oder nichts für mal, / für Brüche mit Klammern wie (x+1)/(x-2), Punkt statt Komma.',
+ 'Antworte NUR mit JSON: {"antworten":[{"nr":1,"antwort":"3x(2x-5y)","sicher":true,"weg":""}],"hinweis":"ein Satz, z. B. welche Aufgaben fehlen"}. Genau ein Eintrag pro Aufgabe 1 bis 10.'].join('\n')}
+function exPhotoInit(){const p=$('#exp');if(!p)return;if(!SMP){p.querySelector('.drop').style.opacity=.5;eMsg('Fotos auswerten geht nur, wenn die Seite in Claude geöffnet ist. Eintippen geht immer.')}else eMsg('Bis zu '+FMAX+' Fotos auf einmal.');eState()}
+document.addEventListener('change',e=>{if(e.target.id==='effile'){eAdd(e.target.files);e.target.value=''}});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('#edrop'))e.preventDefault()});
+document.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('#edrop')){e.preventDefault();if(!ECTL&&e.dataTransfer)eAdd(e.dataTransfer.files)}});
+document.addEventListener('click',async e=>{const rm=e.target.closest('[data-erm]');if(rm){if(!ECTL){EF.splice(+rm.dataset.erm,1);eThumbs()}return}
+ if(e.target.id==='estop'){ECTL&&ECTL.abort();return}
+ if(e.target.id!=='ego'||!EX||!SMP||!EF.length||ECTL)return;const ex=EX,ctl=ECTL=new AbortController(),t0=Date.now();let wr=false;eState();
+ const tk=()=>eMsg((wr?'Trage die Ergebnisse ein':'Claude liest dein Blatt')+' … '+Math.round((Date.now()-t0)/1e3)+' s');tk();clearInterval(eT);eT=setInterval(tk,1000);
+ try{const j=await SMP.json(ePrompt(),{images:EF.map(x=>x.f),signal:ctl.signal,onText:()=>{wr=true}});if(EX!==ex)return;
+  const A=j&&Array.isArray(j.antworten)?j.antworten:null;if(!A){eMsg(FERR.invalid_json);return}let n=0,u=0;EW=[];
+  A.forEach(a=>{const i=parseInt(a&&a.nr,10)-1;if(!(i>=0&&i<ex.t.length))return;const v=a.antwort==null?'':String(a.antwort).slice(0,200).trim(),inp=$('#ea'+i),uh=$('#eu'+i);if(!inp)return;
+   if(v){inp.value=pt(v);n++}const uns=v&&a.sicher===false;inp.classList.toggle('uns',!!uns);if(uns)u++;if(uh){uh.hidden=!uns;uh.textContent=uns?'Schwer zu lesen. Stimmt das so? Sonst einfach korrigieren.':''}
+   if(a.weg)EW[i]=String(a.weg).slice(0,400)});
+  eMsg(n+' von '+ex.t.length+' Ergebnissen eingetragen'+(u?', '+u+' gelb markiert zum Prüfen':'')+'. '+(j.hinweis?String(j.hinweis).slice(0,200)+' ':'')+'Dann oben „Abgeben“.');$('#ea0')&&$('#ea0').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(er){const c=er&&er.code;if(c==='cancelled')eMsg('Abgebrochen.');else if(FOFF.includes(c)){SMP=null;eMsg('Fotos auswerten ist hier nicht freigegeben. Eintippen geht immer.')}else eMsg(FERR[c]||'Die Verbindung ist abgebrochen. Versuch es nochmal.')}
+ finally{clearInterval(eT);if(ECTL===ctl)ECTL=null;eState()}});
+document.addEventListener('click',e=>{if(e.target.id==='exup')$('#exp').scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('input',e=>{const m=e.target.id&&e.target.id.match(/^ea(\d+)$/);if(m){e.target.classList.remove('uns');const uh=$('#eu'+m[1]);if(uh)uh.hidden=true}});
 
 /* ---------- Navigation ---------- */
 const VIEWS=['plan','checkliste','spickzettel','training','probearbeit','checker','foto'];
