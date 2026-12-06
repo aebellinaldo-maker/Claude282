@@ -663,9 +663,9 @@ function examIntro(){const h=S.ex.slice(-5).reverse();$('#exam').innerHTML='<div
  $('#exs').addEventListener('click',examStart)}
 function examStart(){EX={t:TOP.map(t=>gen(t.id)),end:Date.now()+30*60e3};$('#exam').innerHTML='<div class="panel timer"><div><b>Probearbeit läuft</b><br><span class="hint">Antworten wie im Training eintippen.</span></div><strong id="exc">30:00</strong><button class="b2" id="exup">Blatt hochladen</button><button class="b1" id="exg">Abgeben</button></div><div class="ext">'+
  EX.t.map((t,i)=>'<div class="panel eq"><div class="eqh"><b>Aufgabe '+(i+1)+'</b><span>'+esc(TB[t.tp].name)+', 2 Punkte</span></div><p style="margin:0 0 8px">'+esc(TB[t.tp].pr)+'</p><div class="tq m" style="font-size:clamp(20px,3vw,28px)">'+mx(t.q)+'</div><label class="sr" for="ea'+i+'">Antwort '+(i+1)+'</label><input class="inp" id="ea'+i+'" placeholder="'+PH[t.kind]+'" autocomplete="off" spellcheck="false" style="margin-top:10px"><p class="uh" id="eu'+i+'" hidden></p></div>').join('')+'</div>'+
- '<div class="panel tool" id="exp"><h3>Auf Papier gerechnet? Blatt hochladen</h3><p class="hint">Fotografier deine ganze Probearbeit, gern mit mehreren Fotos. Claude liest deine Endergebnisse ab und trägt sie oben ein, bewertet wird danach wie immer vom Checker. Gelb markierte Felder waren schwer zu lesen: kurz prüfen, dann abgeben.</p>'+
+ '<div class="panel tool" id="exp"><h3>Auf Papier gerechnet? Blatt hochladen</h3><p class="hint">Fotografier deine ganze Probearbeit, gern mit mehreren Fotos. Claude liest deine Endergebnisse ab, danach wird sofort korrigiert. War etwas schwer zu lesen, wird es gelb markiert und du prüfst es kurz vorher.</p>'+
  '<label class="drop" id="edrop"><input class="sr" type="file" id="effile" accept="image/jpeg,image/png,image/webp,image/gif" multiple><b>Fotos vom Blatt aufnehmen oder auswählen</b><small>Alle Seiten, gutes Licht, Aufgabennummern sichtbar.</small></label><div class="thumbs" id="eth"></div>'+
- '<div class="bt"><button class="b1" id="ego" disabled>Ergebnisse ablesen lassen</button><button class="b2" id="estop" hidden>Stopp</button></div><p class="hint" id="est" aria-live="polite"></p></div>';
+ '<div class="bt"><button class="b1" id="ego" disabled>Hochladen und korrigieren</button><button class="b2" id="estop" hidden>Stopp</button></div><p class="hint" id="est" aria-live="polite"></p></div>';
  EF=[];EW=[];exPhotoInit();
  $('#exg').addEventListener('click',examGrade);clearInterval(exT);exT=setInterval(()=>{const r=Math.max(0,EX.end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r%6e4/1e3);const c=$('#exc');if(c)c.textContent=r?m+':'+String(s).padStart(2,'0'):'Zeit um';if(!r){clearInterval(exT);$('#est')&&($('#est').textContent='Die Zeit ist um. Jetzt Fotos hochladen oder abgeben.')}},1000)}
 function examGrade(){if(!EX)return;if(ECTL)ECTL.abort();clearInterval(exT);const W=EW;EW=[];const rs_=EX.t.map((t,i)=>{const v=($('#ea'+i)||{}).value||'';return{t,v,r:v.trim()?check(v,t):{s:0,m:'Keine Antwort.'}}});const p=rs_.reduce((a,x)=>a+x.r.s,0),note=noteOf(p*5);
@@ -827,7 +827,7 @@ $('#v-foto').addEventListener('click',e=>{const h=e.target.closest('[data-fh]');
 /* ---------- Probearbeit vom Blatt ---------- */
 let EF=[],EW=[],ECTL=null,eT=null;
 function eMsg(t){const e=$('#est');if(e)e.textContent=t}
-function eState(){const g=$('#ego');if(!g)return;g.disabled=!SMP||!EF.length||!!ECTL;$('#estop').hidden=!ECTL;$('#effile').disabled=!SMP||!!ECTL}
+function eState(){const g=$('#ego');if(!g)return;g.disabled=!g.dataset.grade&&(!SMP||!EF.length||!!ECTL);$('#estop').hidden=!ECTL;$('#effile').disabled=!SMP||!!ECTL}
 function eThumbs(){const c=$('#eth');if(!c)return;c.innerHTML='';EF.forEach((f,i)=>{const d=document.createElement('div');d.className='th';const im=document.createElement('img');im.alt='Foto '+(i+1);if(f.url)im.src=f.url;const b=document.createElement('button');b.type='button';b.dataset.erm=i;b.setAttribute('aria-label','Foto '+(i+1)+' entfernen');b.textContent='×';d.append(im,b);c.append(d)});eState()}
 function eAdd(list){if(!SMP)return;let skip=0;for(const f of list){if(EF.length>=FMAX||!FTYPES.includes(f.type)){skip++;continue}const it={f,url:''};EF.push(it);const r=new FileReader();r.onload=()=>{it.url=r.result;eThumbs()};r.readAsDataURL(f)}
  eThumbs();eMsg(skip?(EF.length>=FMAX?'Höchstens '+FMAX+' Fotos auf einmal.':'Nur JPG, PNG, WebP oder GIF.'):EF.length+(EF.length>1?' Fotos':' Foto')+' bereit.')}
@@ -842,6 +842,7 @@ document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('
 document.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('#edrop')){e.preventDefault();if(!ECTL&&e.dataTransfer)eAdd(e.dataTransfer.files)}});
 document.addEventListener('click',async e=>{const rm=e.target.closest('[data-erm]');if(rm){if(!ECTL){EF.splice(+rm.dataset.erm,1);eThumbs()}return}
  if(e.target.id==='estop'){ECTL&&ECTL.abort();return}
+ if(e.target.id==='ego'&&e.target.dataset.grade){examGrade();return}
  if(e.target.id!=='ego'||!EX||!SMP||!EF.length||ECTL)return;const ex=EX,ctl=ECTL=new AbortController(),t0=Date.now();let wr=false;eState();
  const tk=()=>eMsg((wr?'Trage die Ergebnisse ein':'Claude liest dein Blatt')+' … '+Math.round((Date.now()-t0)/1e3)+' s');tk();clearInterval(eT);eT=setInterval(tk,1000);
  try{const j=await SMP.json(ePrompt(),{images:EF.map(x=>x.f),signal:ctl.signal,onText:()=>{wr=true}});if(EX!==ex)return;
@@ -849,7 +850,8 @@ document.addEventListener('click',async e=>{const rm=e.target.closest('[data-erm
   A.forEach(a=>{const i=parseInt(a&&a.nr,10)-1;if(!(i>=0&&i<ex.t.length))return;const v=a.antwort==null?'':String(a.antwort).slice(0,200).trim(),inp=$('#ea'+i),uh=$('#eu'+i);if(!inp)return;
    if(v){inp.value=pt(v);n++}const uns=v&&a.sicher===false;inp.classList.toggle('uns',!!uns);if(uns)u++;if(uh){uh.hidden=!uns;uh.textContent=uns?'Schwer zu lesen. Stimmt das so? Sonst einfach korrigieren.':''}
    if(a.weg)EW[i]=String(a.weg).slice(0,400)});
-  eMsg(n+' von '+ex.t.length+' Ergebnissen eingetragen'+(u?', '+u+' gelb markiert zum Prüfen':'')+'. '+(j.hinweis?String(j.hinweis).slice(0,200)+' ':'')+'Dann oben „Abgeben“.');$('#ea0')&&$('#ea0').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(!u&&n){ECTL=null;examGrade();window.scrollTo({top:$('#exam').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});return}
+  eMsg(n+' von '+ex.t.length+' Ergebnissen eingetragen'+(u?', '+u+' gelb markiert: kurz prüfen, dann „Jetzt korrigieren“':'')+'. '+(j.hinweis?String(j.hinweis).slice(0,200):''));const g=$('#ego');if(g){g.textContent='Jetzt korrigieren';g.dataset.grade=1}const f=$('.inp.uns')||$('#ea0');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}
  catch(er){const c=er&&er.code;if(c==='cancelled')eMsg('Abgebrochen.');else if(FOFF.includes(c)){SMP=null;eMsg('Fotos auswerten ist hier nicht freigegeben. Eintippen geht immer.')}else eMsg(FERR[c]||'Die Verbindung ist abgebrochen. Versuch es nochmal.')}
  finally{clearInterval(eT);if(ECTL===ctl)ECTL=null;eState()}});
 document.addEventListener('click',e=>{if(e.target.id==='exup')$('#exp').scrollIntoView({behavior:'smooth',block:'start'})});
