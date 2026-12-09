@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szenenanalyse Herz eines Boxers</title>
+<meta name="claude:search" content="Lernseite zur Szenenanalyse des Jugendtheaterstücks „Das Herz eines Boxers“ von Lutz Hübner, mit Leo und Jojo. Anleitung wie von einer Deutschlehrkraft, Szenenüberblick mit eigenen Steckbriefen, Übungen zu Fachbegriffen, Zitieren, Konjunktiv I und sprachlichen Mitteln, Probearbeit mit Timer und KI-Korrektur nach Bewertungsraster. Gestaltet wie ein Boxkampf-Programm mit roter und blauer Ecke und sieben Runden. Auch: Dramenanalyse, Deutsch Klasse 8, Lernplan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool with a teacher's sure hand: strict about method, warm in tone
+   IDEA a boxing-night programme crossed with a director's prompt book: red corner Jojo, blue corner Leo, seven scenes as seven rounds
+   PICTURE the ring from above, seven round lanes, a line tracing how close Leo and Jojo get; his own ratings draw a second line in red
+   COLOUR white ground, royal-blue band (Leo's corner) leads, ring red (Jojo's corner) marks what matters, pale ring canvas
+   TYPE Anton for poster titles and scores, Source Sans 3 for text, Courier Prime for script lines and quotes
+   LAYOUT blue band with title, fight card and tabs; ring full width beneath; plan beside progress; phone stacks title, ring, plan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#141821,#eceff5);--mut:light-dark(#555d6e,#a3abbd);--line:light-dark(#dde2ec,#2a3141);--card:light-dark(#ffffff,#151a24);--soft:light-dark(#f3f5fa,#191f2c);--band:light-dark(#1c3fc4,#172f8c);--band2:light-dark(#122c96,#0f2068);--leo:light-dark(#1f4fd1,#86a4ff);--jo:light-dark(#d4263b,#ff6476);--floor:light-dark(#e8edfa,#182033);--floor2:light-dark(#dde5f8,#1d2740);--rope:light-dark(#c9d2e6,#3b4560);--post:light-dark(#b9c2d6,#56607a);--ok:light-dark(#17703f,#62d394);--okbg:light-dark(#e5f4eb,#10301e);--bad:light-dark(#b81f33,#ff8090);--badbg:light-dark(#fbe7ea,#3a161c);--hi:light-dark(#fff1b8,#4a3d0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.2;margin:0 0 10px}
+h4{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--leo)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--jo);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.small{font-size:14px;color:var(--mut)}
+.script{font-family:"Courier Prime","Courier New",monospace;font-size:16px}
+.top{background:var(--band);color:#fff;padding-top:clamp(22px,3.4vw,44px)}
+.thead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.top h1{font-size:clamp(46px,7.2vw,88px)}
+.top .sub{font-size:clamp(17px,1.6vw,19px);color:#dfe6ff;max-width:52ch;margin:12px 0 0}
+.bout{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.corner{padding:14px 16px;display:grid;gap:2px}
+.corner small{font-size:13px;opacity:.9}
+.corner b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.corner span{font-size:14px;line-height:1.3}
+.corner.jo{background:var(--jo);color:#fff}
+.corner.leo{background:var(--band2);color:#fff;text-align:right}
+.vs{display:grid;place-items:center;padding:0 12px;background:#fff;color:#141821;font-family:Anton,Impact,sans-serif;font-size:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:26px}
+.tab{color:#fff;background:transparent;border:0;border-radius:10px 10px 0 0;padding:13px 18px;min-height:48px;font-weight:600;font-size:17px}
+.tab:hover{background:rgba(255,255,255,.12)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.view{padding-block:clamp(24px,3.4vw,44px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.soft{background:var(--soft);border-radius:12px;padding:18px}
+.ringcard{display:grid;gap:12px}
+.ringtop{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:15px;color:var(--mut)}
+.leg i{display:inline-block;width:28px;height:0;border-top:3px solid var(--leo);opacity:.6;vertical-align:middle;margin-right:6px}
+.leg i.me{border-top:4px solid var(--jo);opacity:1}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#ring text{font:600 14px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#ring .ax{fill:var(--mut);font-weight:400;font-size:13px}
+#ring .tt{font-weight:400;fill:var(--mut);font-size:13px}
+#ring [data-ring]{cursor:pointer}
+#ring [data-ring]:hover{fill:var(--leo);fill-opacity:.07}
+.drawn{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.drawn{animation:none;stroke-dashoffset:0}}
+.startgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:26px;align-items:start}
+.side{display:grid;gap:20px}
+.ph{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ph label{display:flex;gap:10px;align-items:center;font-weight:600}
+input[type=date],input[type=text],select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:16px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5}
+#cd{font-size:16px;color:var(--mut)}
+#cd b{color:var(--jo);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px}
+.plan{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.rd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.rd .chk{grid-row:span 2;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--mut)}
+.rd.done .chk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rd.done b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.rd .meta{display:block;font-size:14px;color:var(--mut)}
+.narrow{max-width:1000px}
+.rd .meta .now{color:var(--jo);font-weight:700}
+.todo{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;text-align:left}
+.chip:hover{border-color:var(--leo)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+.bar .tr{grid-column:1/-1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--leo);border-radius:6px}
+.bar b{font-variant-numeric:tabular-nums}
+.tot{display:flex;align-items:baseline;gap:12px;margin:-4px 0 14px}
+.tot b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:56px;line-height:1;color:var(--jo)}
+.pr{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.doc{max-width:860px}
+.doc h2{margin:44px 0 14px}
+.doc h2:first-of-type{margin-top:8px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.jump a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px}
+.jump a:hover{border-color:var(--leo)}
+.plan3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.plan3>div{padding:16px 18px}
+.plan3>div+div{border-left:2px solid var(--ink)}
+.plan3 h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;margin-bottom:4px}
+.plan3 .pct{font-size:14px;color:var(--mut);margin-bottom:10px}
+.plan3 ul{margin:0;padding-left:18px;font-size:16px;display:grid;gap:5px}
+.plan3 .hp{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;color:var(--jo)}
+.steps li>span{font-size:14px;color:var(--mut);white-space:nowrap}
+.steps p{margin:4px 0 0;font-size:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td b{white-space:nowrap}
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.levers div{border-left:4px solid var(--leo);padding:4px 0 4px 14px}
+.levers div:nth-child(even){border-left-color:var(--jo)}
+.levers b{display:block;margin-bottom:2px}
+.levers p{margin:0;font-size:16px}
+.bbd{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;font-size:18px;line-height:1.7}
+.bbd .b1{background:color-mix(in srgb,var(--leo) 14%,transparent);border-bottom:2px solid var(--leo)}
+.bbd .b2{font-family:"Courier Prime","Courier New",monospace;font-size:17px;background:var(--hi)}
+.bbd .b3{background:color-mix(in srgb,var(--jo) 13%,transparent);border-bottom:2px solid var(--jo)}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:10px 0 0}
+.keys span{display:inline-flex;gap:6px;align-items:center}
+.keys i{width:16px;height:12px;border-radius:3px;display:inline-block}
+.ph2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ph2 div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.ph2 b{display:block;margin-bottom:6px}
+.ph2 ul{margin:0;padding-left:18px;font-size:16px;display:grid;gap:4px}
+.err{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.err li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.err li>span:first-child{color:var(--bad)}
+.err li>span:first-child::before{content:"✗ ";font-weight:700}
+.err li>span:last-child::before{content:"✓ ";font-weight:700;color:var(--ok)}
+.mus{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:0 22px;border-top:2px solid var(--ink)}
+.mus p{margin:0;padding:14px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.65}
+.mus .rn{padding:14px 0;border-bottom:1px dashed var(--line);font:italic 400 15px/1.4 "Source Sans 3",sans-serif;color:var(--jo)}
+.mus .q{font-family:"Courier Prime","Courier New",monospace;font-size:16px}
+.mus h4{grid-column:1/-1;margin:16px 0 0;font-size:14px;color:var(--mut);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.facts div{padding:12px 14px 12px 0}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:0;font-weight:600;font-size:16px}
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.fc{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.fc>header{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fc>header b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1}
+.fc.jo>header{background:var(--jo)}
+.fc.leo>header{background:var(--band)}
+.fc ul{margin:0;padding:16px 18px 18px 36px;display:grid;gap:6px;font-size:16px}
+.rel{margin-top:14px}
+.sz{border-top:1px solid var(--line)}
+.sz:last-child{border-bottom:1px solid var(--line)}
+.sz summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;cursor:pointer}
+.sz summary::-webkit-details-marker{display:none}
+.sz .rn{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1;color:var(--leo)}
+.sz .st b{display:block;font-size:18px}
+.sz .st span{font-size:16px;color:var(--mut)}
+.sz .fill{font-size:14px;color:var(--mut);white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px}
+.sz .fill.full{border-color:var(--ok);color:var(--ok)}
+.szb{padding:0 0 20px 66px}
+.szb .fn{font-size:16px}
+.sbf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;margin-top:10px}
+.sbf label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.sbf label.w{grid-column:1/-1}
+.nv{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;font-weight:600}
+.nvb{display:flex;gap:6px}
+.nvb button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.nvb button[aria-pressed=true]{background:var(--jo);border-color:var(--jo);color:#fff}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.themes div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.themes b{display:block;margin-bottom:4px}
+.themes p{margin:0;font-size:16px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.drills{display:grid;gap:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:56px}
+.dr b{font-size:17px}
+.dr span{font-size:14px;color:var(--mut);grid-column:1}
+.dr em{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--mut)}
+.dr[aria-current=true]{border-color:var(--leo);box-shadow:inset 4px 0 0 var(--leo)}
+.player{min-height:420px}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.qh h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;margin:0}
+.qc{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--soft);border-radius:3px;margin:12px 0 18px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--jo)}
+.qt{font-size:19px;line-height:1.5;margin-bottom:12px}
+.qt .sx{background:var(--soft);border-left:4px solid var(--jo);padding:12px 14px;border-radius:0 8px 8px 0;margin:0 0 6px}
+.qt .ln{font-family:"Courier Prime","Courier New",monospace;font-size:18px;background:var(--soft);border-left:4px solid var(--leo);padding:12px 14px;border-radius:0 8px 8px 0;margin:0 0 6px}
+.ask{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;min-height:48px;font-size:17px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--leo)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;opacity:1}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.fb{margin-top:14px;padding:14px 16px;border-radius:10px;font-size:16px}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb b{display:block;margin-bottom:2px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:46px;font-weight:700;font-size:17px;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--jo);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.kj{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:19px}
+.kj input{width:9em}
+.ord{display:grid;gap:8px;counter-reset:o;padding:0;margin:0;list-style:none}
+.ord li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:16px}
+.ord li::before{counter-increment:o;content:counter(o);font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1;color:var(--leo)}
+.ord li.ok{background:var(--okbg)}
+.ord li.bad{background:var(--badbg)}
+.ord small{display:block;color:var(--mut)}
+.pool{display:grid;gap:8px;margin-top:12px}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.boxes div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mut)}
+.boxes b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1.1}
+.fcard{border:2px solid var(--ink);border-radius:14px;padding:26px 24px;min-height:220px;display:grid;align-content:center;gap:10px}
+.fcard .term{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,42px);line-height:1.05}
+.fcard .def{font-size:18px}
+.fcard .ex{font-size:16px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+.seg{display:inline-flex;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form .w{grid-column:1/-1}
+.drop{position:relative;display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:20px;cursor:pointer;min-height:96px;font-weight:400}
+.drop:hover{border-color:var(--leo)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{display:block;font-size:17px}
+.drop span{font-size:15px;color:var(--mut)}
+.drop.off{opacity:.5;pointer-events:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.th{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1}
+.msg{font-size:15px;color:var(--mut);min-height:1.5em}
+.res{margin-top:24px;border-top:3px solid var(--ink);padding-top:20px}
+.rh{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-bottom:16px}
+.score{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,7vw,76px);line-height:.95}
+.score small{font-size:.42em;color:var(--mut)}
+.nt{display:grid;gap:2px}
+.nt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;color:var(--jo);line-height:1}
+.nt span{font-size:14px;color:var(--mut)}
+.rh p{flex:1 1 280px;margin:0;font-size:17px}
+.rast td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.mb{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;width:110px;margin-top:6px}
+.mb i{display:block;height:100%;background:var(--leo)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:8px}
+.two ul,.two ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.vb b{display:block}
+.vb em{display:block;font-style:normal;font-family:"Courier Prime","Courier New",monospace;font-size:15px;background:var(--soft);padding:6px 10px;border-radius:6px;margin-top:4px}
+.mu{font-size:17px;line-height:1.7;border-left:4px solid var(--jo);padding:10px 16px;background:var(--soft);border-radius:0 10px 10px 0;margin:0}
+.hist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.hist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:48px;font-size:15px}
+.hist b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;color:var(--jo)}
+.share{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:14px;font-weight:700;color:#fff;margin:6px 0}
+.share span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.clockwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;background:var(--band);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px}
+.clock{font-family:Anton,Impact,sans-serif;font-size:clamp(56px,9vw,92px);line-height:1;font-variant-numeric:tabular-nums}
+.clockwrap .pbar{background:rgba(255,255,255,.2);margin:8px 0}
+.clockwrap .pbar i{background:#fff}
+.clockwrap p{margin:0;color:#dfe6ff;font-size:16px}
+.task{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;font-size:17px}
+.task ol{margin:8px 0 0;padding-left:22px;display:grid;gap:4px}
+.chk10{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:16px}
+.chk10 label{display:flex;gap:10px;align-items:flex-start}
+.chk10 input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--jo)}
+.ez h4:first-child{margin-top:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mut)}
+footer ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
+footer a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){.startgrid,.tgrid{grid-template-columns:minmax(0,1fr)}.thead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.plan3{grid-template-columns:minmax(0,1fr)}.plan3>div+div{border-left:0;border-top:2px solid var(--ink)}.mus{grid-template-columns:minmax(0,1fr)}.mus .rn{border-bottom:0;padding:12px 0 0}.mus p{padding-top:4px}.fig2,.two,.form,.sbf{grid-template-columns:minmax(0,1fr)}.err li{grid-template-columns:minmax(0,1fr)}.szb{padding-left:0}}
+@media(max-width:600px){.fig{min-height:250px}.tabs{gap:6px;padding-bottom:14px}.tab{border-radius:999px;padding:10px 14px;min-height:44px;font-size:16px;background:rgba(255,255,255,.12)}.tab[aria-selected=true]{background:#fff;color:#122c96}.corner b{font-size:32px}.steps li{grid-template-columns:40px minmax(0,1fr)}.steps li>span{grid-column:2}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:600}.clockwrap{grid-template-columns:minmax(0,1fr)}.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="thead">
+   <div>
+    <h1>Das Herz eines Boxers</h1>
+    <p class="sub">Szenenanalyse trainieren, bis sie sitzt. Zum Jugendstück von Lutz Hübner: Methode, Stückwissen, Übungen und eine KI-Lehrkraft, die korrigiert wie in der Arbeit.</p>
+   </div>
+   <div class="bout" aria-label="Die beiden Figuren des Stücks">
+    <div class="corner jo"><small>Rote Ecke</small><b>Jojo</b><span>Jugendlicher, leistet Sozialstunden ab</span></div>
+    <div class="vs">vs.</div>
+    <div class="corner leo"><small>Blaue Ecke</small><b>Leo</b><span>alter Mann, früher Profiboxer</span></div>
+   </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+   <button class="tab" data-v="start">Start</button>
+   <button class="tab" data-v="anleitung">Anleitung</button>
+   <button class="tab" data-v="stueck">Stück</button>
+   <button class="tab" data-v="training">Training</button>
+   <button class="tab" data-v="probe">Probearbeit</button>
+   <button class="tab" data-v="lehrer">KI-Lehrer</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- START -->
+<section id="v-start" class="view"><div class="wrap">
+ <div class="ringcard">
+  <div class="ringtop">
+   <h2>Sieben Runden bis zur Freundschaft</h2>
+   <p class="leg"><span><i></i>Deutungsvorschlag</span><span><i class="me"></i>deine Einschätzung aus den Steckbriefen</span></p>
+  </div>
+  <div class="fig"><svg id="ring" role="img" aria-label="Ring mit sieben Runden: Die Nähe zwischen Leo und Jojo wächst von Szene 1 bis Szene 7, mit einem Rückschlag in Szene 6."></svg></div>
+  <p class="small">Jede Runde ist eine Szene. Tipp auf eine Runde, um ihren Steckbrief zu öffnen. Bewerte dort die Nähe der beiden, dann zeichnet sich deine eigene Linie.</p>
+ </div>
+ <div class="startgrid">
+  <div class="card">
+   <div class="ph"><h2>Dein Trainingsplan</h2><label for="dt">Arbeit am <input type="date" id="dt"></label></div>
+   <p id="cd"></p>
+   <ol class="plan" id="plan"></ol>
+  </div>
+  <div class="side">
+   <div class="card"><h3>Lernstand</h3><div class="tot"><b id="gt">0 %</b><span class="small" id="gtx">bereit für die Arbeit</span></div><div class="bars" id="ls"></div><p class="note" id="lastk"></p></div>
+   <div class="card"><h3>So lernst du effektiv</h3>
+    <ol class="pr">
+     <li><b>Abrufen statt Lesen.</b> Erst aus dem Kopf antworten, dann nachsehen. Jede Übung hier fragt ab, statt vorzusagen.</li>
+     <li><b>Verteilen.</b> Sieben kurze Runden an verschiedenen Tagen bringen mehr als eine lange Nacht vor der Arbeit.</li>
+     <li><b>Mischen.</b> Stück, Fachbegriffe und Schreiben abwechseln. Das fühlt sich schwerer an und sitzt dafür länger.</li>
+     <li><b>Schreiben mit Feedback.</b> Ein Absatz, korrigiert und neu geschrieben, bringt mehr als drei ungeprüfte.</li>
+     <li><b>Eigene Zitate.</b> Die Steckbriefe füllst du mit echten Stellen aus deinem Buch. Das ist dein Spickzettel im Kopf.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ANLEITUNG -->
+<section id="v-anleitung" class="view" hidden><div class="wrap"><div class="doc">
+ <nav class="jump" aria-label="Abschnitte">
+  <a href="#a-bau">Bauplan</a><a href="#a-schritte">Arbeitsschritte</a><a href="#a-fragen">Leitfragen</a><a href="#a-stueck">Typisch fürs Stück</a><a href="#a-bbd">BBD-Absatz</a><a href="#a-zitat">Zitieren</a><a href="#a-form">Formulierungen</a><a href="#a-fehler">Fehler</a><a href="#a-muster">Musteranalyse</a>
+ </nav>
+ <h2 id="a-bau">Eine Szenenanalyse hat drei Teile, der Hauptteil zählt am meisten</h2>
+ <p>Du zeigst, <b>wie</b> eine Szene gebaut ist und <b>was</b> das über die Figuren und ihre Beziehung aussagt. Nacherzählen allein bringt kaum Punkte. Jede Beobachtung braucht einen Beleg aus dem Text und eine Deutung.</p>
+ <div class="plan3">
+  <div><h3>Einleitung</h3><div class="pct">etwa 10 %</div><ul><li>Basissatz: Titel, Autor, Textsorte, Uraufführung, Thema</li><li>Einordnung: Was ist vorher passiert?</li><li>Worum geht es in der Szene? (1–2 Sätze)</li><li>Deutungshypothese: deine Vermutung, was die Szene zeigt</li></ul></div>
+  <div class="hp"><h3>Hauptteil</h3><div class="pct">etwa 75 %, jeder Punkt als BBD-Absatz</div><ul><li>Inhalt knapp in Sinnabschnitten, mit Zeilen, im Präsens</li><li>Gesprächsverlauf: Wer beginnt, wer bestimmt das Thema, wo ist der Wendepunkt?</li><li>Redeanteile und Gesprächsstrategien: reden, schweigen, ausweichen, provozieren, belehren</li><li>Sprache und Regieanweisungen, immer mit ihrer Wirkung</li><li>Beziehung: Nähe oder Distanz, wer hat die Oberhand, was verändert sich?</li></ul></div>
+  <div><h3>Schluss</h3><div class="pct">etwa 15 %</div><ul><li>Ergebnisse bündeln</li><li>Deutungshypothese bestätigen oder ergänzen</li><li>Funktion der Szene im ganzen Stück</li><li>optional: begründete eigene Meinung</li></ul></div>
+ </div>
+
+ <h2 id="a-schritte">In sieben Schritten durch 90 Minuten</h2>
+ <ol class="steps">
+  <li><div><b>Aufgabe zerlegen</b><p>Operatoren unterstreichen. <i>Analysiere</i>: Aufbau, Sprache, Wirkung untersuchen und deuten. <i>Erläutere</i>: an Beispielen erklären. <i>Ordne ein</i>: Stelle im Stück benennen. <i>Beurteile</i>: begründete Meinung.</p></div><span>3 Min</span></li>
+  <li><div><b>Szene zweimal lesen</b><p>Erst: Worum geht es? Dann mit Stift: Jojo rot, Leo blau, Regieanweisungen grün. Wendepunkt mit einem Blitz markieren, Randnotizen in Stichworten.</p></div><span>12 Min</span></li>
+  <li><div><b>Sinnabschnitte bilden</b><p>Wo wechselt das Thema oder der Ton? Abschnitte mit Zeilen und einer Überschrift notieren.</p></div><span>5 Min</span></li>
+  <li><div><b>Untersuchen</b><p>Die Leitfragen unten durchgehen. Zu jedem Aspekt Stichpunkte mit Zeilenangabe sammeln.</p></div><span>10 Min</span></li>
+  <li><div><b>Deutungshypothese und Schreibplan</b><p>Ein Satz: Was zeigt die Szene? Dann Reihenfolge der Absätze festlegen, stärkste Beobachtung zuerst.</p></div><span>5 Min</span></li>
+  <li><div><b>Schreiben</b><p>Präsens, Absätze, jeder Absatz nach dem BBD-Muster. Lieber vier gründliche Absätze als zehn halbe.</p></div><span>45 Min</span></li>
+  <li><div><b>Überarbeiten</b><p>Präsens? Jedes Zitat mit Seite oder Zeile? Jede Behauptung belegt und gedeutet? Hypothese im Schluss aufgegriffen? Rechtschreibung?</p></div><span>10 Min</span></li>
+ </ol>
+
+ <h2 id="a-fragen">Diese Fragen stellst du jeder Szene</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Aspekt</th><th>Leitfragen</th><th>So formulierst du</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Aspekt"><b>Gesprächsverlauf</b></td><td data-l="Leitfragen">Wer beginnt? Wer bestimmt das Thema? Wo kippt das Gespräch? Wie endet es: offen, versöhnt, im Streit?</td><td data-l="So formulierst du">„Das Gespräch kippt, als …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Redeanteile</b></td><td data-l="Leitfragen">Wer redet viel, wer wenig, wer schweigt? Lange Reden oder kurze Repliken?</td><td data-l="So formulierst du">„Auffällig ist die ungleiche Verteilung der Redeanteile: …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Gesprächsstrategien</b></td><td data-l="Leitfragen">Fragt, provoziert, weicht aus, belehrt, droht oder schweigt jemand? Mit welchem Ziel?</td><td data-l="So formulierst du">„Leo weicht aus, indem er …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Sprache</b></td><td data-l="Leitfragen">Jugend- und Umgangssprache, Boxsprache, Ellipsen, Fragen, Imperative, Ironie, Wiederholungen, Satzabbrüche?</td><td data-l="So formulierst du">„Durch die Imperative wirkt Leo wie ein Trainer, der …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Regieanweisungen</b></td><td data-l="Leitfragen">Gestik, Mimik, Pausen, Handlungen im Raum: Was zeigen sie, das nicht gesagt wird?</td><td data-l="So formulierst du">„Die Regieanweisung „…“ (Z. …) zeigt, dass …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Beziehung</b></td><td data-l="Leitfragen">Nähe oder Distanz? Wer hat die Oberhand? Augenhöhe? Was hat sich am Ende der Szene verändert?</td><td data-l="So formulierst du">„Am Ende begegnen sich beide auf Augenhöhe, denn …“</td></tr>
+   <tr><td data-l="Aspekt"><b>Funktion</b></td><td data-l="Leitfragen">Was leistet die Szene fürs Stück: Einführung, Wendepunkt, Rückschlag, Lösung?</td><td data-l="So formulierst du">„Für das ganze Stück ist die Szene wichtig, weil …“</td></tr>
+  </tbody>
+ </table></div>
+
+ <h2 id="a-stueck">Sechs Hebel, die in diesem Stück immer ziehen</h2>
+ <div class="levers">
+  <div><b>Schweigen ist Handlung</b><p>Leos Schweigen ist keine Leere, sondern Strategie: Schutz, Test, Machtmittel. Frag immer: Warum schweigt er gerade jetzt?</p></div>
+  <div><b>Redeschwall als Fassade</b><p>Wer pausenlos redet, überspielt oft Unsicherheit. Achte darauf, wann Jojos Sprüche aufhören.</p></div>
+  <div><b>Boxen als Sprache fürs Leben</b><p>Deckung, Runde, Fairness: Leo erklärt das Leben mit den Regeln des Rings. Zeig, was die Boxsprache überträgt.</p></div>
+  <div><b>Zwei Generationen, zwei Sprachen</b><p>Jojos Jugend- und Umgangssprache gegen Leos knappe, direkte Sätze. Sprache charakterisiert und zeigt Nähe oder Distanz.</p></div>
+  <div><b>Rollentausch</b><p>Erst ist Leo der Lehrer, später muss Jojo Leo aufbauen. Frag in jeder Szene: Wer führt hier?</p></div>
+  <div><b>Ein Zimmer als Bühne</b><p>Ein Raum, zwei Figuren, ein Auftrag. Jede Handlung im Zimmer, ob Streichen, Packen, Tür oder Fenster, lässt sich deuten.</p></div>
+ </div>
+
+ <h2 id="a-bbd">Jeder Absatz nach dem BBD-Muster</h2>
+ <p><b>Behauptung</b> (was du beobachtest), <b>Beleg</b> (Zitat oder Verweis mit Seite oder Zeile), <b>Deutung</b> (was das zeigt und warum). Die Deutung ist der Teil, der die Punkte bringt.</p>
+ <div class="bbd"><span class="b1">Zu Beginn hält Jojo Leo auf Abstand.</span> <span class="b1">Das zeigt sich, als er ankündigt:</span> <span class="b2">„Also, bringen wir's hinter uns, ich streich dir die Bude“ (S. 7).</span> <span class="b3">Die saloppe Umgangssprache und das Duzen eines fremden alten Mannes wirken respektlos; die Wendung „hinter uns bringen“ macht deutlich, dass er die Arbeit nur als lästige Strafe sieht, die er schnell erledigen will.</span>
+  <div class="keys"><span><i style="background:color-mix(in srgb,var(--leo) 30%,transparent)"></i>Behauptung mit Überleitung</span><span><i style="background:var(--hi)"></i>Beleg</span><span><i style="background:color-mix(in srgb,var(--jo) 30%,transparent)"></i>Deutung</span></div>
+ </div>
+ <p class="note">Zitat nach der Westermann-Ausgabe (2021), S. 7. In deiner Ausgabe kann die Seite abweichen.</p>
+
+ <h2 id="a-zitat">Zitieren wie in der Arbeit</h2>
+ <div class="tw"><table class="stack">
+  <thead><tr><th>Fall</th><th>So geht's</th><th>Beispiel</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Fall"><b>Wörtlich</b></td><td data-l="So geht's">Deutsche Anführungszeichen, Beleg in Klammern direkt danach, Punkt nach der Klammer</td><td data-l="Beispiel" class="script">„… die Bude“ (S. 7).</td></tr>
+   <tr><td data-l="Fall"><b>Auslassung</b></td><td data-l="So geht's">Weggelassenes durch eckige Klammern mit drei Punkten</td><td data-l="Beispiel" class="script">„Also, […] ich streich dir die Bude“</td></tr>
+   <tr><td data-l="Fall"><b>Angepasst</b></td><td data-l="So geht's">Was du änderst, damit der Satz passt, kommt in eckige Klammern</td><td data-l="Beispiel" class="script">Jojo will es „hinter [sich] bringen“ (S. 7).</td></tr>
+   <tr><td data-l="Fall"><b>Mehrere Zeilen</b></td><td data-l="So geht's">f. = eine folgende Zeile, ff. = mehrere folgende</td><td data-l="Beispiel" class="script">(Z. 12 f.)  (Z. 12 ff.)</td></tr>
+   <tr><td data-l="Fall"><b>Sinngemäß</b></td><td data-l="So geht's">Mit eigenen Worten, Beleg mit „vgl.“</td><td data-l="Beispiel" class="script">(vgl. S. 7)</td></tr>
+   <tr><td data-l="Fall"><b>Indirekte Rede</b></td><td data-l="So geht's">Konjunktiv I: er sei, er habe, er könne. Sieht er aus wie der Indikativ, Konjunktiv II: sie hätten</td><td data-l="Beispiel" class="script">Leo behauptet, er sei nicht krank.</td></tr>
+   <tr><td data-l="Fall"><b>Regieanweisung</b></td><td data-l="So geht's">Wird zitiert und gedeutet wie gesprochener Text</td><td data-l="Beispiel" class="script">Die Regieanweisung „(…)“ (Z. …) zeigt …</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">Ein Drama hat keinen Erzähler. Es heißt „Leo sagt“ oder „Jojo erwidert“, nie „der Erzähler beschreibt“ oder „der Autor sagt“.</p>
+
+ <h2 id="a-form">Formulierungen, die dich durch jeden Teil tragen</h2>
+ <div class="ph2">
+  <div><b>Einleitung</b><ul><li>In dem Jugendtheaterstück „Das Herz eines Boxers“ von Lutz Hübner, uraufgeführt 1996 im GRIPS Theater Berlin, geht es um …</li><li>Die vorliegende Szene steht am Anfang / in der Mitte / gegen Ende des Stücks. Zuvor …</li><li>Die Szene zeigt vermutlich, dass …</li></ul></div>
+  <div><b>Beobachten</b><ul><li>Auffällig ist zunächst …</li><li>Das Gespräch kippt, als …</li><li>Leo reagiert darauf, indem er …</li><li>Im Gegensatz zu Jojo …</li></ul></div>
+  <div><b>Deuten</b><ul><li>Das zeigt / verdeutlicht / unterstreicht, dass …</li><li>Dadurch wirkt Jojo …</li><li>Damit will Leo offenbar …</li><li>Hier wird deutlich, wie …</li></ul></div>
+  <div><b>Schluss</b><ul><li>Insgesamt zeigt die Szene …</li><li>Die Deutungshypothese hat sich bestätigt / lässt sich ergänzen: …</li><li>Für das ganze Stück ist die Szene wichtig, weil …</li></ul></div>
+  <div><b>Statt immer „sagt“</b><ul><li>erwidert, entgegnet, behauptet, gibt zu, gesteht</li><li>wirft ihm vor, weicht aus, fordert, provoziert</li><li>beschwichtigt, spottet, ermutigt, droht</li></ul></div>
+ </div>
+
+ <h2 id="a-fehler">Die neun Fehler, die am meisten Punkte kosten</h2>
+ <ul class="err">
+  <li><span>Nacherzählen statt deuten</span><span>Nach jedem Beleg: „Das zeigt …, weil …“</span></li>
+  <li><span>Zitat ohne Deutung, einfach hingestellt</span><span>Zitat einleiten und danach erklären</span></li>
+  <li><span>Fachbegriff ohne Wirkung: „Hier ist eine Ellipse.“</span><span>Begriff, Wirkung und was es über die Figur verrät</span></li>
+  <li><span>Präteritum: „Jojo sagte“</span><span>Präsens: „Jojo sagt“</span></li>
+  <li><span>„Der Erzähler beschreibt …“</span><span>Drama ohne Erzähler: Figuren sprechen, Regieanweisungen zeigen</span></li>
+  <li><span>Wörtliche Rede in der Inhaltsangabe</span><span>Indirekte Rede im Konjunktiv I</span></li>
+  <li><span>Zitate über drei Zeilen</span><span>Nur die Wörter zitieren, die du deutest</span></li>
+  <li><span>Wertung ohne Beleg: „Leo ist komisch.“</span><span>Begründete Aussage mit Textstelle</span></li>
+  <li><span>Deutungshypothese im Schluss vergessen</span><span>Schluss greift sie auf: bestätigt oder ergänzt</span></li>
+ </ul>
+
+ <h2 id="a-muster">Musteranalyse zur ersten Szene, mit Randnotizen</h2>
+ <p>Ein Ausschnitt, wie ihn eine Lehrkraft gern liest: Einleitung, zwei Hauptteil-Absätze, Schluss. Die Randnotizen zeigen, was jeder Satz leistet.</p>
+ <div class="mus">
+  <h4>Einleitung</h4>
+  <p>In dem Jugendtheaterstück „Das Herz eines Boxers“ von Lutz Hübner, das 1996 im GRIPS Theater Berlin uraufgeführt wurde, geht es um die ungewöhnliche Freundschaft zwischen dem Jugendlichen Jojo und dem alten Leo, einem ehemaligen Boxer, der in einem Altenheim lebt.</p><div class="rn">Basissatz: Titel, Autor, Textsorte, Uraufführung, Thema</div>
+  <p>Die vorliegende Szene ist die erste des Stücks: Jojo soll als Sozialstunden Leos Zimmer streichen und trifft dabei zum ersten Mal auf ihn. Leo antwortet auf keine seiner Fragen.</p><div class="rn">Einordnung und Kern der Szene in zwei Sätzen</div>
+  <p>Die Szene zeigt, wie fremd sich die beiden zu Beginn sind; Jojos Redeschwall und Leos Schweigen lassen vermuten, dass beide ihre Unsicherheit hinter einer Fassade verbergen.</p><div class="rn">Deutungshypothese: wird im Hauptteil geprüft</div>
+  <h4>Hauptteil, Auszug</h4>
+  <p>Auffällig ist zunächst die ungleiche Verteilung der Redeanteile. Jojo spricht beinahe ununterbrochen, während Leo schweigt. Was ein Dialog sein müsste, wird so fast zu einem Monolog. Jojos Redeschwall wirkt dabei weniger selbstbewusst als unsicher: Er füllt die Stille, weil er mit Leos Schweigen nicht umgehen kann.</p><div class="rn">Beobachtung mit Fachbegriffen, dann die Deutung: warum?</div>
+  <p>Zugleich macht Jojo deutlich, dass er mit Leo nichts zu tun haben will. Gleich zu Beginn kündigt er an: <span class="q">„Also, bringen wir's hinter uns, ich streich dir die Bude“ (S. 7)</span>. Die saloppe Umgangssprache und das Duzen eines fremden alten Mannes wirken respektlos; die Wendung „hinter uns bringen“ zeigt, dass er die Arbeit als lästige Strafe sieht.</p><div class="rn">BBD: Behauptung, Beleg mit Seite, Deutung des Wortlauts</div>
+  <h4>Schluss</h4>
+  <p>Insgesamt zeigt die Szene, wie fremd sich Jojo und Leo zu Beginn sind: Jojo versteckt seine Unsicherheit hinter Sprüchen, Leo verweigert sich durch Schweigen. Damit bestätigt sich die Deutungshypothese.</p><div class="rn">Ergebnisse bündeln, Hypothese aufgreifen</div>
+  <p>Als Exposition stellt die Szene beide Figuren und ihren Grundkonflikt vor und weckt die Frage, ob und wie die beiden zueinanderfinden.</p><div class="rn">Funktion der Szene im ganzen Stück</div>
+ </div>
+ <p class="note">Musterausschnitt mit nur einem wörtlichen Zitat (Westermann-Ausgabe 2021, S. 7). In deiner Analyse belegst du jeden Absatz mit Stellen aus deinem Buch.</p>
+</div></div></section>
+
+<!-- STUECK -->
+<section id="v-stueck" class="view" hidden><div class="wrap">
+ <h2>Das Stück auf einen Blick</h2>
+ <dl class="facts" style="margin-top:16px">
+  <div><dt>Autor</dt><dd>Lutz Hübner (*1964)</dd></div>
+  <div><dt>Uraufführung</dt><dd>19. Oktober 1996, GRIPS Theater Berlin</dd></div>
+  <div><dt>Auszeichnung</dt><dd>Deutscher Jugendtheaterpreis 1998</dd></div>
+  <div><dt>Textsorte</dt><dd>Jugendtheaterstück, Zwei-Personen-Stück, kammerspielartig</dd></div>
+  <div><dt>Ort</dt><dd>Leos Zimmer in einem Altenheim</dd></div>
+  <div><dt>Aufbau</dt><dd>7 Szenen, je nach Ausgabe anders gezählt</dd></div>
+ </dl>
+ <div class="fig2">
+  <article class="fc jo"><header><b>Jojo</b><span>rote Ecke</span></header><ul>
+   <li>Jugendlicher, je nach Quelle 16 oder 17</li>
+   <li>muss Sozialstunden ableisten und Leos Zimmer streichen</li>
+   <li>hat die Schuld für einen Mofadiebstahl auf sich genommen, um in seiner Clique und bei einem Mädchen gut dazustehen</li>
+   <li>redet viel, spricht Jugend- und Umgangssprache, überspielt Unsicherheit mit Sprüchen</li>
+   <li>Entwicklung: vom Mitläufer zu jemandem, der zu sich steht und Verantwortung übernimmt</li></ul></article>
+  <article class="fc leo"><header><b>Leo</b><span>blaue Ecke</span></header><ul>
+   <li>alter Mann im Altenheim, früher Profiboxer, bekannt als „der rote Leo“</li>
+   <li>stellt sich anfangs stumm, beobachtet und testet Jojo</li>
+   <li>will aus dem Heim fliehen und kämpft um Würde und Selbstbestimmung</li>
+   <li>spricht knapp und direkt, erklärt das Leben mit den Regeln des Boxens</li>
+   <li>Entwicklung: vom Verweigerer zum Lehrer und Freund, findet neuen Lebensmut</li></ul></article>
+ </div>
+ <p class="rel"><b>Beziehung:</b> von Fremdheit über Misstrauen zu Freundschaft. Beide helfen sich gegenseitig: Leo stärkt Jojo, Jojo hilft Leo hinaus. Weitere Personen wie Jojos Clique oder das Heimpersonal treten nicht auf, von ihnen wird nur erzählt.</p>
+
+ <h2 style="margin-top:40px">Sieben Runden: Szenen und deine Steckbriefe</h2>
+ <p class="small" style="margin-top:8px">Kurzfassung nach Sekundärquellen. Manche Ausgaben zählen die Szenen anders, zum Beispiel 5a und 5b. Gleich alles mit deinem Buch ab und füll die Steckbriefe mit echten Stellen und Seiten.</p>
+ <div id="scenes"></div>
+
+ <h2 style="margin-top:40px">Themen und Motive</h2>
+ <p class="small" style="margin-top:8px">Deutungsansätze für Einleitung, Hypothese und Schluss.</p>
+ <div class="themes">
+  <div><b>Freundschaft zwischen den Generationen</b><p>Zwei, die nichts gemeinsam haben, lernen voneinander. Keiner ist nur Helfer, keiner nur Hilfsbedürftiger.</p></div>
+  <div><b>Mut statt Rache</b><p>Echter Mut heißt, zu sich zu stehen, nicht zuzuschlagen. Leo lehrt Fairness statt Vergeltung.</p></div>
+  <div><b>Würde und Selbstbestimmung im Alter</b><p>Leo will über sein Leben selbst entscheiden. Das Heim steht für Bevormundung.</p></div>
+  <div><b>Schweigen und Reden</b><p>Wer schweigt, hat oft die Macht im Gespräch; wer zu viel redet, versteckt sich.</p></div>
+  <div><b>Schuld und Verantwortung</b><p>Jojo trägt eine Schuld, die nicht seine ist. Er muss lernen, für sich selbst einzustehen.</p></div>
+  <div><b>Die Boxhandschuhe</b><p>Symbol der Weitergabe: Leo gibt Jojo mit, was ihn ausgemacht hat.</p></div>
+  <div><b>Das Streichen des Zimmers</b><p>Deutbar als Neuanfang: Während die Wand neue Farbe bekommt, verändern sich beide.</p></div>
+  <div><b>Der Titel</b><p>Das „Herz eines Boxers“ meint Mut, Durchhaltewillen und Haltung, nicht Härte.</p></div>
+ </div>
+</div></section>
+
+<!-- TRAINING -->
+<section id="v-training" class="view" hidden><div class="wrap">
+ <div class="tgrid">
+  <div><h2 style="margin-bottom:6px">Training</h2><p class="small">Acht Übungen, jede fragt ab statt vorzusagen. Die Zahl zeigt deinen Schnitt aus den letzten drei Durchgängen.</p><div class="drills" id="drills"></div></div>
+  <div class="card player" id="player" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<!-- PROBE -->
+<section id="v-probe" class="view" hidden><div class="wrap"><div class="narrow">
+ <h2>Probearbeit unter echten Bedingungen</h2>
+ <p class="small" style="margin-top:8px">Wähle eine Szene, stell die Zeit ein und schreib auf Papier wie in der Arbeit. Danach fotografierst du dein Blatt oder tippst den Text ein, und die KI-Lehrkraft korrigiert nach Raster.</p>
+ <div id="pset">
+  <div class="form" style="margin:16px 0">
+   <label>Szene<select id="p-sc"></select></label>
+   <label>Seiten in deinem Buch<input type="text" id="p-pg" placeholder="z. B. S. 20–27"></label>
+   <label>Zeit<select id="p-du"><option value="45">45 Minuten</option><option value="60">60 Minuten</option><option value="90" selected>90 Minuten</option></select></label>
+  </div>
+  <div class="task" id="p-task"></div>
+  <div class="act"><button class="btn red" id="p-start">Runde starten</button><span class="small">Der Timer läuft weiter, auch wenn du die Seite schließt.</span></div>
+ </div>
+ <div id="prun" hidden>
+  <div class="clockwrap"><div class="clock" id="p-clock">90:00</div><div><p id="p-ct">Zeit läuft.</p><div class="pbar"><i id="p-bar"></i></div><p id="p-ctask"></p></div></div>
+  <div class="task" id="p-task2"></div>
+  <h3 style="margin-top:22px">Letzte Runde: der 10-Minuten-Check</h3>
+  <ul class="chk10" id="p-chk"></ul>
+  <h3 style="margin-top:22px">Abgeben</h3>
+  <div class="form">
+   <label class="w">Getippter Text (falls du nicht auf Papier schreibst)<textarea id="p-tx" rows="8" placeholder="Hier schreiben oder unten dein Blatt fotografieren."></textarea></label>
+   <div class="w"><label class="drop" id="p-drop"><input type="file" accept="image/*" multiple data-up="p" aria-label="Fotos von deinem Blatt"><b>Fotos von deinem Blatt</b><span>Kamera oder Fotomediathek. Gern auch die Buchseiten der Szene dazu, dann prüft die KI deine Zitate.</span></label></div>
+   <div class="w thumbs" id="p-th"></div>
+  </div>
+  <div class="act"><button class="btn red" id="p-go">Abgeben und korrigieren lassen</button><button class="btn ghost" id="p-stop" hidden>Stopp</button><button class="btn ghost" id="p-cancel">Probearbeit abbrechen</button></div>
+  <p class="msg" id="p-msg"></p>
+ </div>
+ <div id="p-out"></div>
+</div></div></section>
+
+<!-- LEHRER -->
+<section id="v-lehrer" class="view" hidden><div class="wrap"><div class="narrow">
+ <h2>KI-Lehrer</h2>
+ <p class="small" style="margin:8px 0 16px">Korrigiert wie in der Arbeit, nach Raster mit Punkten und Note, oder bereitet eine Szene aus deinem Buch auf. Funktioniert, wenn die Seite in Claude geöffnet ist.</p>
+ <div class="seg" role="tablist"><button role="tab" data-lm="k" aria-selected="true">Analyse korrigieren</button><button role="tab" data-lm="e" aria-selected="false">Szene erschließen</button></div>
+ <div id="lm-k">
+  <div class="form">
+   <label>Szene<select id="k-sc"></select></label>
+   <label>Was soll bewertet werden?<select id="k-md"><option value="ganz">Ganze Analyse</option><option value="einl">Nur die Einleitung</option><option value="absatz">Hauptteil-Absätze</option><option value="schluss">Nur den Schluss</option></select></label>
+   <label class="w">Dein Text<textarea id="k-tx" rows="9" placeholder="Tippe deinen Text hier ein oder fotografiere unten dein Heft."></textarea></label>
+   <div class="w"><label class="drop" id="k-drop"><input type="file" accept="image/*" multiple data-up="k" aria-label="Fotos von deinem Text"><b>Fotos von deinem Text</b><span>Handschrift geht. Gern auch die Buchseiten der Szene dazu, dann prüft die KI deine Zitate am Original.</span></label></div>
+   <div class="w thumbs" id="k-th"></div>
+  </div>
+  <div class="act"><button class="btn red" id="k-go">Korrigieren lassen</button><button class="btn ghost" id="k-stop" hidden>Stopp</button></div>
+  <p class="msg" id="k-msg"></p>
+  <div id="k-out"></div>
+ </div>
+ <div id="lm-e" hidden>
+  <div class="form">
+   <label>Szene<select id="e-sc"></select></label>
+   <div></div>
+   <div class="w"><label class="drop" id="e-drop"><input type="file" accept="image/*" multiple data-up="e" aria-label="Fotos der Buchseiten"><b>Fotos der Buchseiten dieser Szene</b><span>Eine Doppelseite pro Foto, gerade und scharf.</span></label></div>
+   <div class="w thumbs" id="e-th"></div>
+  </div>
+  <div class="act"><button class="btn red" id="e-go">Szene erschließen</button><button class="btn ghost" id="e-stop" hidden>Stopp</button></div>
+  <p class="msg" id="e-msg"></p>
+  <div id="e-out"></div>
+ </div>
+ <h3 style="margin-top:36px">Deine Korrekturen</h3>
+ <ul class="hist" id="hist"></ul>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+ <p><b>Das Buch ist nicht enthalten.</b> „Das Herz eines Boxers“ ist urheberrechtlich geschützt; arbeite mit deiner eigenen Ausgabe. Inhaltsangaben hier sind Kurzfassungen nach diesen Quellen, Übungssätze mit A und B sind frei formuliert:</p>
+ <ul>
+  <li><a href="https://de.wikipedia.org/wiki/Das_Herz_eines_Boxers_(Drama)">Wikipedia: Das Herz eines Boxers (Drama)</a></li>
+  <li><a href="https://www.grips-theater.de/media/filer_public/99/d7/99d7bde6-cc24-4e7b-8134-2a6936ef7816/grips_theater_premierenankundigung_das_herz_eines_boxers.pdf">GRIPS Theater: Premierenankündigung</a></li>
+  <li><a href="https://www.kinderundjugendmedien.de/werke/6628-huebner-lutz-das-herz-eines-boxers-ua-grips-theater-berlin-1996">KinderundJugendmedien.de: Werkeintrag</a></li>
+  <li><a href="https://lektuerehilfe.de/das-herz-eines-boxers">Lektürehilfe.de</a> und <a href="https://textaussage.de/theaterstueck-herz-eines-boxers-inhalt-zitate">textaussage.de</a></li>
+ </ul>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const fz=x=>String(Math.round(x*2)/2).replace('.',',');
+const KEY='deutsch-boxer-v1',DKEY='deutsch-boxer-draft';
+let S={date:'',pl:{},lt:{},sc:{},st:{},kr:[],ez:{},pr:null,at:0};
+
+/* ---------- Inhalte ---------- */
+const SCENES=[
+ {t:'Begegnung',k:'Jojo soll Leos Zimmer im Altenheim streichen. Er redet ununterbrochen, Leo schweigt und stellt sich stumm.',f:'Exposition: Figuren, Ort und Grundkonflikt werden eingeführt.',e:'Jojo soll Leos Zimmer streichen, Leo schweigt.',fo:'Jojos Redeschwall und Leos Schweigen: Wer kontrolliert das Gespräch?'},
+ {t:'Geständnis',k:'Jojo erzählt, warum er Sozialstunden ableisten muss: Er hat die Schuld an einem Mofadiebstahl auf sich genommen. Leo durchschaut seine Geschichte.',f:'Hintergrund zu Jojo, erste Annäherung.',e:'Jojo erzählt, warum er Sozialstunden machen muss.',fo:'Wie Jojo seine Geschichte erzählt und wie Leo hinter die Fassade blickt.'},
+ {t:'Der rote Leo',k:'Jojo erfährt, dass Leo früher ein bekannter Boxer war. Leo erzählt von den Regeln des Boxens.',f:'Wendepunkt der Beziehung: Aus Ablehnung wird Respekt.',e:'Jojo erfährt, dass Leo früher ein bekannter Boxer war.',fo:'Wie sich Jojos Blick auf Leo verändert und welche Regeln Leo aus dem Boxen mitbringt.'},
+ {t:'Blaues Auge',k:'Jojo kommt verletzt und will sich an seiner Clique rächen. Leo zeigt ihm, dass Mut und Fairness etwas anderes sind als Rache.',f:'Leo wird zum Trainer und Lehrer.',e:'Jojo kommt mit einem blauen Auge und will sich rächen.',fo:'Rache oder Mut? Leo als Trainer, Boxsprache als Lebensregel.'},
+ {t:'Fluchtplan',k:'Die beiden planen Leos Ausbruch aus dem Heim. Ein erster Versuch scheitert.',f:'Steigende Spannung: Aus zwei Einzelkämpfern wird ein Team.',e:'Ein erster Fluchtversuch scheitert.',fo:'Wer treibt den Plan voran, und wie arbeiten die beiden zusammen?'},
+ {t:'Rückschlag',k:'Leo ist mit Medikamenten ruhiggestellt und will aufgeben. Jetzt muss Jojo ihn aufbauen.',f:'Retardierendes Moment und Rollentausch: Der Schüler wird zum Trainer.',e:'Leo ist ruhiggestellt und will aufgeben.',fo:'Rollentausch: Wie baut Jojo Leo wieder auf?'},
+ {t:'Ausbruch',k:'Mit Jojos Hilfe gelingt Leo die Flucht. Zum Abschied schenkt er Jojo seine Boxhandschuhe.',f:'Lösung, doppeltes Happy End: Leo ist frei, Jojo steht zu sich.',e:'Leo gelingt die Flucht, Jojo bekommt die Boxhandschuhe.',fo:'Abschied und Übergabe der Handschuhe: Was hat sich bei beiden verändert?'}];
+const NV=[1,1.6,2.8,3.7,4.1,3.3,5];
+const CTX='Lutz Hübner: „Das Herz eines Boxers“, Jugendtheaterstück, Uraufführung 1996 im GRIPS Theater Berlin, Zwei-Personen-Stück in Leos Zimmer in einem Altenheim. Jojo, ein Jugendlicher (16 oder 17), muss Sozialstunden ableisten und Leos Zimmer streichen; er hat die Schuld für einen Mofadiebstahl auf sich genommen, um in seiner Clique gut dazustehen. Leo, ein alter Mann und früherer Profiboxer („der rote Leo“), stellt sich anfangs stumm und will aus dem Heim fliehen. Szenen laut Sekundärquellen: 1 Begegnung, Leo schweigt; 2 Jojo erzählt vom Mofadiebstahl; 3 Jojo erfährt von Leos Boxervergangenheit; 4 Jojo kommt mit blauem Auge, will Rache, Leo lehrt Fairness und Mut; 5 Fluchtplan, erster Versuch scheitert; 6 Leo ist ruhiggestellt und will aufgeben, Jojo baut ihn auf; 7 Flucht gelingt, Leo schenkt Jojo seine Boxhandschuhe. Die Szenenzählung kann je nach Ausgabe abweichen.';
+const PLAN=[
+ {t:'Stück auffrischen',m:35,d:[['Handlung ordnen','d','rf'],['Figuren-Check','d','fg'],['Steckbriefe Szene 1–3','g','sz-1']]},
+ {t:'Szenen sichern',m:40,d:[['Steckbriefe Szene 4–7','g','sz-4'],['Fachbegriffe, erste Runde','d','fc']]},
+ {t:'Bauplan verstehen',m:40,d:[['Anleitung: Bauplan und Schritte','g','a-bau'],['Analyse oder Nacherzählung?','d','an'],['Richtig zitieren','d','zi']]},
+ {t:'Sprache deuten',m:40,d:[['Mittel und Wirkung','d','mw'],['Indirekte Rede','d','kj'],['Fachbegriffe wiederholen','d','fc']]},
+ {t:'Absätze schreiben',m:45,d:[['BBD-Check','d','bbd'],['Szene erschließen, erst selbst','g','lehrer'],['Einleitung und zwei BBD-Absätze korrigieren lassen','g','lehrer']]},
+ {t:'Probearbeit',m:90,d:[['Ganze Analyse unter Zeit','g','probe']]},
+ {t:'Überarbeiten',m:45,d:[['Schwächsten Absatz nach dem Feedback neu schreiben','g','lehrer'],['Die neun Fehler durchgehen','g','a-fehler'],['Fachbegriffe, Endrunde','d','fc']]}];
+const CARDS=[
+ ['dialog','Dialog','Gespräch zwischen zwei oder mehr Figuren. Im Drama die wichtigste Form, Handlung und Figuren zu zeigen.','Hier: fast alles passiert im Gespräch zwischen Leo und Jojo.'],
+ ['monolog','Monolog','Eine Figur spricht allein oder ohne Antwort. Zeigt Gedanken und Gefühle.','Redet Jojo und Leo schweigt, wird der Dialog fast zum Monolog.'],
+ ['replik','Replik','Ein einzelner Redebeitrag einer Figur im Dialog.','Kurze Repliken wirken schnell und angespannt, lange eher erklärend.'],
+ ['regie','Regieanweisung','Angaben zu Ort, Handlung, Gestik, Mimik und Pausen, meist kursiv oder in Klammern. Wird nicht gesprochen.','Wird zitiert und gedeutet wie gesprochener Text.'],
+ ['nebentext','Haupttext und Nebentext','Haupttext: was die Figuren sprechen. Nebentext: Regieanweisungen, Figurenverzeichnis, Szenenangaben.','Beides gehört zur Analyse.'],
+ ['expo','Exposition','Einführung am Anfang: Figuren, Ort, Ausgangslage und Konflikt werden vorgestellt.','Szene 1 ist die Exposition.'],
+ ['wende','Wendepunkt','Stelle, an der sich Gespräch, Ton oder Beziehung deutlich ändert.','Signale: Pause, Themenwechsel, jemand hört auf zu spotten.'],
+ ['retard','Retardierendes Moment','Verzögerung kurz vor der Lösung. Die Spannung steigt noch einmal.','Ein gescheiterter Plan oder ein Rückschlag.'],
+ ['sinn','Sinnabschnitt','Teil einer Szene mit eigenem Thema oder Gesprächsschritt. Wird mit Zeilen angegeben.','„Z. 1–14: Jojo stellt sich vor, Leo schweigt.“'],
+ ['rede','Redeanteil','Wie viel jede Figur spricht. Ungleiche Anteile zeigen Dominanz, Unsicherheit oder Verweigerung.','Wer viel redet, hat nicht automatisch die Macht.'],
+ ['strat','Gesprächsstrategie','Wie eine Figur ihr Ziel im Gespräch verfolgt: provozieren, ausweichen, schweigen, fragen, belehren, drohen.','Frag immer: Was will die Figur erreichen oder vermeiden?'],
+ ['sym','Symmetrische Kommunikation','Die Gesprächspartner sind gleichberechtigt, auf Augenhöhe.','Oft das Ziel einer Entwicklung: am Ende reden beide auf Augenhöhe.'],
+ ['asym','Asymmetrische Kommunikation','Einer dominiert durch Wissen, Alter oder Macht, zum Beispiel wie Lehrer und Schüler.','Leo als Trainer, Jojo als Schüler.'],
+ ['ebene','Sach- und Beziehungsebene','Jede Äußerung hat einen Inhalt und zeigt zugleich, wie man zum anderen steht.','„Streich halt weiter“: Sache Arbeit, Beziehung Abwehr.'],
+ ['nonv','Nonverbale Kommunikation','Gestik, Mimik, Körperhaltung, Schweigen. Im Drama vor allem in den Regieanweisungen.','Wegdrehen zeigt Ablehnung, Hinsetzen Nähe.'],
+ ['umg','Umgangs- und Jugendsprache','Lockere Alltagssprache, Jugendwörter, Anglizismen.','Charakterisiert die Figur und zeigt Abstand zwischen den Generationen.'],
+ ['ell','Ellipse','Unvollständiger Satz, zum Beispiel „Deckung hoch!“.','Wirkt knapp, bestimmt oder aufgeregt.'],
+ ['rfrage','Rhetorische Frage','Frage, auf die keine Antwort erwartet wird.','Betont eine Meinung oder provoziert.'],
+ ['imp','Imperativ','Befehlsform: „Steh auf!“','Zeigt Autorität oder Dringlichkeit.'],
+ ['meta','Metapher','Bildhafter Ausdruck, die Bedeutung wird übertragen.','Boxsprache wird auf das Leben übertragen.'],
+ ['iron','Ironie','Man sagt das Gegenteil von dem, was man meint.','Spott, Distanz oder Selbstschutz.'],
+ ['apos','Satzabbruch (Aposiopese)','Ein Satz bricht mitten ab.','Unsicherheit, Erregung oder etwas, das man nicht aussprechen will.'],
+ ['symb','Symbol','Gegenstand, der für etwas Größeres steht.','Die Boxhandschuhe stehen für Mut und Weitergabe.'],
+ ['hypo','Deutungshypothese','Vermutung über die Bedeutung der Szene am Ende der Einleitung.','Wird im Hauptteil geprüft und im Schluss aufgegriffen.'],
+ ['konj','Konjunktiv I','Form der indirekten Rede: er sei, er habe, er könne.','Sieht er aus wie der Indikativ, Konjunktiv II: sie hätten.'],
+ ['kammer','Kammerspiel','Stück mit wenigen Figuren an einem engen Ort.','Alles konzentriert sich auf die Gespräche.']].map(([id,t,d,x])=>({id,t,d,x}));
+const AN=[
+ ['Jojo kommt in Leos Zimmer und fängt an zu streichen.',0,'Reine Handlung, keine Deutung.'],
+ ['Dass Jojo ununterbrochen redet, während Leo schweigt, zeigt, wie unsicher er sich in der fremden Situation fühlt.',1,'Beobachtung plus Deutung mit „zeigt, wie …“.'],
+ ['Leo ist voll unsympathisch.',2,'Wertung ohne Beleg und in Umgangssprache. Gehört so nicht in eine Analyse.'],
+ ['Leos Schweigen wirkt wie ein Test: Er beobachtet, wer Jojo wirklich ist, bevor er ihm etwas von sich preisgibt.',1,'Deutet ein Verhalten und erklärt die Absicht dahinter.'],
+ ['Jojo erzählt, dass er Sozialstunden ableisten muss.',0,'Gibt nur Inhalt wieder.'],
+ ['Ich finde Boxen brutal.',2,'Persönliche Meinung ohne Bezug zum Text.'],
+ ['Mit der Boxsprache überträgt Leo die Regeln des Rings auf das Leben und wird so zu Jojos Lehrer.',1,'Erkennt ein Mittel und deutet seine Wirkung.'],
+ ['Später erfährt Jojo, dass Leo früher Boxer war.',0,'Handlungsschritt ohne Deutung.'],
+ ['Das Stück ist langweilig, weil nur zwei Personen spielen.',2,'Wertung, die nichts über die Szene erklärt.'],
+ ['Dass Jojo die Schuld für den Mofadiebstahl auf sich genommen hat, macht deutlich, wie sehr er von der Anerkennung seiner Clique abhängt.',1,'Verknüpft eine Tatsache mit einer Deutung der Figur.'],
+ ['Jojo hat ein blaues Auge, als er zu Leo kommt.',0,'Nur Inhalt.'],
+ ['Leo hätte sich nicht so anstellen sollen.',2,'Urteil über die Figur, ohne Analyse.'],
+ ['Am Ende schenkt Leo Jojo seine Boxhandschuhe.',0,'Handlung. Als Analyse bräuchte es: Was bedeutet das?'],
+ ['Die Boxhandschuhe sind ein Symbol: Leo gibt seine Erfahrung und seinen Mut an Jojo weiter.',1,'Deutet einen Gegenstand als Symbol.'],
+ ['Die Szene beginnt mit einer langen Rede von Jojo.',0,'Beschreibt den Aufbau, deutet ihn aber nicht. Mit „Das zeigt …“ wird Analyse daraus.']].map(([q,a,x])=>({q:'<p class="sx">'+q+'</p>',a,x}));
+const MW=[
+ ['<p class="ln"><b>A:</b> Und? Sagst du jetzt mal was, oder was?</p>',['Umgangssprachliche, drängende Frage: A ist ungeduldig und will eine Reaktion erzwingen','Metapher: Das Gespräch wird bildhaft und poetisch','Ellipse: A wirkt ruhig und überlegt','Ironie: A meint eigentlich, B solle schweigen'],'Das angehängte „oder was?“ ist Umgangssprache und macht Druck. A hält die Stille nicht aus.'],
+ ['<p class="ln"><b>B:</b> Deckung hoch. Kinn runter. Immer.</p>',['Imperative in Ellipsen: knapper Befehlston, B tritt auf wie ein Trainer','Rhetorische Frage: B will keine Antwort','Jugendsprache: B passt sich A an','Satzabbruch: B ist unsicher'],'Kurze Befehle ohne vollständige Sätze wirken bestimmt. B übernimmt die Rolle des Lehrers.'],
+ ['<p class="ln"><b>B:</b> Das Leben ist kein Sparring, Junge.</p>',['Metapher aus der Boxsprache: Im Leben gibt es keinen Übungskampf, es wird ernst','Vergleich mit „wie“: B vergleicht zwei Sportarten','Ironie: B findet das Leben lustig','Imperativ: B verbietet A das Boxen'],'Sparring ist Übungskampf. Typisch: Boxsprache als Lebensweisheit.'],
+ ['<p class="ln">(B dreht sich zum Fenster und schweigt.)</p>',['Regieanweisung, nonverbale Kommunikation: B verweigert das Gespräch und schafft Distanz','Monolog: B spricht mit sich selbst','Rhetorische Frage: B fragt stumm','Ellipse: B spricht unvollständig'],'Abwenden und Schweigen sind Handlungen. Du zitierst die Regieanweisung und deutest sie wie Text.'],
+ ['<p class="ln"><b>A:</b> Klar, ich bin hier der Held vom Dienst.</p>',['Ironie: A verspottet die Lage und versteckt dahinter seine Unsicherheit','Metapher: A ist wirklich ein Held','Imperativ: A gibt einen Befehl','Wiederholung: A betont seine Stärke'],'A meint das Gegenteil von dem, was er sagt. Ironie ist oft Selbstschutz.'],
+ ['<p class="ln"><b>A:</b> Ich hab das nicht … also, ich mein … egal.</p>',['Satzabbrüche: A ist unsicher und weicht einem heiklen Thema aus','Ellipse als Befehl: A schafft Ordnung','Metapher: A spricht in Bildern','Ironie: A macht einen Witz'],'Abgebrochene Sätze zeigen, dass etwas nicht ausgesprochen wird. Frag: Was verschweigt er?'],
+ ['<p class="ln"><b>B:</b> Wer zuschlägt, weil er Angst hat, hat schon verloren.</p>',['Sentenz, eine allgemeine Lebensweisheit: B spricht als erfahrener Ratgeber','Umgangssprache: B klingt wie ein Jugendlicher','Rhetorische Frage: B erwartet keine Antwort','Satzabbruch: B weiß nicht weiter'],'Ein allgemeingültiger Satz wirkt wie eine Regel. B gibt Lebenserfahrung weiter.'],
+ ['<p class="ln"><b>A:</b> Ey, chill mal, Alter, ist doch voll easy.</p>',['Jugendsprache: charakterisiert A und zeigt den Abstand zu Bs Welt','Fachsprache: A erklärt etwas genau','Metapher: A spricht bildhaft über Kälte','Konjunktiv: A gibt fremde Rede wieder'],'Jugendwörter und Anglizismen zeigen Alter und Milieu. Frag: Was verrät die Sprache über die Beziehung?'],
+ ['<p class="ln"><b>B:</b> Hast du Angst?<br><b>A:</b> Ich? Nie.<br><b>B:</b> Hast du Angst?</p>',['Wiederholung: B lässt nicht locker und entlarvt As Ausweichen','Ironie: B macht sich lustig','Ellipse: B ist zu müde für ganze Sätze','Metapher: Angst steht für etwas anderes'],'Die wörtlich wiederholte Frage zeigt: B glaubt die Antwort nicht. Ein Machtmittel im Gespräch.'],
+ ['<p class="ln">B fragt nach dem Diebstahl. A erzählt ausführlich vom letzten Fußballspiel.</p>',['Gesprächsstrategie Ausweichen durch Themenwechsel: A will das unangenehme Thema vermeiden','Gesprächsstrategie Provokation: A will B wütend machen','Gesprächsstrategie Belehren: A erklärt B die Welt','Gesprächsstrategie Zustimmen: A gibt B recht'],'Ein Themenwechsel ist eine Strategie. Frag immer: Was will die Figur erreichen oder vermeiden?'],
+ ['<p class="ln">(Pause. A legt den Pinsel weg.)</p>',['Regieanweisung mit Pause: markiert einen Wendepunkt, A wird ernst','Monolog: A spricht allein','Ellipse: A spricht verkürzt','Metapher: Der Pinsel steht für das Boxen'],'Pausen und eine unterbrochene Tätigkeit zeigen oft, dass sich das Gespräch dreht. Kandidat für den Wendepunkt.'],
+ ['<p class="ln"><b>Jojo:</b> „Also, bringen wir\'s hinter uns, ich streich dir die Bude“ (S. 7)</p><p class="note">Echtes Zitat, nach der Westermann-Ausgabe 2021. Seite in deiner Ausgabe prüfen.</p>',['Saloppe Umgangssprache und Duzen: Jojo hält Distanz und sieht die Arbeit als lästige Strafe','Höfliche Anrede: Jojo zeigt Respekt vor Leo','Metapher aus der Boxsprache: Jojo will kämpfen','Rhetorische Frage: Jojo erwartet keine Antwort'],'„Bude“ und „hinter uns bringen“ sind salopp, und er duzt einen fremden alten Mann. Das zeigt Desinteresse und Abstand.']].map(([q,o,x])=>({q,o,x}));
+const BBDI=[
+ ['Jojo will mit Leo am Anfang nichts zu tun haben. Er sagt: „Also, bringen wir\'s hinter uns, ich streich dir die Bude“ (S. 7).',3,'Behauptung und Beleg stehen da, aber es fehlt, was das Zitat zeigt. Ergänze: „Die saloppe Wendung zeigt, dass er die Arbeit nur als lästige Strafe sieht.“'],
+ ['Jojo will mit Leo am Anfang nichts zu tun haben. Das zeigt, dass er die Arbeit als Strafe sieht und Abstand hält.',2,'Die Deutung schwebt in der Luft. Es fehlt die Textstelle, auf die sie sich stützt.'],
+ ['„Also, bringen wir\'s hinter uns, ich streich dir die Bude“ (S. 7). Die saloppe Wendung zeigt, dass Jojo die Arbeit als lästige Strafe sieht.',1,'Das Zitat fällt vom Himmel. Erst kommt die Behauptung, die du belegen willst, zum Beispiel: „Zu Beginn hält Jojo Leo auf Abstand.“'],
+ ['Zu Beginn hält Jojo Leo auf Abstand. Das zeigt sich, als er ankündigt: „Also, bringen wir\'s hinter uns, ich streich dir die Bude“ (S. 7). Die saloppe Umgangssprache macht deutlich, dass er die Arbeit nur als lästige Pflicht sieht.',0,'Behauptung, Beleg mit Seite, Deutung des Wortlauts: so soll es sein.'],
+ ['Leo spielt am Anfang den Stummen. Er antwortet auf keine von Jojos Fragen (vgl. Szene 1). Leo ist halt komisch.',3,'„Leo ist halt komisch“ ist Wertung, keine Deutung. Besser: „Sein Schweigen wirkt wie ein Test: Er behält die Kontrolle und prüft, wer Jojo wirklich ist.“'],
+ ['Leo vertraut Jojo am Ende. Er schenkt ihm seine Boxhandschuhe (vgl. Szene 7). Damit gibt er symbolisch weiter, was ihn selbst ausgemacht hat: Mut, Disziplin und Fairness.',0,'Vollständig. Der sinngemäße Beleg mit „vgl.“ ist hier korrekt.'],
+ ['Leo ist am Anfang misstrauisch. Dadurch behält er die Kontrolle über das Gespräch und testet Jojo.',2,'Klingt klug, aber ohne Beleg bleibt es eine Behauptung. Zitiere eine Regieanweisung oder eine Stelle, an der er schweigt.']].map(([q,a,x])=>({q:'<p class="sx">'+q+'</p>',a,x}));
+const ZI=[
+ ['Welche Zitierweise ist korrekt?',['Jojo sagt: „Also, bringen wir\'s hinter uns, ich streich dir die Bude“ (S. 7).','Jojo sagt: "Also, bringen wir\'s hinter uns, ich streich dir die Bude". S. 7','Jojo sagt (S. 7) Also, bringen wir\'s hinter uns, ich streich dir die Bude.','Jojo sagt: „Also, bringen wir\'s hinter uns, ich streich dir die Bude.“ (Seite sieben)'],'Deutsche Anführungszeichen, Beleg in Klammern direkt nach dem Zitat, Satzpunkt nach der Klammer.'],
+ ['Du zitierst nur Anfang und Ende eines Satzes. Wie zeigst du die Lücke?',['[…]','(…)','einen Gedankenstrich','gar nicht, man lässt es einfach weg'],'Auslassungen stehen in eckigen Klammern mit drei Punkten.'],
+ ['Welcher Satz baut das Zitat grammatisch richtig ein?',['Jojo will die Arbeit schnell „hinter [sich] bringen“ (S. 7).','Jojo will die Arbeit schnell „bringen wir\'s hinter uns“ (S. 7).','Jojo will die Arbeit „Also, bringen wir\'s hinter uns“ schnell erledigen (S. 7).','Jojo will die Arbeit schnell hinter sich bringen „S. 7“.'],'Was du änderst, damit der Satz passt, setzt du in eckige Klammern.'],
+ ['Ein Zitat geht über Zeile 12 und 13. Wie gibst du das an?',['(Z. 12 f.)','(Z. 12 ff.)','(Z. 12-ff)','(Zeile 12 und folgende Zeilen)'],'f. heißt eine folgende Zeile, ff. mehrere folgende.'],
+ ['Du gibst eine Stelle mit eigenen Worten wieder. Wie belegst du sie?',['(vgl. S. 7)','„…“ (S. 7)','(S. 7, wörtlich)','gar nicht, nur wörtliche Zitate brauchen einen Beleg'],'Sinngemäße Wiedergaben belegst du mit „vgl.“.'],
+ ['In deinem Zitat steht selbst etwas in Anführungszeichen. Was nimmst du innen?',['halbe Anführungszeichen ‚…‘','normale „…“','runde Klammern','Kursivschrift'],'Zitat im Zitat: innen halbe Anführungszeichen.'],
+ ['Wie gehst du mit einer Regieanweisung um?',['Wie mit jedem Zitat: Wortlaut, Seite oder Zeile, dann deuten','Gar nicht, sie gehört nicht zum Text','Nur mit „Der Autor sagt …“','Immer als indirekte Rede im Konjunktiv'],'Regieanweisungen sind Teil des Textes und oft der beste Beleg für Gefühle.'],
+ ['Wie lang sollte ein Zitat sein?',['So kurz wie möglich: nur die Wörter, die du deutest','Möglichst eine ganze Replik, damit nichts fehlt','Mindestens drei Sätze','Die Länge ist egal'],'Kurze Zitate zwingen dich, genau zu deuten.'],
+ ['In welcher Zeitform schreibst du die Analyse?',['Präsens','Präteritum','Perfekt','Futur'],'Präsens. Was vor der Szene passiert ist, im Perfekt.'],
+ ['Wer „sagt“ in deiner Analyse etwas?',['Die Figur: „Leo erwidert …“','Der Autor: „Lutz Hübner sagt …“','Der Erzähler: „Der Erzähler beschreibt …“','Der Schauspieler: „Der Schauspieler ruft …“'],'Ein Drama hat keinen Erzähler. Die Figuren sprechen.']].map(([q,o,x])=>({q:'<p>'+q+'</p>',o,x}));
+const KJ=[
+ ['Leo: „Ich <u>bin</u> zu alt für so was.“','Leo sagt, er','zu alt für so was.',['sei'],'sein wird zu „er sei“.'],
+ ['Jojo: „Ich <u>habe</u> meine Clique angelogen.“','Jojo gibt zu, er','seine Clique angelogen.',['habe'],'haben wird zu „er habe“.'],
+ ['Leo: „Ich <u>kann</u> das allein.“','Leo behauptet, er','das allein.',['koenne'],'können wird zu „er könne“.'],
+ ['Jojo: „Ich <u>will</u> kein Feigling sein.“','Jojo sagt, er','kein Feigling sein.',['wolle'],'wollen wird zu „er wolle“.'],
+ ['Leo: „Ich <u>muss</u> hier raus.“','Leo sagt, er','hier raus.',['muesse'],'müssen wird zu „er müsse“.'],
+ ['Jojo: „Ich <u>weiß</u> nicht, was ich tun soll.“','Jojo sagt, er','nicht, was er tun solle.',['wisse'],'wissen wird zu „er wisse“.'],
+ ['Leo: „Ich <u>gehe</u> nicht zurück ins Bett.“','Leo erklärt, er','nicht zurück ins Bett.',['gehe'],'Stamm plus e: er gehe.'],
+ ['Jojo: „Wir <u>haben</u> keine Zeit mehr.“','Jojo sagt, sie','keine Zeit mehr.',['haetten'],'„sie haben“ sieht aus wie der Indikativ. Dann nimmst du den Konjunktiv II: sie hätten.'],
+ ['Leo: „Die Pfleger <u>kommen</u> gleich.“','Leo warnt, die Pfleger','gleich.',['kaemen'],'„sie kommen“ wäre Indikativ, also Konjunktiv II: kämen. Umschreibung: würden gleich kommen.'],
+ ['Leo: „Du <u>bist</u> kein Feigling.“','Leo sagt, Jojo','kein Feigling.',['sei'],'Aus „du“ wird in der indirekten Rede die dritte Person: Jojo sei.']].map(([q,pre,post,a,x])=>({q:'<p class="ln">'+q+'</p>',pre,post,a,x}));
+const FG=[
+ ['Leo war früher Profiboxer.',0,'Stimmt, bekannt als „der rote Leo“.'],
+ ['Jojo hat das Mofa selbst gestohlen.',1,'Stimmt nicht. Er hat die Schuld für einen anderen auf sich genommen.'],
+ ['Das Stück spielt in Leos Zimmer in einem Altenheim.',0,'Stimmt. Ein Raum, zwei Figuren: ein Kammerspiel.'],
+ ['Leo redet von Anfang an offen mit Jojo.',1,'Stimmt nicht. Anfangs stellt er sich stumm.'],
+ ['Jojo ist im Heim, weil er Sozialstunden ableisten muss.',0,'Stimmt. Er soll Leos Zimmer streichen.'],
+ ['Neben Leo und Jojo treten viele weitere Figuren auf.',1,'Stimmt nicht. Es ist ein Zwei-Personen-Stück; andere werden nur erwähnt.'],
+ ['Leo will das Heim verlassen.',0,'Stimmt. Die Flucht zieht sich durch das Stück.'],
+ ['Leo rät Jojo, sich mit Gewalt zu rächen.',1,'Stimmt nicht. Leo setzt auf Mut und Fairness statt Rache.'],
+ ['Am Ende bekommt Jojo Leos Boxhandschuhe.',0,'Stimmt. Ein Symbol der Weitergabe.'],
+ ['Das Stück wurde 1996 im GRIPS Theater Berlin uraufgeführt.',0,'Stimmt.'],
+ ['Jojo und Leo sind miteinander verwandt.',1,'Stimmt nicht. Sie sind sich völlig fremd, als sie sich treffen.'],
+ ['Boxen steht im Stück auch für Regeln, Fairness und Haltung im Leben.',0,'Stimmt. Das ist einer der wichtigsten Deutungsansätze.']].map(([q,a,x])=>({q:'<p class="sx">'+q+'</p>',a,x}));
+const DR={
+ an:{n:'Analyse oder Nacherzählung?',s:'Erkenne, was deutet und was nur erzählt',type:'mc',fixed:['Nacherzählung','Analyse','Bloße Meinung'],items:AN,ask:'Was ist dieser Satz?'},
+ mw:{n:'Mittel und Wirkung',s:'Sprachliches Mittel erkennen und deuten',type:'mc',items:MW,ask:'Welches Mittel, und was bewirkt es?',note:'Übungssätze mit A (Jugendlicher) und B (alter Mann) sind frei formuliert und stammen nicht aus dem Stück. Nicht in der Arbeit zitieren.'},
+ bbd:{n:'BBD-Check',s:'Behauptung, Beleg, Deutung: Was fehlt?',type:'mc',fixed:['vollständig','Behauptung fehlt','Beleg fehlt','Deutung fehlt'],items:BBDI,ask:'Ist dieser Absatz vollständig?'},
+ zi:{n:'Richtig zitieren',s:'Klammern, Auslassungen, Zeilen',type:'mc',items:ZI},
+ kj:{n:'Indirekte Rede',s:'Konjunktiv I für die Inhaltsangabe',type:'type',items:KJ,ask:'Setz die Form der indirekten Rede ein.',note:'Übungssätze, frei formuliert.'},
+ fc:{n:'Fachbegriffe',s:'Karteikasten mit vier Fächern',type:'cards'},
+ rf:{n:'Handlung ordnen',s:'Sieben Szenen in die richtige Reihenfolge',type:'order'},
+ fg:{n:'Figuren-Check',s:'Stimmt das? Leo, Jojo, Stück',type:'mc',fixed:['stimmt','stimmt nicht'],items:FG}};
+const RASTER=[
+ {id:'einl',n:'Einleitung und Einordnung',max:4,d:'Basissatz (Titel, Autor, Textsorte, Thema), Einordnung der Szene in die Handlung, Deutungshypothese'},
+ {id:'inh',n:'Inhalt der Szene',max:3,d:'knapp, in Sinnabschnitten, Präsens, eigene Worte, keine wörtliche Rede'},
+ {id:'ana',n:'Gesprächsverlauf und Figuren',max:7,d:'Redeanteile, Wendepunkt, Gesprächsstrategien, Absichten und Gefühle der Figuren, Beziehung (Nähe, Distanz, Macht)'},
+ {id:'spr',n:'Sprache und Regieanweisungen',max:5,d:'sprachliche Mittel und Regieanweisungen erkannt UND in ihrer Wirkung gedeutet'},
+ {id:'bel',n:'Belege und Zitieren',max:4,d:'Aussagen mit Zitaten oder Verweisen belegt, korrekte Zitiertechnik mit Seite oder Zeile, Zitate gedeutet statt nur hingestellt'},
+ {id:'sch',n:'Schluss und Gesamtdeutung',max:3,d:'Ergebnisse gebündelt, Deutungshypothese aufgegriffen, Funktion der Szene im Stück'},
+ {id:'dar',n:'Darstellung und Sprache',max:4,d:'klarer Aufbau mit Absätzen, Fachbegriffe, sachlicher Stil, Präsens, Rechtschreibung und Grammatik'}];
+const MODES={ganz:{n:'Ganze Analyse',c:['einl','inh','ana','spr','bel','sch','dar']},einl:{n:'Einleitung',c:['einl','dar']},absatz:{n:'Hauptteil-Absätze',c:['ana','spr','bel','dar']},schluss:{n:'Schluss',c:['sch','dar']}};
+const CHK=['Präsens durchgehalten, Vorzeitiges im Perfekt','Jedes Zitat mit Seite oder Zeile','Jede Behauptung belegt und gedeutet','Fachbegriffe immer mit Wirkung','Wendepunkt benannt','Deutungshypothese im Schluss aufgegriffen','Absätze sichtbar, Rechtschreibung geprüft'];
+
+/* ---------- Speichern und Sync ---------- */
+let STARTED=false,DBREF=null,syncT=null,syncing=false,syncAgain=false;
+function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}syncQ()}
+function norm(){S.pl=S.pl&&typeof S.pl==='object'?S.pl:{};S.lt=S.lt&&typeof S.lt==='object'?S.lt:{};S.sc=S.sc&&typeof S.sc==='object'?S.sc:{};S.st=S.st&&typeof S.st==='object'?S.st:{};S.ez=S.ez&&typeof S.ez==='object'?S.ez:{};S.kr=Array.isArray(S.kr)?S.kr.filter(r=>r&&Array.isArray(r.crit)):[]}
+function mergeS(a,b){const o={...a,...b},nb=(b.at||0)>=(a.at||0);
+ o.date=(nb?b.date:a.date)||a.date||b.date||'';o.pl={...(a.pl||{})};for(const[k,v]of Object.entries(b.pl||{}))o.pl[k]=o.pl[k]||v;
+ o.lt=nb?{...(a.lt||{}),...(b.lt||{})}:{...(b.lt||{}),...(a.lt||{})};o.st=nb?{...(a.st||{}),...(b.st||{})}:{...(b.st||{}),...(a.st||{})};
+ for(const f of['sc','ez']){o[f]={};const A=a[f]||{},B=b[f]||{};for(const k of new Set([...Object.keys(A),...Object.keys(B)]))o[f][k]=((B[k]||{}).t||0)>((A[k]||{}).t||0)?B[k]:A[k]}
+ const m=new Map();[...(a.kr||[]),...(b.kr||[])].forEach(r=>{if(r&&r.d)m.set(r.d,r)});o.kr=[...m.values()].sort((x,y)=>y.d-x.d).slice(0,8);
+ o.pr=nb?(b.pr||null):(a.pr||null);o.at=Math.max(a.at||0,b.at||0);return o}
+function syncQ(){if(!DBREF)return;clearTimeout(syncT);syncT=setTimeout(syncPush,1500)}
+async function syncPush(){if(!DBREF)return;if(syncing){syncAgain=true;return}syncing=true;try{await DBREF.set({s:JSON.parse(JSON.stringify(S)),at:Date.now()})}catch(e){if(e&&['invalid_argument','revoked','not_granted'].includes(e.code))DBREF=null}finally{syncing=false;if(syncAgain){syncAgain=false;syncQ()}}}
+async function syncPull(){if(!DBREF)return;for(let i=0;i<50&&!STARTED;i++)await new Promise(r=>setTimeout(r,100));
+ try{const sn=await DBREF.get();const r=sn.exists&&sn.data()&&sn.data().s;if(r&&typeof r==='object'){const before=JSON.stringify(S);S=mergeS(S,r);norm();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(JSON.stringify(S)!==before)refresh()}syncQ()}catch(e){}}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const[db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
+ DBREF=db.doc('data/users/'+id+'/deutsch-boxer');await syncPull();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncPull()})}catch(e){}})();
+
+/* ---------- Lernstand ---------- */
+const stv=k=>avg((S.st[k]||[]).slice(-3));
+function scFill(n){const x=S.sc[n]||{};return['s','si','ve','w','z'].filter(f=>String(x[f]||'').trim()).length+(x.n?1:0)}
+const scDone=()=>avg([1,2,3,4,5,6,7].map(n=>scFill(n)/6));
+const ltM=()=>avg(CARDS.map(c=>(S.lt[c.id]||0)/3));
+const kiC=ids=>avg(S.kr.slice(0,3).flatMap(r=>r.crit.filter(c=>ids.includes(c.id)).map(c=>c.p/c.max)));
+const kiG=()=>avg(S.kr.filter(r=>r.mode==='ganz').slice(0,3).map(r=>r.pct));
+function comp(){return[
+ {n:'Stückwissen',v:.25*stv('rf')+.25*stv('fg')+.5*scDone()},
+ {n:'Fachbegriffe',v:ltM()},
+ {n:'Analysieren',v:.6*avg([stv('an'),stv('mw'),stv('bbd')])+.4*kiC(['ana','spr'])},
+ {n:'Zitieren und Grammatik',v:.7*avg([stv('zi'),stv('kj')])+.3*kiC(['bel','dar'])},
+ {n:'Schreiben',v:kiG()}]}
+function noteOf(p){const B=[.85,.7,.55,.4,.2,0];let n=B.findIndex(b=>p>=b)+1;if(n<1)n=6;if(n===6)return'6';const lo=B[n-1],hi=n===1?1:B[n-2],t=(p-lo)/(hi-lo);return n+(t>=2/3?'+':t<1/3?'−':'')}
+const pc=v=>Math.round(v*100)+' %';
+
+/* ---------- Start ---------- */
+const DAY=864e5;
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function pDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+const dfmt=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'numeric'});
+function renderPlan(){const ex=pDate(S.date),t=today();let days=ex?Math.round((ex-t)/DAY):null;
+ $('#cd').innerHTML=days==null?'Trag das Datum der Arbeit ein, dann verteilt sich der Plan auf die Tage bis dahin.':days>1?'Noch <b>'+days+'</b> Tage. Eine Runde pro Lerntag, die letzte am Tag vor der Arbeit.':days===1?'<b>Morgen</b> ist die Arbeit. Runde 7 heute, dann früh schlafen.':days===0?'<b>Heute</b> ist die Arbeit. Du schaffst das.':'Die Arbeit ist vorbei. Für die nächste: neues Datum eintragen.';
+ $('#plan').innerHTML=PLAN.map((r,i)=>{const id='r'+(i+1),done=!!S.pl[id];let when='';
+  if(days>0){const di=days>=7?Math.round(i*(days-1)/6):Math.floor(i*days/7),d=new Date(t.getTime()+di*DAY);when=di===0?'<span class="now">heute</span>':dfmt(d)}
+  return`<li class="rd${done?' done':''}"><button class="chk" data-pl="${id}" aria-pressed="${done}" aria-label="Runde ${i+1} erledigt">${done?'✓':i+1}</button><div><b>Runde ${i+1}: ${r.t}</b> <span class="meta">${r.m} Minuten${when?', '+when:''}</span></div><div class="todo">${r.d.map(([l,k,v])=>`<button class="chip" ${k==='d'?'data-drill':'data-go'}="${v}">${l}</button>`).join('')}</div></li>`}).join('')}
+function renderLS(){const c=comp(),g=avg(c.map(x=>x.v));$('#gt').textContent=pc(g);
+ $('#ls').innerHTML=c.map(x=>`<div class="bar"><span>${x.n}</span><b>${pc(x.v)}</b><div class="tr"><i style="width:${Math.round(x.v*100)}%"></i></div></div>`).join('');
+ const k=S.kr[0];$('#lastk').textContent=k?'Letzte Korrektur: '+MODES[k.mode].n+(k.n?', Szene '+k.n:'')+', '+fz(k.sum)+' von '+k.max+' Punkten'+(k.mode==='ganz'?', Note '+k.note:''):'Schreiben zählt erst, wenn die KI-Lehrkraft eine ganze Analyse bewertet hat.'}
+let ringDrawn=false;
+function drawRing(){const s=$('#ring');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const L=40,R=22,T=16,col0=(W-L-R)/7,wide=col0>=88,B=wide?64:42,fw=W-L-R,fh=H-T-B,col=fw/7;
+ const X=i=>L+col*(i+.5),Y=v=>T+20+(fh-40)*(1-(v-1)/4);
+ let h=`<rect x="${L-11}" y="${T-6}" width="${fw+22}" height="${fh+12}" rx="10" fill="none" stroke="var(--jo)" stroke-width="3"/><rect x="${L-5}" y="${T-2}" width="${fw+10}" height="${fh+4}" rx="7" fill="none" stroke="var(--rope)" stroke-width="2"/><rect x="${L}" y="${T}" width="${fw}" height="${fh}" rx="4" fill="var(--floor)"/>`;
+ for(let i=1;i<7;i+=2)h+=`<rect x="${L+col*i}" y="${T}" width="${col}" height="${fh}" fill="var(--floor2)"/>`;
+ for(let v=1;v<=5;v++)h+=`<line x1="${L}" x2="${L+fw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rope)" stroke-dasharray="2 7"/>`;
+ [[L-11,T-6,'var(--jo)'],[L+fw+11,T-6,'var(--post)'],[L-11,T+fh+6,'var(--post)'],[L+fw+11,T+fh+6,'var(--leo)']].forEach(([x,y,c])=>h+=`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`);
+ h+=`<text class="ax" text-anchor="middle" transform="translate(${L-24},${T+fh/2}) rotate(-90)">fremd → vertraut</text>`;
+ SCENES.forEach((sc,i)=>{h+=`<text x="${X(i)}" y="${T+fh+26}" text-anchor="middle">${wide?'Runde '+(i+1):i+1}</text>`;if(wide)h+=`<text class="tt" x="${X(i)}" y="${T+fh+46}" text-anchor="middle">${esc(sc.t)}</text>`});
+ const pts=NV.map((v,i)=>[X(i),Y(v)]);
+ h+=`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="var(--leo)" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round" pathLength="1" class="${ringDrawn?'':'drawn'}"/>`;
+ h+=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--floor)" stroke="var(--leo)" stroke-opacity=".7" stroke-width="2"/>`).join('');
+ const me=[];for(let i=0;i<7;i++){const v=(S.sc[i+1]||{}).n;if(v)me.push([X(i),Y(v),v])}
+ if(me.length>1)h+=`<path d="M${me.map(p=>p[0]+' '+p[1]).join('L')}" fill="none" stroke="var(--jo)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ h+=me.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--jo)" stroke="var(--floor)" stroke-width="2.5"/>`).join('');
+ for(let i=0;i<7;i++)h+=`<rect data-ring="${i+1}" x="${L+col*i}" y="${T}" width="${col}" height="${fh+B-6}" fill="transparent"><title>Runde ${i+1}: ${esc(SCENES[i].t)}</title></rect>`;
+ s.innerHTML=h;ringDrawn=true}
+const ringRO=new ResizeObserver(()=>drawRing());ringRO.observe($('#ring'));
+$('#ring').addEventListener('click',e=>{const r=e.target.closest('[data-ring]');if(r)go('sz-'+r.dataset.ring)});
+function dash(){renderPlan();renderLS();drawRing();renderDrills()}
+
+/* ---------- Stück: Steckbriefe ---------- */
+function renderScenes(){const box=$('#scenes');if(box.contains(document.activeElement))return;const open=new Set($$('.sz[open]',box).map(d=>d.id));
+ box.innerHTML=SCENES.map((s,i)=>{const n=i+1,x=S.sc[n]||{},f=scFill(n),v=k=>esc(x[k]||'');
+  return`<details class="sz" id="sz-${n}"${open.has('sz-'+n)?' open':''}><summary><span class="rn">${n}</span><span class="st"><b>${esc(s.t)}</b><span>${esc(s.k)}</span></span><span class="fill${f===6?' full':''}">${f}/6</span></summary>
+  <div class="szb"><p class="fn"><b>Funktion, Deutungsvorschlag:</b> ${esc(s.f)}<br><b>Schwerpunkt für die Analyse:</b> ${esc(s.fo)}</p>
+  <div class="sbf"><label>Seiten in deinem Buch<input type="text" data-scn="${n}" data-f="s" value="${v('s')}" placeholder="z. B. S. 7–15"></label>
+  <label>Situation: wer, wo, was?<textarea data-scn="${n}" data-f="si" rows="2">${v('si')}</textarea></label>
+  <label class="w">Gesprächsverlauf in Sinnabschnitten, mit Zeilen<textarea data-scn="${n}" data-f="ve" rows="3" placeholder="Z. 1–14: …">${v('ve')}</textarea></label>
+  <label>Wendepunkt, mit Zeile<textarea data-scn="${n}" data-f="w" rows="2">${v('w')}</textarea></label>
+  <label>Schlüsselzitat mit Seite oder Zeile<textarea data-scn="${n}" data-f="z" rows="2">${v('z')}</textarea></label>
+  <div class="nv"><span>Nähe zwischen Leo und Jojo am Ende der Szene</span><div class="nvb">${[1,2,3,4,5].map(k=>`<button data-nv="${k}" data-scn="${n}" aria-pressed="${x.n===k}" aria-label="Nähe ${k}">${k}</button>`).join('')}</div><span class="small">1 fremd, 5 vertraut</span></div></div></div></details>`}).join('')}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.scn&&t.dataset.f){const n=t.dataset.scn;S.sc[n]={...(S.sc[n]||{}),[t.dataset.f]:t.value.slice(0,2000),t:Date.now()};save();const f=scFill(n),b=t.closest('.sz').querySelector('.fill');b.textContent=f+'/6';b.classList.toggle('full',f===6)}
+ if(t.id==='k-tx'||t.id==='p-tx'){try{const d=JSON.parse(localStorage.getItem(DKEY)||'{}');d[t.id]=t.value;localStorage.setItem(DKEY,JSON.stringify(d))}catch(_){}upState()}});
+
+/* ---------- Training ---------- */
+let Q=null;
+function renderDrills(){const cur=Q&&Q.id;$('#drills').innerHTML=Object.entries(DR).map(([id,d])=>{const v=id==='fc'?ltM():stv(id),has=id==='fc'?Object.keys(S.lt).length:(S.st[id]||[]).length;return`<button class="dr" data-drill="${id}" aria-current="${cur===id}"><b>${d.n}</b><span>${d.s}</span><em>${has?pc(v):'neu'}</em></button>`}).join('')}
+function startDrill(id,only){const d=DR[id];if(!d)return;
+ if(d.type==='mc'){const base=only||d.items;Q={id,type:'mc',items:shuf(base).map(it=>({src:it,q:it.q,x:it.x,opts:d.fixed?d.fixed.map((t,i)=>({t,c:i===it.a})):shuf(it.o.map((t,i)=>({t,c:i===0})))})),i:0,ok:0,wrong:[],ans:null}}
+ else if(d.type==='type')Q={id,type:'type',items:shuf(only||d.items).map(it=>({src:it,...it})),i:0,ok:0,wrong:[],ans:null};
+ else if(d.type==='order')Q={id,type:'order',pool:shuf(SCENES.map((s,i)=>({t:s.e,i}))),pick:[],done:false};
+ else{const c=shuf(CARDS).sort((a,b)=>(S.lt[a.id]||0)-(S.lt[b.id]||0)).slice(0,10);Q={id,type:'cards',items:c,i:0,flip:false,ok:0}}
+ renderQ();renderDrills()}
+function qHead(d,i,n){return`<div class="qh"><h3>${d.n}</h3><span class="qc">${n?(Math.min(i+1,n))+' von '+n:''}</span></div><div class="pbar"><i style="width:${n?Math.round(i/n*100):0}%"></i></div>`}
+function finish(pct){if(Q.rec)return;Q.rec=true;S.st[Q.id]=(S.st[Q.id]||[]).concat(Math.round(pct*100)/100).slice(-5);save();dash()}
+function renderQ(){const p=$('#player'),d=DR[Q.id];let h='';
+ if(Q.type==='mc'||Q.type==='type'){const n=Q.items.length;
+  if(Q.i>=n){const pct=Q.ok/n;finish(pct);p.innerHTML=qHead(d,n,n)+`<div class="tot"><b>${Q.ok}/${n}</b><span class="small">${pct>=.9?'Stark. Morgen nochmal, dann sitzt es.':pct>=.6?'Gut. Die falschen gleich nochmal.':'Lies die Erklärungen und wiederhol die falschen.'}</span></div><div class="act"><button class="btn red" id="qagain">Nochmal, neu gemischt</button>${Q.wrong.length?'<button class="btn ghost" id="qwrong">Nur die falschen ('+Q.wrong.length+')</button>':''}</div>`;return}
+  const it=Q.items[Q.i];h=qHead(d,Q.i,n)+`<div class="qt">${it.q}</div>${d.ask?`<p class="ask">${d.ask}</p>`:''}`;
+  if(Q.type==='mc'){h+=`<div class="opts${d.fixed?' row':''}">${it.opts.map((o,j)=>{let c='';if(Q.ans!=null){if(o.c)c=' ok';else if(j===Q.ans)c=' bad'}return`<button class="opt${c}" data-o="${j}"${Q.ans!=null?' disabled':''}>${o.t}</button>`}).join('')}</div>`}
+  else{h+=`<div class="kj"><span>${it.pre}</span><input type="text" id="kjin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verbform"${Q.ans!=null?' disabled value="'+esc(Q.ans.v)+'"':''}><span>${it.post}</span></div>`;if(Q.ans==null)h+=`<div class="act"><button class="btn" id="kjgo">Prüfen</button></div>`}
+  if(Q.ans!=null){const ok=Q.type==='mc'?it.opts[Q.ans].c:Q.ans.ok;h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Richtig.':'Nicht ganz.'+(Q.type==='type'?' Richtig: '+esc(Q.items[Q.i].a[0].replace('oe','ö').replace('ue','ü').replace('ae','ä')):'')}</b>${it.x}</div><div class="act"><button class="btn red" id="qnext">${Q.i+1<n?'Weiter':'Auswertung'}</button></div>`}
+  if(d.note)h+=`<p class="note">${d.note}</p>`;p.innerHTML=h;const k=$('#kjin');if(k&&!k.disabled)k.focus({preventScroll:true});return}
+ if(Q.type==='order'){const n=SCENES.length;h=qHead(d,Q.pick.length,n)+`<p class="ask">${Q.done?'Auswertung':'Tipp die Ereignisse in der richtigen Reihenfolge an.'}</p><ol class="ord">${Q.pick.map((x,j)=>`<li class="${Q.done?(x.i===j?'ok':'bad'):''}"><span>${esc(x.t)}${Q.done&&x.i!==j?'<small>gehört an Stelle '+(x.i+1)+'</small>':''}</span></li>`).join('')}</ol>`;
+  if(!Q.done){h+=`<div class="pool">${Q.pool.filter(x=>!Q.pick.includes(x)).map(x=>`<button class="opt" data-pk="${x.i}">${esc(x.t)}</button>`).join('')}</div><div class="act"><button class="btn ghost" id="ordundo"${Q.pick.length?'':' disabled'}>Letzten zurück</button>${Q.pick.length===n?'<button class="btn red" id="ordchk">Prüfen</button>':''}</div>`}
+  else{const ok=Q.pick.filter((x,j)=>x.i===j).length;h+=`<div class="act"><b style="font-size:20px">${ok} von ${n} an der richtigen Stelle</b><button class="btn red" id="qagain">Nochmal</button></div>`}
+  h+=`<p class="note">Reihenfolge nach Sekundärquellen. Prüf sie mit deinem Buch, falls deine Ausgabe anders zählt.</p>`;p.innerHTML=h;return}
+ const cnt=[0,1,2,3].map(b=>CARDS.filter(c=>(S.lt[c.id]||0)===b).length),n=Q.items.length;
+ h=qHead(d,Q.i,n)+`<div class="boxes">${['neu','1× gewusst','2× gewusst','sitzt'].map((l,b)=>`<div><b>${cnt[b]}</b>${l}</div>`).join('')}</div>`;
+ if(Q.i>=n){finish(Q.ok/n);h+=`<div class="tot"><b>${Q.ok}/${n}</b><span class="small">gewusst. Was du nicht wusstest, kommt beim nächsten Mal zuerst.</span></div><div class="act"><button class="btn red" id="qagain">Nächste zehn Karten</button></div>`;p.innerHTML=h;return}
+ const c=Q.items[Q.i];h+=`<div class="fcard"><div class="term">${esc(c.t)}</div>${Q.flip?`<div class="def">${esc(c.d)}</div><div class="ex">${esc(c.x)}</div>`:'<div class="ex">Erklär es dir laut, dann aufdecken.</div>'}</div><div class="act">${Q.flip?'<button class="btn" data-cr="1">Wusste ich</button><button class="btn ghost" data-cr="0">Noch nicht</button>':'<button class="btn red" id="cflip">Aufdecken</button>'}</div>`;p.innerHTML=h}
+const nz=s=>String(s||'').toLowerCase().trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!,]$/,'').replace(/\s+/g,' ');
+function kjCheck(){const i=$('#kjin');if(!i||Q.ans!=null)return;const it=Q.items[Q.i],v=i.value.trim();if(!v)return;const ok=it.a.includes(nz(v));Q.ans={v,ok};if(ok)Q.ok++;else Q.wrong.push(it.src);renderQ()}
+$('#player').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!Q)return;
+ if(t.dataset.o!=null&&Q.ans==null){const j=+t.dataset.o,it=Q.items[Q.i];Q.ans=j;if(it.opts[j].c)Q.ok++;else Q.wrong.push(it.src);renderQ();$('#qnext')?.focus({preventScroll:true});return}
+ if(t.id==='qnext'){Q.i++;Q.ans=null;renderQ();return}
+ if(t.id==='kjgo'){kjCheck();return}
+ if(t.id==='qagain'){startDrill(Q.id);return}
+ if(t.id==='qwrong'){startDrill(Q.id,Q.wrong);return}
+ if(t.dataset.pk!=null){const x=Q.pool.find(y=>y.i===+t.dataset.pk);if(x&&!Q.pick.includes(x))Q.pick.push(x);renderQ();return}
+ if(t.id==='ordundo'){Q.pick.pop();renderQ();return}
+ if(t.id==='ordchk'){Q.done=true;finish(Q.pick.filter((x,j)=>x.i===j).length/SCENES.length);renderQ();return}
+ if(t.id==='cflip'){Q.flip=true;renderQ();return}
+ if(t.dataset.cr!=null){const c=Q.items[Q.i],k=t.dataset.cr==='1';S.lt[c.id]=k?Math.min(3,(S.lt[c.id]||0)+1):0;if(k)Q.ok++;save();Q.i++;Q.flip=false;renderQ();renderDrills();renderLS()}});
+$('#player').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kjin'){e.preventDefault();kjCheck()}else if(e.key==='Enter'&&e.target.id==='qnext'){}});
+
+/* ---------- Claude: Fotos und Korrektur ---------- */
+let SMP=null,IMG=false,FMAX=4,FTYPES=['image/jpeg','image/png','image/webp','image/gif'],CTL=null,CUR='',tick=null;
+const UP={k:[],e:[],p:[]};
+const FERR={rate_limited:'Gerade zu viele Anfragen. Versuch es in ein paar Minuten nochmal.',image_rejected:'Ein Foto ging nicht durch. JPG oder PNG nehmen, nicht riesig.',refused:'Claude konnte das nicht auswerten. Schärfere Fotos, eine Seite pro Bild.',empty_completion:'Claude konnte das nicht auswerten. Schärfere Fotos, eine Seite pro Bild.',invalid_json:'Die Antwort kam unvollständig an. Bitte nochmal tippen.',session_expired:'Bitte bei Claude neu anmelden und nochmal versuchen.',prompt_too_large:'Zu viel auf einmal. Weniger Fotos oder kürzerer Text.'};
+const FOFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'];
+const msg=(k,t)=>{const m=$('#'+k+'-msg');if(m)m.textContent=t};
+function upThumbs(k){const c=$('#'+k+'-th');c.innerHTML='';UP[k].forEach((f,i)=>{const d=document.createElement('div');d.className='th';const im=document.createElement('img');im.alt='Foto '+(i+1);if(f.url)im.src=f.url;const b=document.createElement('button');b.type='button';b.dataset.rm=k+':'+i;b.setAttribute('aria-label','Foto '+(i+1)+' entfernen');b.textContent='×';d.append(im,b);c.append(d)});upState()}
+function upAdd(k,list){if(!IMG)return;let skip=0;for(const f of list){if(UP[k].length>=FMAX||!FTYPES.includes(f.type)){skip++;continue}const it={f,url:''};UP[k].push(it);const r=new FileReader();r.onload=()=>{it.url=r.result;upThumbs(k)};r.readAsDataURL(f)}
+ upThumbs(k);msg(k,skip?(UP[k].length>=FMAX?'Höchstens '+FMAX+' Fotos auf einmal.':'Nur JPG, PNG, WebP oder GIF.'):UP[k].length+(UP[k].length>1?' Fotos':' Foto')+' bereit.')}
+function upState(){const tx=k=>($('#'+k+'-tx')?.value||'').trim();
+ $('#k-go').disabled=!SMP||!!CTL||(!tx('k')&&!UP.k.length);$('#e-go').disabled=!SMP||!IMG||!!CTL||!UP.e.length;$('#p-go').disabled=!SMP||!!CTL||(!tx('p')&&!UP.p.length);
+ for(const k of['k','e','p']){$('#'+k+'-stop').hidden=CUR!==k;$('#'+k+'-drop').classList.toggle('off',!IMG||!!CTL)}}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.up;if(k&&e.target.files){upAdd(k,e.target.files);e.target.value=''}});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.drop'))e.preventDefault()});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('.drop');if(d){e.preventDefault();const k=d.id.split('-')[0];if(!CTL&&e.dataTransfer)upAdd(k,e.dataTransfer.files)}});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r&&!CTL){const[k,i]=r.dataset.rm.split(':');UP[k].splice(+i,1);upThumbs(k)}});
+function aiErr(k,e){const c=e&&e.code;if(c==='cancelled'||(e&&e.name==='AbortError'))msg(k,'Abgebrochen.');else if(FOFF.includes(c)){msg(k,'Die KI-Lehrkraft ist hier nicht freigegeben. Alle Übungen funktionieren trotzdem.')}else msg(k,FERR[c]||'Die Verbindung ist abgebrochen. Versuch es nochmal.')}
+async function ask(k,prompt,files,label){const ctl=CTL=new AbortController(),t0=Date.now();CUR=k;let wr=false;upState();
+ const tk=()=>msg(k,(wr?'Schreibt die Auswertung':label)+' … '+Math.round((Date.now()-t0)/1e3)+' s');tk();clearInterval(tick);tick=setInterval(tk,1000);
+ const op={signal:ctl.signal,onText:()=>{wr=true}};if(IMG&&files.length)op.images=files.map(x=>x.f);
+ try{return await SMP.json(prompt,op)}
+ finally{clearInterval(tick);CTL=null;CUR='';upState()}}
+function gPrompt(o){const cr=MODES[o.mode].c.map(id=>RASTER.find(r=>r.id===id));
+ return['Du bist eine erfahrene, faire Deutschlehrkraft und korrigierst die Szenenanalyse eines Schülers der 8. Klasse.','Werk: '+CTX,
+ 'Analysierte Szene: '+(o.n?'Szene '+o.n+' („'+SCENES[o.n-1].t+'“)'+(o.pg?', '+o.pg:''):'nicht angegeben')+'.',
+ 'Bewertet wird: '+MODES[o.mode].n+'.'+(o.task?' Aufgabenstellung: '+o.task:''),
+ o.text?'Getippter Text des Schülers zwischen <<< und >>>:\n<<<\n'+o.text+'\n>>>':'',
+ o.nimg?'Dazu '+o.nimg+' Foto(s). Handschrift ist Text des Schülers, in der Reihenfolge der Fotos. Gedruckte Buchseiten zeigen die Szene; nutze sie, um Zitate und Seiten- oder Zeilenangaben zu prüfen.':'',
+ 'Bewertungsraster, Punkte in 0,5er-Schritten:',...cr.map(c=>'- '+c.id+': '+c.n+' (max. '+c.max+'): '+c.d),
+ 'Regeln:','1. Bewerte nur, was wirklich dasteht. Erfinde keine Zitate aus dem Stück. Ohne Buchseiten prüfst du nur die Zitiertechnik, nicht den Wortlaut.','2. Streng wie eine echte Lehrkraft, aber ermutigend. Flüchtigkeitsfehler kosten wenig, fehlende Deutung kostet viel. Nacherzählung statt Analyse kostet deutlich.','3. Begründe jede Punktzahl in einem Satz mit einem Beispiel aus dem Schülertext.','4. verbesserungen: genau 3, die wichtigste zuerst, jede mit einem konkreten Beispielsatz.','5. fehler: Sprachfehler mit Originalstelle und Korrektur (Rechtschreibung, Grammatik, Zeichensetzung, Tempus, Ausdruck, Zitierfehler), höchstens 12.','6. musterabsatz: Schreib den schwächsten Absatz des Schülers als vorbildlichen Absatz nach dem Muster Behauptung, Beleg, Deutung neu. Nutze nur Zitate, die im Schülertext oder auf den Buchfotos stehen.','7. Ist kein Schülertext lesbar, setze lesbar auf false.',
+ 'Antworte NUR mit JSON: {"lesbar":true,"kriterien":[{"id":"'+cr[0].id+'","punkte":3,"begruendung":"..."}],"staerken":["..."],"verbesserungen":[{"titel":"...","erklaerung":"...","beispiel":"..."}],"fehler":[{"stelle":"...","art":"Tempus","korrektur":"..."}],"musterabsatz":"...","fazit":"zwei Sätze an den Schüler, per du"}. Ein Eintrag in kriterien für jede dieser ids: '+cr.map(c=>c.id).join(', ')+'.'].filter(Boolean).join('\n')}
+const str=(x,n)=>x==null?'':String(x).slice(0,n);
+function normG(j,o){if(!j||j.lesbar===false||!Array.isArray(j.kriterien))return null;const K=new Map(j.kriterien.filter(Boolean).map(c=>[String(c.id),c]));
+ const crit=MODES[o.mode].c.map(id=>{const r=RASTER.find(x=>x.id===id),c=K.get(id)||{};return{id,n:r.n,max:r.max,p:Math.round(Math.min(r.max,Math.max(0,parseFloat(String(c.punkte).replace(',','.'))||0))*2)/2,b:str(c.begruendung,400)}});
+ const sum=crit.reduce((a,c)=>a+c.p,0),max=crit.reduce((a,c)=>a+c.max,0),pct=max?sum/max:0;
+ return{d:Date.now(),mode:o.mode,n:o.n||0,probe:!!o.probe,sum,max,pct,note:noteOf(pct),crit,
+  st:(Array.isArray(j.staerken)?j.staerken:[]).slice(0,4).map(x=>str(x,300)),
+  vb:(Array.isArray(j.verbesserungen)?j.verbesserungen:[]).slice(0,3).map(v=>({t:str(v&&v.titel,120),e:str(v&&v.erklaerung,400),b:str(v&&v.beispiel,400)})),
+  fe:(Array.isArray(j.fehler)?j.fehler:[]).slice(0,12).map(f=>({s:str(f&&f.stelle,160),a:str(f&&f.art,40),k:str(f&&f.korrektur,200)})),
+  mu:str(j.musterabsatz,1500),fz:str(j.fazit,400)}}
+function renderG(r,out){const dt=new Date(r.d).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'});
+ out.innerHTML=`<div class="res"><div class="rh"><div class="score">${fz(r.sum)}<small>/${r.max}</small></div><div class="nt">${r.mode==='ganz'?`<b>Note ${esc(r.note)}</b>`:`<b>${pc(r.pct)}</b>`}<span>${esc(MODES[r.mode].n)}${r.n?', Szene '+r.n:''}${r.probe?', Probearbeit':''}, ${dt}</span></div><p>${esc(r.fz)}</p></div>
+ <div class="tw"><table class="rast stack"><thead><tr><th>Kriterium</th><th>Punkte</th><th>Begründung</th></tr></thead><tbody>${r.crit.map(c=>`<tr><td data-l="Kriterium"><b>${esc(c.n)}</b><div class="mb"><i style="width:${Math.round(c.p/c.max*100)}%"></i></div></td><td data-l="Punkte">${fz(c.p)} von ${c.max}</td><td data-l="Begründung">${esc(c.b)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="two"><div><h4>Das sitzt schon</h4><ul>${r.st.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Keine Angabe.</li>'}</ul></div><div><h4>Drei Dinge für die nächste Runde</h4><ol class="vb">${r.vb.map(v=>`<li><b>${esc(v.t)}</b>${esc(v.e)}${v.b?`<em>${esc(v.b)}</em>`:''}</li>`).join('')}</ol></div></div>
+ ${r.fe.length?`<h4>Sprachliche Fehler</h4><div class="tw"><table class="stack"><thead><tr><th>Deine Stelle</th><th>Art</th><th>Richtig</th></tr></thead><tbody>${r.fe.map(f=>`<tr><td data-l="Deine Stelle">${esc(f.s)}</td><td data-l="Art">${esc(f.a)}</td><td data-l="Richtig">${esc(f.k)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${r.mu?`<h4>So könnte dein schwächster Absatz klingen</h4><p class="mu">${esc(r.mu)}</p>`:''}
+ <p class="note">Bewertet nach einem typischen Raster für Klasse 8. Jede Lehrkraft gewichtet etwas anders; die Note ist eine Orientierung.</p></div>`}
+function renderHist(){const h=$('#hist');h.innerHTML=S.kr.length?S.kr.map((r,i)=>`<li><button data-hi="${i}"><span>${esc(MODES[r.mode].n)}${r.n?', Szene '+r.n:''}${r.probe?', Probearbeit':''}<br><span class="small">${new Date(r.d).toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'})}</span></span><span>${fz(r.sum)}/${r.max}</span><b>${r.mode==='ganz'?esc(r.note):pc(r.pct)}</b></button></li>`).join(''):'<li class="small">Noch keine Korrektur. Tipp einen Absatz ein oder fotografier dein Heft.</li>'}
+$('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-hi]');if(!b)return;const r=S.kr[+b.dataset.hi];if(!r)return;lm('k');renderG(r,$('#k-out'));$('#k-out').scrollIntoView({behavior:'smooth',block:'start'})});
+async function gradeRun(k,o,out){if(!SMP||CTL)return;const files=UP[k].slice();o.nimg=IMG?files.length:0;
+ try{const j=await ask(k,gPrompt(o),files,'Die KI-Lehrkraft liest');const r=normG(j,o);if(!r){msg(k,j&&j.lesbar===false?'Den Text konnte die KI nicht lesen. Schärferes Foto oder eintippen.':FERR.invalid_json);return null}
+  S.kr.unshift(r);S.kr=S.kr.slice(0,8);save();renderG(r,out);renderHist();dash();msg(k,'');out.scrollIntoView({behavior:'smooth',block:'start'});return r}
+ catch(e){aiErr(k,e);return null}}
+$('#k-go').addEventListener('click',()=>{const n=+$('#k-sc').value;gradeRun('k',{mode:$('#k-md').value,n,text:$('#k-tx').value.trim().slice(0,12000)},$('#k-out'))});
+for(const k of['k','e','p'])$('#'+k+'-stop').addEventListener('click',()=>CTL&&CTL.abort());
+
+/* Szene erschließen */
+function ePrompt(n){return['Du bist eine Deutschlehrkraft und bereitest eine Szene für einen Schüler der 8. Klasse auf. Werk: '+CTX,
+ 'Auf den Fotos stehen die Buchseiten einer Szene'+(n?' (laut Schüler Szene '+n+')':'')+'.',
+ 'Lies die Szene genau. Zitate MÜSSEN wörtlich aus den Fotos stammen. Gib Seite und Zeile an, soweit erkennbar; ohne Zeilenzählung schreib „S. x oben/Mitte/unten“. Erfinde nichts, was nicht auf den Fotos steht. Fehlen Teile der Szene, sag es im hinweis.',
+ 'Antworte NUR mit JSON: {"szene":"Szene 3","seiten":"S. 20–27","situation":"wer, wo, was in einem Satz","sinnabschnitte":[{"zeilen":"Z. 1–14","inhalt":"..."}],"wendepunkt":{"stelle":"Z. 30","erklaerung":"..."},"redeanteile":{"jojo":60,"leo":40,"deutung":"..."},"strategien":[{"figur":"Leo","strategie":"schweigt","beleg":"„…“ (Z. 3)","wirkung":"..."}],"sprache":[{"beleg":"„…“ (Z. 12)","mittel":"Ellipse","wirkung":"..."}],"regie":[{"beleg":"(…) (Z. 5)","deutung":"..."}],"beziehung":"...","hypothese":"ein Satz","leitfragen":["fünf Fragen, die der Schüler vor dem Aufdecken selbst beantwortet"],"hinweis":""}'].join('\n')}
+const arr=(x,n)=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'||typeof y==='string').slice(0,n):[];
+function normE(j){if(!j||typeof j!=='object')return null;const o=x=>x&&typeof x==='object'?x:{};const ra=o(j.redeanteile),wp=o(j.wendepunkt);
+ return{t:Date.now(),szene:str(j.szene,40),seiten:str(j.seiten,40),situation:str(j.situation,400),sa:arr(j.sinnabschnitte,12).map(x=>({z:str(x.zeilen,30),i:str(x.inhalt,300)})),wp:{s:str(wp.stelle,40),e:str(wp.erklaerung,400)},
+  ra:{j:Math.max(0,Math.min(100,parseFloat(ra.jojo)||0)),l:Math.max(0,Math.min(100,parseFloat(ra.leo)||0)),d:str(ra.deutung,300)},
+  stg:arr(j.strategien,8).map(x=>({f:str(x.figur,20),s:str(x.strategie,80),b:str(x.beleg,200),w:str(x.wirkung,300)})),
+  spr:arr(j.sprache,10).map(x=>({b:str(x.beleg,200),m:str(x.mittel,60),w:str(x.wirkung,300)})),
+  rg:arr(j.regie,8).map(x=>({b:str(x.beleg,200),d:str(x.deutung,300)})),bz:str(j.beziehung,500),hy:str(j.hypothese,300),lf:arr(j.leitfragen,6).map(x=>str(x,200)),hw:str(j.hinweis,300)}}
+function tbl(heads,rows){return rows.length?`<div class="tw"><table class="stack"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${heads[i]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+function renderE(r,n,show){const out=$('#e-out');if(!r){out.innerHTML='';return}const tot=r.ra.j+r.ra.l||1;
+ out.innerHTML=`<div class="res ez"><h4>${esc(r.szene||('Szene '+n))}${r.seiten?', '+esc(r.seiten):''}</h4><p>${esc(r.situation)}</p>${r.hw?`<p class="small">${esc(r.hw)}</p>`:''}
+ <h4>Erst selbst: Beantworte diese Fragen mit Stift</h4><ol>${r.lf.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <div class="act"><button class="btn red" id="ezshow"${show?' hidden':''}>Lösung aufdecken</button></div>
+ <div id="ezsol"${show?'':' hidden'}>
+  <h4>Sinnabschnitte</h4>${tbl(['Zeilen','Inhalt'],r.sa.map(x=>[x.z,x.i]))}
+  <h4>Wendepunkt${r.wp.s?' ('+esc(r.wp.s)+')':''}</h4><p>${esc(r.wp.e)}</p>
+  <h4>Redeanteile</h4><div class="share"><span style="width:${r.ra.j/tot*100}%;background:var(--jo)">Jojo ${Math.round(r.ra.j/tot*100)} %</span><span style="width:${r.ra.l/tot*100}%;background:var(--leo)">Leo ${Math.round(r.ra.l/tot*100)} %</span></div><p>${esc(r.ra.d)}</p>
+  <h4>Gesprächsstrategien</h4>${tbl(['Figur','Strategie','Beleg','Wirkung'],r.stg.map(x=>[x.f,x.s,x.b,x.w]))}
+  <h4>Sprache</h4>${tbl(['Beleg','Mittel','Wirkung'],r.spr.map(x=>[x.b,x.m,x.w]))}
+  <h4>Regieanweisungen</h4>${tbl(['Beleg','Deutung'],r.rg.map(x=>[x.b,x.d]))}
+  <h4>Beziehung</h4><p>${esc(r.bz)}</p><h4>Deutungshypothese</h4><p class="mu">${esc(r.hy)}</p>
+  ${n?`<div class="act"><button class="btn ghost" id="ezsb">Wendepunkt und Zitat in den Steckbrief übernehmen</button></div>`:''}
+  <p class="note">Zitate hat die KI von deinen Fotos abgelesen. Vor der Arbeit einmal mit dem Buch vergleichen.</p></div></div>`}
+$('#e-go').addEventListener('click',async()=>{if(!SMP||CTL)return;const n=+$('#e-sc').value;
+ try{const j=await ask('e',ePrompt(n),UP.e.slice(),'Die KI-Lehrkraft liest die Szene');const r=normE(j);if(!r||!r.sa.length){msg('e',FERR.invalid_json);return}if(n){S.ez[n]=r;save()}renderE(r,n,false);msg('e','');$('#e-out').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){aiErr('e',e)}});
+$('#e-out').addEventListener('click',e=>{if(e.target.id==='ezshow'){$('#ezsol').hidden=false;e.target.hidden=true}
+ if(e.target.id==='ezsb'){const n=+$('#e-sc').value,r=S.ez[n];if(!n||!r)return;const x={...(S.sc[n]||{})};const set=(f,v)=>{if(v&&!String(x[f]||'').trim())x[f]=v};
+  set('w',[r.wp.s,r.wp.e].filter(Boolean).join(': '));set('z',r.spr[0]?r.spr[0].b:'');set('ve',r.sa.map(s=>s.z+': '+s.i).join('\n'));set('si',r.situation);set('s',r.seiten);x.t=Date.now();S.sc[n]=x;save();renderScenes();dash();e.target.textContent='Übernommen, nur leere Felder';e.target.disabled=true}});
+$('#e-sc').addEventListener('change',()=>{const n=+$('#e-sc').value;renderE(n&&S.ez[n]?S.ez[n]:null,n,false)});
+
+/* ---------- Probearbeit ---------- */
+function taskTxt(n,pg){return`Analysiere die Szene ${n} „${SCENES[n-1].t}“${pg?' ('+pg+')':''} aus Lutz Hübners Jugendstück „Das Herz eines Boxers“.`}
+function taskHtml(n,pg){return`<b>${esc(taskTxt(n,pg))}</b><ol><li>Schreib eine Einleitung und ordne die Szene in den Handlungszusammenhang ein.</li><li>Gib den Inhalt der Szene knapp wieder.</li><li>Untersuche den Gesprächsverlauf, das Verhalten der Figuren und ihre Beziehung zueinander. Berücksichtige die sprachliche Gestaltung und die Regieanweisungen.</li><li>Erläutere abschließend die Bedeutung der Szene für das ganze Stück.</li></ol><p class="small" style="margin:10px 0 0">Tipp für den Schwerpunkt: ${esc(SCENES[n-1].fo)}</p>`}
+let pT=null;
+function renderProbe(){const pr=S.pr;$('#pset').hidden=!!pr;$('#prun').hidden=!pr;clearInterval(pT);
+ if(!pr){const n=+$('#p-sc').value||1;$('#p-task').innerHTML=taskHtml(n,$('#p-pg').value.trim());return}
+ $('#p-task2').innerHTML=taskHtml(pr.n,pr.pg);$('#p-ctask').textContent='Szene '+pr.n+', '+pr.dur+' Minuten';
+ $('#p-chk').innerHTML=CHK.map((c,i)=>`<li><label><input type="checkbox" data-ck="${i}"${(pr.ck||[]).includes(i)?' checked':''}> ${c}</label></li>`).join('');
+ const up=()=>{const left=pr.dur*60-(Date.now()-pr.t0)/1e3,l=Math.max(0,left);$('#p-clock').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(Math.floor(l%60)).padStart(2,'0');$('#p-bar').style.width=Math.min(100,(1-l/(pr.dur*60))*100)+'%';
+  $('#p-ct').textContent=left<=0?'Zeit ist um. Stift weg, abgeben.':left<=600?'Letzte zehn Minuten: Check machen.':'Zeit läuft. Schreib auf Papier wie in der Arbeit.';if(left<=0)clearInterval(pT)};up();pT=setInterval(up,1000)}
+$('#p-sc').addEventListener('change',renderProbe);$('#p-pg').addEventListener('input',renderProbe);
+$('#p-start').addEventListener('click',()=>{S.pr={n:+$('#p-sc').value||1,pg:$('#p-pg').value.trim().slice(0,40),dur:+$('#p-du').value||90,t0:Date.now(),ck:[]};save();renderProbe();window.scrollTo({top:$('#v-probe').offsetTop,behavior:'smooth'})});
+$('#p-cancel').addEventListener('click',()=>{if(CTL)return;S.pr=null;save();renderProbe()});
+$('#p-chk').addEventListener('change',e=>{const i=e.target.dataset.ck;if(i==null||!S.pr)return;const s=new Set(S.pr.ck||[]);e.target.checked?s.add(+i):s.delete(+i);S.pr.ck=[...s];save()});
+$('#p-go').addEventListener('click',async()=>{const pr=S.pr;if(!pr)return;const r=await gradeRun('p',{mode:'ganz',n:pr.n,pg:pr.pg,probe:true,task:taskTxt(pr.n,pr.pg)+' Teilaufgaben: Einleitung mit Einordnung, Inhalt, Gesprächsverlauf, Figuren und Beziehung mit Sprache und Regieanweisungen, Bedeutung für das Stück.',text:$('#p-tx').value.trim().slice(0,12000)},$('#p-out'));
+ if(r){S.pr=null;S.pl.r6=true;save();UP.p=[];upThumbs('p');$('#p-tx').value='';try{const d=JSON.parse(localStorage.getItem(DKEY)||'{}');delete d['p-tx'];localStorage.setItem(DKEY,JSON.stringify(d))}catch(_){}renderProbe();dash()}});
+
+/* ---------- Navigation ---------- */
+const VIEWS=['start','anleitung','stueck','training','probe','lehrer'];let keepPos=false;
+function lm(m){$$('[data-lm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.lm===m));$('#lm-k').hidden=m!=='k';$('#lm-e').hidden=m!=='e'}
+$$('[data-lm]').forEach(b=>b.addEventListener('click',()=>lm(b.dataset.lm)));
+function show(v){VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='start')drawRing();if(v==='probe')renderProbe()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+ if(/^a-/.test(h)&&document.getElementById(h)){show('anleitung');document.getElementById(h).scrollIntoView()}
+ else if(/^sz-[1-7]$/.test(h)){show('stueck');const d=document.getElementById(h);d.open=true;d.scrollIntoView()}
+ else{show(VIEWS.includes(h)?h:'start');if(!keepPos&&VIEWS.includes(h))window.scrollTo(0,0);keepPos=false}}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const d=e.target.closest('[data-drill]');if(d){const id=d.dataset.drill;if($('#v-training').hidden){keepPos=true;show('training');go('training')}startDrill(id);if(innerWidth<900||!d.closest('#drills'))$('#player').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const p=e.target.closest('[data-pl]');if(p){S.pl[p.dataset.pl]=!S.pl[p.dataset.pl];save();renderPlan();return}
+ const nv=e.target.closest('[data-nv]');if(nv){const n=nv.dataset.scn,v=+nv.dataset.nv,x={...(S.sc[n]||{})};x.n=x.n===v?0:v;x.t=Date.now();S.sc[n]=x;save();$$('[data-scn="'+n+'"][data-nv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.nv===x.n));const f=scFill(n),b=nv.closest('.sz').querySelector('.fill');b.textContent=f+'/6';b.classList.toggle('full',f===6);renderLS()}});
+$('#dt').addEventListener('change',e=>{S.date=e.target.value;save();renderPlan()});
+
+function refresh(){$('#dt').value=S.date||'';dash();renderScenes();renderHist();if(!$('#v-probe').hidden||S.pr)renderProbe()}
+function start(d){if(d&&typeof d==='object'&&d.at)S=Object.assign(S,d);else{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}}
+ norm();STARTED=true;
+ const opts=SCENES.map((s,i)=>`<option value="${i+1}">Szene ${i+1}: ${esc(s.t)}</option>`).join('');$('#p-sc').innerHTML=opts;$('#e-sc').innerHTML=opts+'<option value="0">andere oder unklar</option>';$('#k-sc').innerHTML=opts+'<option value="0">andere oder unklar</option>';
+ try{const dr=JSON.parse(localStorage.getItem(DKEY)||'{}');for(const k of['k-tx','p-tx'])if(dr[k])$('#'+k).value=dr[k]}catch(e){}
+ startDrill('an');refresh();route();upState();{const n=+$('#e-sc').value;if(S.ez[n])renderE(S.ez[n],n,false)}window.claude?.hot?.snapshot?.(()=>S)}
+(async()=>{let s=null,L=null;try{s=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){}if(s){try{L=await s.limits()}catch(e){}}
+ if(!s){for(const k of['k','e','p'])msg(k,'Die KI-Lehrkraft arbeitet nur, wenn die Seite in Claude geöffnet ist. Alle Übungen gehen trotzdem.');upState();return}
+ SMP=s;IMG=!!(L&&L.images);if(IMG){FMAX=L.images.maxCount||4;if(L.images.mediaTypes&&L.images.mediaTypes.length)FTYPES=L.images.mediaTypes;$$('input[data-up]').forEach(i=>i.accept=FTYPES.join(','))}
+ for(const k of['k','e','p'])msg(k,IMG?'Bis zu '+FMAX+' Fotos auf einmal. Beim ersten Mal fragt Claude, ob die Seite das darf.':'Fotos gehen hier nicht, getippter Text schon.');upState()})();
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
